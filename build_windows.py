@@ -39,7 +39,7 @@ def prepare_notices():
     base = Path(sys.base_prefix)
     shutil.copyfile(base / "LICENSE.txt", notices / "Python-LICENSE.txt")
     shutil.copyfile(base / "tcl" / "tk8.6" / "license.terms", notices / "Tk-license.terms")
-    for package in ("numpy", "pysbd", "PyYAML", "pyinstaller"):
+    for package in ("numpy", "Pillow", "pysbd", "PyYAML", "pyinstaller"):
         for file in metadata.files(package):
             if file.name.lower().startswith(("license", "copying", "notice")) and ".dist-info" in file.parts[0]:
                 destination = notices / package / Path(*file.parts[1:])
@@ -70,6 +70,25 @@ def prepare_version_info():
     return path
 
 
+def sentencepiece_runtime():
+    # SentencePiece's wheel registers its own DLL directory. A DLL basename
+    # shared by NumPy can otherwise be discovered only under numpy.libs.
+    files = metadata.files("sentencepiece") or ()
+    binaries = sorted(path for path in files if path.parts[0] == "sentencepiece.libs" and path.suffix == ".dll")
+    if not binaries:
+        raise RuntimeError("SentencePiece 的 Windows DLL 未找到，请核对构建环境中的 wheel。")
+    return binaries
+
+
+def verify_runtime(executable, binaries):
+    from PyInstaller.archive.readers import CArchiveReader
+
+    archived = {Path(name).as_posix() for name in CArchiveReader(str(executable)).toc}
+    missing = [binary.as_posix() for binary in binaries if binary.as_posix() not in archived]
+    if missing:
+        raise RuntimeError(f"离线翻译的运行库未按 wheel 布局打包：{', '.join(missing)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build the CET4 Reader Windows x64 executable")
     parser.add_argument("model_package", type=Path, help="Path to translate-en_zh-1_9.argosmodel")
@@ -80,18 +99,22 @@ def main():
     dist = args.dist_dir.resolve()
     prepare_model(args.model_package)
     notices = prepare_notices()
+    binaries = sentencepiece_runtime()
     command = [
         sys.executable, "-m", "PyInstaller", "--noconfirm", "--onefile", "--windowed", "--noupx",
         "--name", "CET4Reader", "--manifest", str(ROOT / "windows.manifest"),
         "--version-file", str(prepare_version_info()),
         "--distpath", str(dist), "--workpath", str(ROOT / "build" / "pyinstaller"),
         "--specpath", str(ROOT / "build"), "--add-data", f"{ROOT / 'bank.json'};.",
-        "--add-data", f"{notices};licenses", "--add-data", f"{ROOT / 'assets' / 'pen.cur'};assets",
+        "--add-data", f"{notices};licenses",
     ]
+    for binary in binaries:
+        command.extend(("--add-binary", f"{binary.locate()};{binary.parent.as_posix()}"))
     for name in MODEL_FILES:
         destination = Path("models") / Path(name).parent
         command.extend(("--add-data", f"{ROOT / 'models' / name};{destination.as_posix()}"))
     subprocess.run([*command, str(ROOT / "app.py")], cwd=ROOT, check=True)
+    verify_runtime(dist / "CET4Reader.exe", binaries)
     shutil.copytree(notices, dist / "licenses", dirs_exist_ok=True)
     shutil.copyfile(ROOT / "models" / "README.md", dist / "licenses" / "Argos-en-zh-1.9-README.md")
 

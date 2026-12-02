@@ -18,6 +18,7 @@
 | SentencePiece 0.2.3 | [Apache-2.0](https://github.com/google/sentencepiece/blob/v0.2.3/LICENSE) |
 | PySBD 0.3.4 | MIT，见随包许可 |
 | NumPy 2.5.5 | BSD-3-Clause 等，见随包许可及轮子组件声明 |
+| Pillow 13.0.0 | [HPND](https://github.com/python-pillow/Pillow/blob/13.0.0/LICENSE)，见随包许可及轮子组件声明 |
 | PyYAML 6.0.4 | MIT，见随包许可 |
 | CPython 3.12 与 Tcl/Tk 8.6 | 见随包许可和 [Tcl 许可](https://github.com/tcltk/tcl/blob/core-8-6-15/license.terms) |
 | PyInstaller 6.22.3 | GPL 与打包例外，见随包许可 |

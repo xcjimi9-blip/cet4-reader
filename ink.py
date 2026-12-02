@@ -4,7 +4,6 @@ import tkinter as tk
 from bisect import bisect_right
 from ctypes import wintypes
 from dataclasses import replace
-from functools import cache
 
 from ink_geometry import EraserSweep, cut_path
 
@@ -14,9 +13,10 @@ PEN_WIDTHS = {"small": 1.25, "medium": 2.5, "large": 5}
 ERASER_DIAMETERS = {"small": 18, "medium": 42, "large": 96}
 TRANSPARENT_COLOR = "#ff00ff"
 SAMPLE_DISTANCE = 7
+DRAFT_CHUNK = 48
 
 
-def make_transparent(canvas):
+def make_transparent(widget, *, passthrough=True, opacity=255):
     user32 = ctypes.WinDLL("user32", use_last_error=True)
     user32.GetWindowLongW.argtypes = (wintypes.HWND, ctypes.c_int)
     user32.SetWindowLongW.argtypes = (wintypes.HWND, ctypes.c_int, ctypes.c_long)
@@ -24,25 +24,12 @@ def make_transparent(canvas):
         wintypes.HWND, wintypes.COLORREF, wintypes.BYTE, wintypes.DWORD,
     )
     ex_style, layered, mouse_passthrough, color_key = -20, 0x80000, 0x20, 1
-    handle = canvas.winfo_id()
+    handle = widget.winfo_id()
     style = user32.GetWindowLongW(handle, ex_style)
-    user32.SetWindowLongW(handle, ex_style, style | layered | mouse_passthrough)
-    if not user32.SetLayeredWindowAttributes(handle, 0xFF00FF, 0, color_key):
+    user32.SetWindowLongW(handle, ex_style, style | layered | (mouse_passthrough if passthrough else 0))
+    color_and_alpha = color_key | (2 if opacity < 255 else 0)
+    if not user32.SetLayeredWindowAttributes(handle, 0xFF00FF, opacity, color_and_alpha):
         raise ctypes.WinError(ctypes.get_last_error())
-
-
-@cache
-def load_pen_cursor(path):
-    user32 = ctypes.WinDLL("user32", use_last_error=True)
-    user32.LoadCursorFromFileW.argtypes = (wintypes.LPCWSTR,)
-    user32.LoadCursorFromFileW.restype = wintypes.HANDLE
-    user32.SetCursor.argtypes = (wintypes.HANDLE,)
-    user32.SetCursor.restype = wintypes.HANDLE
-    # Tk's file-cursor loader on Windows cannot read some Unicode install paths.
-    cursor = user32.LoadCursorFromFileW(str(path))
-    if not cursor:
-        raise ctypes.WinError(ctypes.get_last_error())
-    return user32.SetCursor, cursor
 
 
 def index_key(index):
@@ -51,9 +38,8 @@ def index_key(index):
 
 
 class InkOverlay:
-    def __init__(self, text, pen_cursor, pen_settings, save, erase):
+    def __init__(self, text, pen_settings, save, erase):
         self.text = text
-        self.set_cursor, self.pen_cursor = load_pen_cursor(pen_cursor)
         self.pen_settings = pen_settings
         self.save = save
         self.erase = erase
@@ -62,11 +48,21 @@ class InkOverlay:
         self.tool = None
         self.whole = False
         self.radius = 0
+        self.pointer_tool = None
         self.strokes = []
+        self.rendered = {}
+        self.rebuild = True
+        self.strokes_dirty = True
         self.draft = []
         self.draft_style = ("red", "medium")
+        self.draft_drawn = 0
+        self.draft_chunk = []
+        self.draft_item = None
+        self.tail_item = None
         self.erased = {}
+        self.gesture = None
         self.last_point = None
+        self.curve_end = None
         self.pan_y = None
         self.redraw_id = None
         self.blocks = {}
@@ -76,25 +72,44 @@ class InkOverlay:
         self.canvas = tk.Canvas(text, borderwidth=0, highlightthickness=0, takefocus=False,
                                 background=TRANSPARENT_COLOR)
         make_transparent(self.canvas)
-        self.canvas.place(x=0, y=0, relwidth=1, relheight=1)
-        self.ring = self.canvas.create_oval(0, 0, 0, 0, outline="#536675", dash=(3, 2),
+        # Tk Text has an internal border equal to its padding. Keep the overlay
+        # aligned with the full widget, since pointer coordinates and bbox use it.
+        self.canvas.place(x=0, y=0, relwidth=1, relheight=1, bordermode="outside")
+        self.ring = self.canvas.create_oval(0, 0, 0, 0, outline="#417d6b",
+                                            fill="", tags="pointer",
                                             state="hidden", width=max(1, round(self.scale)))
+        self.tip = self.canvas.create_oval(0, 0, 0, 0, outline="", state="hidden", tags="pointer")
+        self.tint = tk.Canvas(text, borderwidth=0, highlightthickness=0, takefocus=False,
+                              background=TRANSPARENT_COLOR)
+        make_transparent(self.tint, opacity=24)
+        self.tint.place(x=0, y=0, relwidth=1, relheight=1, bordermode="outside")
+        self.ring_fill = self.tint.create_oval(0, 0, 0, 0, fill="#4e907b", outline="", state="hidden")
+        self.child_bindtag = f"InkPointer:{self.canvas}"
         self.bind_pointer(text)
         text.bind("<Configure>", lambda event: self.viewport_changed(), add="+")
         text.bind("<Destroy>", self.destroy, add="+")
 
     def bind_pointer(self, widget):
-        for event, action in (
-            ("<ButtonPress-1>", self.press), ("<B1-Motion>", self.draw),
-            ("<ButtonRelease-1>", self.release), ("<ButtonPress-2>", self.pan_start),
-            ("<B2-Motion>", self.pan_move), ("<ButtonRelease-2>", self.pan_end),
-            ("<Motion>", self.hover), ("<Enter>", self.hover), ("<Leave>", self.leave),
-        ):
-            widget.bind(event, action, add="+")
-        wheel = self.wheel if widget is self.text else self.forward_wheel
-        widget.bind("<MouseWheel>", wheel, add="+")
+        if widget is not self.text:
+            widget.bindtags((self.child_bindtag, *widget.bindtags()))
+            return
+        self.pointer_bindings = {
+            "<ButtonPress-1>": self.press, "<B1-Motion>": self.draw,
+            "<ButtonRelease-1>": self.release, "<ButtonPress-2>": self.pan_start,
+            "<B2-Motion>": self.pan_move, "<ButtonRelease-2>": self.pan_end,
+            "<Motion>": self.hover, "<Enter>": self.hover, "<Leave>": self.leave,
+        }
+        self.child_callbacks = {}
+        for event, action in self.pointer_bindings.items():
+            self.text.bind(event, action, add="+")
+            self.child_callbacks[event] = self.text.bind_class(self.child_bindtag, event, action)
+        self.text.bind("<MouseWheel>", self.wheel, add="+")
+        self.child_callbacks["<MouseWheel>"] = self.text.bind_class(self.child_bindtag, "<MouseWheel>", self.forward_wheel)
 
     def destroy(self, event):
+        for binding, callback in self.child_callbacks.items():
+            self.text.unbind_class(self.child_bindtag, binding)
+            self.text.winfo_toplevel().deletecommand(callback)
         if self.redraw_id is not None:
             self.text.after_cancel(self.redraw_id)
             self.redraw_id = None
@@ -105,14 +120,19 @@ class InkOverlay:
         self.tool = tool
         self.whole = whole
         self.radius = ERASER_DIAMETERS[eraser_size] * self.scale / 2
-        cursor = {None: "xterm", "pen": "arrow", "eraser": "crosshair"}[tool]
+        cursor = "none" if tool else "xterm"
         self.text.configure(cursor=cursor)
         for child in self.text.window_names():
             self.text.nametowidget(child).configure(cursor=cursor if tool else "")
-        self.preview()
+        x, y = self.text.winfo_pointerxy()
+        self.preview((x - self.text.winfo_rootx(), y - self.text.winfo_rooty())
+                     if self.over_text(x, y) else None)
 
     def set_strokes(self, strokes):
+        if self.strokes == strokes:
+            return
         self.strokes = strokes
+        self.strokes_dirty = True
         self.schedule_redraw()
 
     def layout(self, starts):
@@ -133,23 +153,36 @@ class InkOverlay:
         x, y = point
         return 0 <= x < self.text.winfo_width() and 0 <= y < self.text.winfo_height()
 
+    def over_text(self, x, y):
+        target = self.text.winfo_containing(x, y)
+        return target is self.text or (target is not None and str(target).startswith(f"{self.text}."))
+
     def preview(self, point=None):
-        if self.tool == "eraser" and point is not None and self.inside(point):
-            x, y = point
-            radius = self.radius
-            self.canvas.coords(self.ring, x - radius, y - radius, x + radius, y + radius)
-            self.canvas.itemconfigure(self.ring, state="normal")
+        tool = self.tool if point is not None and self.inside(point) else None
+        if tool != self.pointer_tool:
+            self.pointer_tool = tool
+            eraser_state = "normal" if tool == "eraser" else "hidden"
+            self.canvas.itemconfigure(self.ring, state=eraser_state)
+            self.tint.itemconfigure(self.ring_fill, state=eraser_state)
+            self.canvas.itemconfigure(self.tip, state="normal" if tool == "pen" else "hidden")
+        if tool is None:
+            return
+        x, y = point
+        if self.tool == "eraser":
+            item, radius = self.ring, self.radius
+            self.tint.coords(self.ring_fill, x - radius, y - radius, x + radius, y + radius)
         else:
-            self.canvas.itemconfigure(self.ring, state="hidden")
+            color, width = self.draft_style if self.gesture == "pen" else self.pen_settings()
+            item, radius = self.tip, max(1.25 * self.scale, self.stroke_width(width) / 2)
+            self.canvas.itemconfigure(item, fill=PEN_COLORS[color])
+        self.canvas.coords(item, x - radius, y - radius, x + radius, y + radius)
 
     def hover(self, event):
-        if self.tool == "pen":
-            self.set_cursor(self.pen_cursor)
-        elif self.tool == "eraser":
+        if self.tool is not None:
             self.preview(self.pointer(event))
 
     def leave(self, event):
-        if self.tool == "eraser" and not self.inside(self.pointer(event)):
+        if self.tool is not None and not self.over_text(event.x_root, event.y_root):
             self.preview()
 
     def anchor(self, x, y):
@@ -167,6 +200,7 @@ class InkOverlay:
             return None
         self.text.focus_set()
         self.finish()
+        self.gesture = self.tool
         self.draft_style = self.pen_settings()
         self.advance(self.pointer(event))
         return "break"
@@ -174,26 +208,25 @@ class InkOverlay:
     def draw(self, event):
         if self.tool is None:
             return None
-        if self.last_point is not None and self.pan_y is None:
+        if self.gesture is not None and self.pan_y is None:
             self.advance(self.pointer(event))
         return "break"
 
     def release(self, event):
         if self.tool is None:
             return None
-        if self.last_point is not None and self.pan_y is None:
+        if self.gesture is not None and self.pan_y is None:
             self.advance(self.pointer(event), final=True)
             self.finish()
         return "break"
 
     def advance(self, point, *, final=False):
-        if self.tool == "eraser":
-            self.preview(point)
+        self.preview(point)
+        if self.gesture == "eraser":
             if point != self.last_point:
                 self.erase_between(self.last_point or point, point)
                 self.last_point = point
-        else:
-            self.set_cursor(self.pen_cursor)
+        elif self.gesture == "pen":
             x, y = point
             self.extend(max(0, min(x, self.text.winfo_width() - 1)),
                         max(0, min(y, self.text.winfo_height() - 1)), final=final)
@@ -209,6 +242,13 @@ class InkOverlay:
                 radius = self.radius + self.stroke_width(stroke.width) / 2
                 sweeps[stroke.width] = EraserSweep(start, end, radius)
             sweep = sweeps[stroke.width]
+            if not self.rebuild:
+                bounds = self.canvas.bbox(f"stroke-{stroke.id}")
+                left, top, right, bottom = sweep.bounds
+                if (bounds is None and stroke.id in self.rendered
+                        or bounds is not None and (bounds[2] < left or bounds[0] > right
+                                                   or bounds[3] < top or bounds[1] > bottom)):
+                    continue
             remaining = []
             hit = False
             for path in stroke.paths:
@@ -227,29 +267,45 @@ class InkOverlay:
                 self.erased[stroke.id] = replace(stroke, paths=remaining) if remaining else None
                 changed = True
         if changed:
+            self.strokes_dirty = True
             self.schedule_redraw()
 
     def extend(self, x, y, *, final=False):
-        left, top = self.last_point if self.last_point is not None else (x, y)
-        distance = math.hypot(x - left, y - top)
-        if self.last_point is not None and distance < self.scale and not final:
-            return
-        steps = max(1, math.ceil(distance / (SAMPLE_DISTANCE * self.scale)))
-        for step in range(1, steps + 1):
-            fraction = step / steps
-            point = self.anchor(left + (x - left) * fraction, top + (y - top) * fraction)
-            if point is not None and (not self.draft or self.draft[-1] != point):
-                self.draft.append(point)
-        self.last_point = (x, y)
+        point = (x, y)
+        if self.last_point is None:
+            self.curve_end = self.last_point = point
+            self.add_sample(point)
+        elif math.dist(self.last_point, point) >= self.scale or final:
+            midpoint = ((self.last_point[0] + x) / 2, (self.last_point[1] + y) / 2)
+            self.sample_curve(self.curve_end, self.last_point, midpoint)
+            self.curve_end, self.last_point = midpoint, point
         self.schedule_redraw()
 
+    def add_sample(self, position):
+        point = self.anchor(*position)
+        if point is not None and (not self.draft or self.draft[-1] != point):
+            self.draft.append(point)
+
+    def sample_curve(self, start, control, end):
+        length = math.dist(start, control) + math.dist(control, end)
+        steps = max(1, math.ceil(length / (SAMPLE_DISTANCE * self.scale)))
+        for i in range(1, steps + 1):
+            t = i / steps
+            a, b, c = (1 - t) ** 2, 2 * t * (1 - t), t * t
+            self.add_sample((a * start[0] + b * control[0] + c * end[0],
+                             a * start[1] + b * control[1] + c * end[1]))
+
     def finish(self):
+        if self.gesture == "pen" and self.curve_end != self.last_point:
+            self.sample_curve(self.curve_end, self.last_point, self.last_point)
         points, self.draft = self.draft, []
         erased, self.erased = self.erased, {}
-        self.last_point = None
-        if points:
+        gesture = self.gesture
+        self.gesture = self.curve_end = self.last_point = None
+        self.reset_draft_items()
+        if gesture == "pen" and points:
             self.save(*self.draft_style, points)
-        if erased:
+        if gesture == "eraser" and erased:
             self.erase(erased)
         if points or erased:
             self.schedule_redraw()
@@ -292,20 +348,92 @@ class InkOverlay:
 
     def viewport_changed(self):
         self.boxes.clear()
+        self.rebuild = True
+        self.strokes_dirty = True
         self.schedule_redraw()
 
     def redraw(self):
         self.redraw_id = None
-        self.canvas.tk.call("raise", self.canvas._w)
-        self.canvas.delete("ink")
-        for original in self.strokes:
-            stroke = self.erased.get(original.id, original)
-            if stroke is not None:
-                for path in stroke.paths:
-                    self.render(path, stroke.color, stroke.width)
+        if self.rebuild:
+            self.tint.tk.call("raise", self.tint._w)
+            self.canvas.tk.call("raise", self.canvas._w)
+            self.canvas.delete("ink")
+            self.rendered.clear()
+            self.reset_draft_items()
+            self.rebuild = False
+        if self.strokes_dirty:
+            self.sync_strokes()
         if self.draft:
-            self.render(self.draft, *self.draft_style)
-        self.canvas.tag_raise(self.ring)
+            self.render_draft()
+        self.canvas.tag_raise("pointer")
+
+    def sync_strokes(self):
+        self.strokes_dirty = False
+        visible = {stroke.id: updated for stroke in self.strokes
+                   if (updated := self.erased.get(stroke.id, stroke)) is not None}
+        for id_ in self.rendered.keys() - visible.keys():
+            self.canvas.delete(f"stroke-{id_}")
+        next_tag = None
+        for id_, stroke in reversed(list(visible.items())):
+            tag = f"stroke-{id_}"
+            if self.rendered.get(id_) is not stroke:
+                self.canvas.delete(tag)
+                for path in stroke.paths:
+                    self.render(path, stroke.color, stroke.width, ("ink", tag))
+                if next_tag is not None:
+                    self.canvas.tag_lower(tag, next_tag)
+            if self.canvas.find_withtag(tag):
+                next_tag = tag
+        self.rendered = visible
+
+    def reset_draft_items(self):
+        if self.draft_item is not None or self.draft_drawn or self.tail_item is not None:
+            self.canvas.delete("draft")
+        self.draft_chunk.clear()
+        self.draft_item = self.tail_item = None
+        self.draft_drawn = 0
+
+    def render_draft(self):
+        color, width = self.draft_style
+        color, width = PEN_COLORS[color], self.stroke_width(width)
+        for source in self.draft[self.draft_drawn:]:
+            point = self.project(source)
+            if point is None or (self.draft_chunk and math.dist(self.draft_chunk[-1], point) > self.link_distance):
+                self.draw_chunk(color, width)
+                self.draft_chunk.clear()
+                self.draft_item = None
+            if point is not None:
+                self.draft_chunk.append(point)
+                if len(self.draft_chunk) == DRAFT_CHUNK:
+                    self.draw_chunk(color, width)
+                    self.draft_chunk[:] = [point]
+                    self.draft_item = None
+        if self.draft_drawn < len(self.draft):
+            self.draw_chunk(color, width)
+            self.draft_drawn = len(self.draft)
+        if self.last_point != self.curve_end:
+            coords = (*self.curve_end, *self.last_point)
+            if self.tail_item is None:
+                self.tail_item = self.canvas.create_line(*coords, fill=color, width=width, capstyle="round",
+                                                         tags=("ink", "draft"))
+            else:
+                self.canvas.coords(self.tail_item, *coords)
+                self.canvas.itemconfigure(self.tail_item, state="normal")
+        elif self.tail_item is not None:
+            self.canvas.itemconfigure(self.tail_item, state="hidden")
+        self.canvas.tag_raise("draft")
+
+    def draw_chunk(self, color, width):
+        if not self.draft_chunk:
+            return
+        if self.draft_item is not None:
+            if len(self.draft_chunk) < 2:
+                return
+            if self.canvas.type(self.draft_item) == "line":
+                self.canvas.coords(self.draft_item, *(value for point in self.draft_chunk for value in point))
+                return
+            self.canvas.delete(self.draft_item)
+        self.draft_item = self.paint(self.draft_chunk, color, width, ("ink", "draft"))
 
     def project(self, point):
         key, offset, dx, dy = point
@@ -319,25 +447,26 @@ class InkOverlay:
     def stroke_width(self, width):
         return max(2 if width == "medium" else 1, round(PEN_WIDTHS[width] * self.scale))
 
-    def render(self, points, color, width):
+    def render(self, points, color, width, tags):
         path = []
         color, width = PEN_COLORS[color], self.stroke_width(width)
         for source in points:
             point = self.project(source)
             # A formerly continuous line may have moved across a new wrap boundary.
             if path and (point is None or math.dist(path[-1], point) > self.link_distance):
-                self.paint(path, color, width)
+                self.paint(path, color, width, tags)
                 path = []
             if point is not None:
                 path.append(point)
-        self.paint(path, color, width)
+        self.paint(path, color, width, tags)
 
-    def paint(self, path, color, width):
+    def paint(self, path, color, width, tags):
         if len(path) == 1:
             x, y = path[0]
             radius = width / 2
-            self.canvas.create_oval(x - radius, y - radius, x + radius, y + radius,
-                                    fill=color, outline="", tags="ink")
+            return self.canvas.create_oval(x - radius, y - radius, x + radius, y + radius,
+                                           fill=color, outline="", tags=tags)
         elif path:
             coords = [value for point in path for value in point]
-            self.canvas.create_line(*coords, fill=color, width=width, capstyle="round", joinstyle="round", tags="ink")
+            return self.canvas.create_line(*coords, fill=color, width=width, capstyle="round", joinstyle="round", tags=tags)
+        return None

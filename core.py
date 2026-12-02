@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 LETTERS = "ABCD"
-VERSION = "2.2"
+VERSION = "2.3"
 EXAM_SECONDS = 25 * 60
 WORD = re.compile(r"[A-Za-z]+(?:[’'-][A-Za-z]+)*")
 HOME = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "CET4Reader"
