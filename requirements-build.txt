@@ -1,0 +1,12 @@
+altgraph==0.17.5
+ctranslate2==4.9.1
+numpy==2.5.5
+packaging==26.4
+pefile==2024.8.26
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.10
+pysbd==0.3.4
+pywin32-ctypes==0.2.3
+PyYAML==6.0.4
+sentencepiece==0.2.3
+setuptools==84.2.1

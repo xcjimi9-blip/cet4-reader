@@ -1,18 +1,14 @@
-import html
 import json
 import os
 import re
-import socket
 import sqlite3
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from urllib.error import URLError
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
 
 
 LETTERS = "ABCD"
+VERSION = "2.2"
 EXAM_SECONDS = 25 * 60
 WORD = re.compile(r"[A-Za-z]+(?:[’'-][A-Za-z]+)*")
 HOME = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "CET4Reader"
@@ -52,6 +48,8 @@ class Attempt:
     answers: dict = field(default_factory=dict)
     revealed: set = field(default_factory=set)
     ended: float | None = None
+    marks: dict = field(default_factory=dict)
+    ink: dict = field(default_factory=dict)
 
     @property
     def aids_open(self):
@@ -83,6 +81,15 @@ class Attempt:
         ]
 
 
+@dataclass(frozen=True)
+class Stroke:
+    id: int
+    pane: str
+    color: str
+    width: str
+    paths: list
+
+
 class Records:
     def __init__(self, path):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -95,7 +102,25 @@ class Records:
                 article TEXT, number INTEGER, chosen TEXT, attempts INTEGER,
                 PRIMARY KEY (article, number)
             );
+            CREATE TABLE IF NOT EXISTS highlights (
+                article TEXT, pane TEXT, segment TEXT, ranges TEXT NOT NULL,
+                PRIMARY KEY (article, pane, segment)
+            );
+            CREATE TABLE IF NOT EXISTS ink_strokes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, article TEXT NOT NULL,
+                pane TEXT NOT NULL, color TEXT NOT NULL, points TEXT NOT NULL,
+                width TEXT NOT NULL DEFAULT 'medium', fragments TEXT
+            );
+            CREATE INDEX IF NOT EXISTS ink_by_article ON ink_strokes(article, id);
         """)
+        with self.db:
+            # Read the schema under the same write lock used for the 2.1 migration.
+            self.db.execute("BEGIN IMMEDIATE")
+            columns = {column[1] for column in self.db.execute("PRAGMA table_info(ink_strokes)")}
+            if "width" not in columns:
+                self.db.execute("ALTER TABLE ink_strokes ADD COLUMN width TEXT NOT NULL DEFAULT 'medium'")
+            if "fragments" not in columns:
+                self.db.execute("ALTER TABLE ink_strokes ADD COLUMN fragments TEXT")
 
     def remember(self, word, surface, meaning, context, origin):
         with self.db:
@@ -129,63 +154,55 @@ class Records:
             "SELECT article, number, chosen, attempts FROM mistakes ORDER BY article, number"
         ).fetchall()
 
+    def highlights(self, article, pane):
+        rows = self.db.execute(
+            "SELECT segment, ranges FROM highlights WHERE article = ? AND pane = ?",
+            (article, pane),
+        )
+        return {segment: json.loads(ranges) for segment, ranges in rows}
 
-def chunks(text, limit=480):
-    words = text.split()
-    pieces = []
-    current = ""
-    for word in words:
-        if len(word.encode("utf-8")) > limit:
-            # Even four-byte characters fit within the limit in these pieces.
-            if current:
-                pieces.append(current)
-                current = ""
-            pieces.extend(word[i:i + limit // 4] for i in range(0, len(word), limit // 4))
-            continue
-        combined = f"{current} {word}".strip()
-        if len(combined.encode("utf-8")) > limit:
-            pieces.append(current)
-            current = word
-        else:
-            current = combined
-    if current:
-        pieces.append(current)
-    return pieces
+    def save_highlights(self, article, pane, updates):
+        with self.db:
+            for segment, ranges in updates.items():
+                if ranges:
+                    self.db.execute("""
+                        INSERT INTO highlights VALUES (?, ?, ?, ?)
+                        ON CONFLICT(article, pane, segment) DO UPDATE SET ranges=excluded.ranges
+                    """, (article, pane, segment, json.dumps(ranges)))
+                else:
+                    self.db.execute("""
+                        DELETE FROM highlights WHERE article = ? AND pane = ? AND segment = ?
+                    """, (article, pane, segment))
 
+    def strokes(self, article):
+        rows = self.db.execute(
+            """SELECT id, pane, color, width, points, fragments
+               FROM ink_strokes WHERE article = ? ORDER BY id""", (article,),
+        )
+        strokes = []
+        for id_, pane, color, width, points, fragments in rows:
+            paths = json.loads(fragments) if fragments is not None else [json.loads(points)]
+            strokes.append(Stroke(id_, pane, color, width, paths))
+        return strokes
 
-def translate_online(text):
-    """Return Chinese for the requested selection, or raise when the service is unavailable."""
-    key = os.environ.get("CET4_TRANSLATOR_KEY", "").strip()
-    if key:
-        url = "https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from=en&to=zh-Hans"
-        headers = {"Content-Type": "application/json", "Ocp-Apim-Subscription-Key": key}
-        region = os.environ.get("CET4_TRANSLATOR_REGION", "").strip()
-        if region:
-            headers["Ocp-Apim-Subscription-Region"] = region
-        request = Request(url, json.dumps([{"Text": text}]).encode("utf-8"), headers)
-        with urlopen(request, timeout=4) as response:
-            translated = json.load(response)[0]["translations"][0]["text"].strip()
-        if translated:
-            return translated
-        raise ValueError("Empty response")
+    def save_stroke(self, article, pane, color, width, points):
+        with self.db:
+            cursor = self.db.execute("""
+                INSERT INTO ink_strokes (article, pane, color, width, points) VALUES (?, ?, ?, ?, ?)
+            """, (article, pane, color, width, json.dumps(points, separators=(",", ":"))))
+        return Stroke(cursor.lastrowid, pane, color, width, [points])
 
-    translated = []
-    for piece in chunks(text):
-        args = urlencode({"q": piece, "langpair": "en|zh-CN", "mt": 1})
-        request = Request(f"https://api.mymemory.translated.net/get?{args}", headers={
-            "Accept": "application/json", "User-Agent": "CET4-Reader/0.1"
-        })
-        with urlopen(request, timeout=4) as response:
-            payload = json.load(response)
-        if str(payload.get("responseStatus")) != "200" or payload.get("quotaFinished"):
-            raise ValueError("Translation service unavailable")
-        value = html.unescape(payload["responseData"]["translatedText"]).strip()
-        if not re.search(r"[\u3400-\u9fff]", value):
-            raise ValueError("No Chinese translation returned")
-        translated.append(value)
-    if not translated:
-        raise ValueError("Empty selection")
-    return "\n".join(translated)
-
-
-TRANSLATION_ERRORS = (URLError, socket.timeout, OSError, ValueError, KeyError, IndexError, TypeError)
+    def replace_strokes(self, article, removed, added):
+        rows = [
+            (stroke.id, article, stroke.pane, stroke.color, stroke.width,
+             json.dumps(stroke.paths[0], separators=(",", ":")),
+             json.dumps(stroke.paths, separators=(",", ":")) if len(stroke.paths) > 1 else None)
+            for stroke in added
+        ]
+        with self.db:
+            self.db.executemany("DELETE FROM ink_strokes WHERE article = ? AND id = ?",
+                                ((article, stroke.id) for stroke in removed))
+            self.db.executemany("""
+                INSERT INTO ink_strokes (id, article, pane, color, width, points, fragments)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, rows)
