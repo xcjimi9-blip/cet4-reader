@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 LETTERS = "ABCD"
-VERSION = "2.3"
+VERSION = "2.4"
 EXAM_SECONDS = 25 * 60
 WORD = re.compile(r"[A-Za-z]+(?:[’'-][A-Za-z]+)*")
 HOME = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "CET4Reader"
@@ -94,7 +94,25 @@ class Records:
     def __init__(self, path):
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path)
-        self.db.executescript("""
+        try:
+            self._initialize()
+        except Exception:
+            self.db.close()
+            raise
+
+    def _initialize(self):
+        required_objects = {"vocabulary", "mistakes", "highlights", "ink_strokes", "ink_by_article"}
+        objects = {name for name, in self.db.execute(
+            "SELECT name FROM sqlite_master WHERE type IN ('table', 'index')"
+        )}
+        columns = {column[1] for column in self.db.execute("PRAGMA table_info(ink_strokes)")}
+        if required_objects <= objects and {"width", "fragments"} <= columns:
+            return
+
+        with self.db:
+            # Keep schema changes and the migration check in the same write transaction.
+            self.db.executescript("""
+            BEGIN IMMEDIATE;
             CREATE TABLE IF NOT EXISTS vocabulary (
                 word TEXT PRIMARY KEY, surface TEXT, meaning TEXT, context TEXT, origin TEXT
             );
@@ -112,10 +130,7 @@ class Records:
                 width TEXT NOT NULL DEFAULT 'medium', fragments TEXT
             );
             CREATE INDEX IF NOT EXISTS ink_by_article ON ink_strokes(article, id);
-        """)
-        with self.db:
-            # Read the schema under the same write lock used for the 2.1 migration.
-            self.db.execute("BEGIN IMMEDIATE")
+            """)
             columns = {column[1] for column in self.db.execute("PRAGMA table_info(ink_strokes)")}
             if "width" not in columns:
                 self.db.execute("ALTER TABLE ink_strokes ADD COLUMN width TEXT NOT NULL DEFAULT 'medium'")

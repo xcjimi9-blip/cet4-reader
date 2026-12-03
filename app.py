@@ -1,6 +1,7 @@
 import argparse
 import ctypes
 import logging
+import sqlite3
 import sys
 import tkinter as tk
 from dataclasses import dataclass
@@ -19,6 +20,17 @@ from ui import (ACCENT, BAR, BG, CHINESE, ENGLISH, GOOD, BAD, INK, LINE, MUTED,
 
 ROOT = Path(__file__).resolve().parent
 SELECT_PROMPT = "选中原文或题目文字后点击翻译"
+LOGGER = logging.getLogger(__name__)
+
+
+def records_busy(error):
+    code = (getattr(error, "sqlite_errorcode", 0) or 0) & 0xff
+    return code in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
+
+
+def paper_label(article):
+    year, month, _ = article["id"].split("-", 2)
+    return f"{year} 年 {int(month)} 月第 {article['set']} 套"
 
 
 @dataclass(frozen=True)
@@ -125,6 +137,7 @@ class Reader:
         self.articles = {a["id"]: a for a in bank["articles"]}
         self.records = Records(db_path)
         self.attempt = None
+        self.submission_pending = False
         self.current = 0
         self.filter_wrong = False
         self.selection = None
@@ -198,20 +211,33 @@ class Reader:
         for child in self.host.winfo_children():
             child.destroy()
 
-    def navigate(self, view):
+    def confirm_leave(self, action):
+        if self.submission_pending:
+            return messagebox.askyesno("错题记录待保存", f"可返回作答页重试保存。确定{action}并放弃本次错题记录吗？",
+                                       parent=self.root, default="no")
         if self.attempt and self.attempt.ended is None:
-            if not messagebox.askyesno("结束当前作答", "离开会结束这次作答。确定离开吗？",
-                                       parent=self.root, default="no"):
-                return
+            return messagebox.askyesno("结束当前作答", f"{action}会结束这次作答。确定{action}吗？",
+                                       parent=self.root, default="no")
+        return True
+
+    def navigate(self, view):
+        if not self.confirm_leave("离开"):
+            return
         if self.pen_active:
             self.set_pen(False)
+        try:
+            {"home": self.show_home, "mistakes": self.show_mistakes,
+             "vocabulary": self.show_vocabulary}[view]()
+        except sqlite3.Error as error:
+            LOGGER.exception("读取学习记录失败")
+            detail = "学习记录正在被其他程序占用。" if records_busy(error) else "无法读取学习记录。"
+            messagebox.showerror("读取学习记录失败", f"{detail}可稍后重试。", parent=self.root)
+            return
         self.attempt = None
-        {"home": self.show_home, "mistakes": self.show_mistakes,
-         "vocabulary": self.show_vocabulary}[view]()
+        self.submission_pending = False
 
     def close(self):
-        if not self.attempt or self.attempt.ended is not None or messagebox.askyesno(
-                "退出", "退出会结束这次作答。确定退出吗？", parent=self.root, default="no"):
+        if self.confirm_leave("退出"):
             if self.pen_active:
                 self.set_pen(False)
             self.root.after_cancel(self.clock_timer)
@@ -223,16 +249,48 @@ class Reader:
         self.clear()
         self.select_nav("home")
         surface = self.centered(920)
-        self.label(surface, "2026 年 6 月 · 四级仔细阅读", size=23, bold=True).pack(anchor="w")
+        self.label(surface, "四级仔细阅读", size=23, bold=True).pack(anchor="w")
         self.label(surface, "训练按篇正计时，考试按套倒计时 25 分钟。",
                    fg=MUTED).pack(anchor="w", pady=(px(surface, 5), px(surface, 18)))
-        for set_no in sorted({a["set"] for a in self.articles.values()}):
-            articles = [a for a in self.articles.values() if a["set"] == set_no]
-            card = Card(surface, padding=16)
+
+        canvas = tk.Canvas(surface, bg=BG, bd=0, highlightthickness=0)
+        scroll = Scrollbar(surface, canvas.yview)
+        scroll.pack(side="right", fill="y")
+        canvas.pack(side="left", fill="both", expand=True)
+        canvas.configure(yscrollcommand=scroll.set)
+        papers_view = tk.Frame(canvas, bg=BG)
+        item = canvas.create_window(0, 0, window=papers_view, anchor="nw")
+        canvas.bind("<Configure>", lambda event: canvas.itemconfigure(item, width=event.width))
+        papers_view.bind("<Configure>", lambda event: canvas.configure(scrollregion=canvas.bbox(item)))
+
+        def keep_focused_button_visible(event):
+            top = event.widget.winfo_rooty() - papers_view.winfo_rooty()
+            bottom = top + event.widget.winfo_height()
+            visible_top = canvas.canvasy(0)
+            height = canvas.winfo_height()
+            total = papers_view.winfo_height()
+            if top < visible_top:
+                canvas.yview_moveto(top / total)
+            elif bottom > visible_top + height:
+                canvas.yview_moveto((bottom - height) / total)
+
+        def bind_scrolling(widget):
+            widget.bind("<MouseWheel>", scroll.wheel)
+            if isinstance(widget, Button):
+                widget.bind("<FocusIn>", keep_focused_button_visible, add="+")
+            for child in widget.winfo_children():
+                bind_scrolling(child)
+
+        papers = {}
+        for article in self.articles.values():
+            session = article["id"].rsplit("-", 1)[0]
+            papers.setdefault(session, []).append(article)
+        for articles in papers.values():
+            card = Card(papers_view, padding=16)
             card.pack(fill="x", pady=(0, px(surface, 13)))
             heading = tk.Frame(card.body, bg=WHITE)
             heading.pack(fill="x", pady=(0, px(heading, 6)))
-            self.label(heading, f"第 {set_no} 套", bg=WHITE, size=15, bold=True).pack(side="left")
+            self.label(heading, paper_label(articles[0]), bg=WHITE, size=15, bold=True).pack(side="left")
             self.button(heading, "开始考试 · 10 题",
                         lambda items=articles: self.start("exam", items), primary=True).pack(side="right")
             for article in articles:
@@ -241,11 +299,15 @@ class Reader:
                 row.pack(fill="x")
                 self.label(row, f"第 {article['part']} 篇", fg=MUTED, bg=WHITE).pack(side="left", padx=(0, px(row, 13)))
                 self.button(row, "单篇训练", lambda item=article: self.start("training", [item])).pack(side="right")
-                tk.Label(row, text=article["title"], anchor="w", justify="left", wraplength=px(row, 500),
-                         bg=WHITE, fg=INK, font=(ENGLISH, 12)).pack(side="left", padx=(0, 12))
+                title = tk.Label(row, text=article["title"], anchor="w", justify="left", wraplength=px(row, 500),
+                                 bg=WHITE, fg=INK, font=(ENGLISH, 12))
+                title.pack(side="left", fill="x", expand=True, padx=(0, px(row, 12)))
+                title.bind("<Configure>", lambda event: event.widget.configure(wraplength=event.width))
+        bind_scrolling(canvas)
 
     def start(self, mode, articles):
         self.attempt = Attempt(mode, articles)
+        self.submission_pending = False
         self.exam_ink_history.clear()
         self.current = 0
         self.filter_wrong = False
@@ -478,10 +540,19 @@ class Reader:
                 text.ink.set_strokes([stroke for stroke in self.ink_strokes if stroke.pane == pane])
         self.undo_button.state(["!disabled" if self.ink_strokes or self.ink_history else "disabled"])
 
+    def annotation_save_failed(self, error):
+        LOGGER.exception("批注保存失败")
+        detail = "学习记录正在被其他程序占用。" if records_busy(error) else "无法写入学习记录。"
+        messagebox.showerror("批注保存失败", f"{detail}本次更改未保存，可重试。", parent=self.root)
+
     def save_stroke(self, pane, color, width, points):
         article = self.current_article()["id"]
         if self.attempt.mode == "training":
-            stroke = self.records.save_stroke(article, pane, color, width, points)
+            try:
+                stroke = self.records.save_stroke(article, pane, color, width, points)
+            except sqlite3.Error as error:
+                self.annotation_save_failed(error)
+                return
         else:
             stroke_id = self.ink_strokes[-1].id + 1 if self.ink_strokes else 1
             stroke = Stroke(stroke_id, pane, color, width, [points])
@@ -492,7 +563,11 @@ class Reader:
     def erase_strokes(self, changes):
         before = [stroke for stroke in self.ink_strokes if stroke.id in changes]
         after = [stroke for stroke in changes.values() if stroke is not None]
-        self.replace_strokes(before, after)
+        try:
+            self.replace_strokes(before, after)
+        except sqlite3.Error as error:
+            self.annotation_save_failed(error)
+            return
         self.ink_history.append((before, after))
         self.show_strokes()
 
@@ -504,12 +579,16 @@ class Reader:
         self.ink_strokes[:] = sorted(kept + added, key=lambda stroke: stroke.id)
 
     def undo_stroke(self):
-        if self.ink_history:
-            before, after = self.ink_history[-1]
-            self.replace_strokes(after, before)
-            self.ink_history.pop()
-        elif self.ink_strokes:
-            self.replace_strokes(self.ink_strokes[-1:], [])
+        try:
+            if self.ink_history:
+                before, after = self.ink_history[-1]
+                self.replace_strokes(after, before)
+                self.ink_history.pop()
+            elif self.ink_strokes:
+                self.replace_strokes(self.ink_strokes[-1:], [])
+        except sqlite3.Error as error:
+            self.annotation_save_failed(error)
+            return
         self.show_strokes()
 
     def select_widget(self, widget):
@@ -559,9 +638,17 @@ class Reader:
 
     def change_markers(self, widget, ranges, action):
         article, pane = self.marker_location(widget)
+        previous = widget.tag_ranges("marker")
         updates = widget.update_markers(ranges, action)
         if self.attempt.mode == "training":
-            self.records.save_highlights(article, pane, updates)
+            try:
+                self.records.save_highlights(article, pane, updates)
+            except sqlite3.Error as error:
+                widget.tag_remove("marker", "1.0", "end")
+                if previous:
+                    widget.tag_add("marker", *previous)
+                self.annotation_save_failed(error)
+                return
         else:
             self.attempt.marks.setdefault((article, pane), {}).update(updates)
         widget.tag_remove("sel", "1.0", "end")
@@ -698,19 +785,33 @@ class Reader:
             self.show_questions(retain_scroll=True)
 
     def manual_submit(self):
-        if self.attempt.ended is None and messagebox.askyesno(
-                "提交作答", "现在交卷并查看成绩？", parent=self.root):
+        if self.submission_pending or (self.attempt.ended is None and messagebox.askyesno(
+                "提交作答", "现在交卷并查看成绩？", parent=self.root)):
             self.submit()
 
     def submit(self):
-        if not self.attempt.submit():
+        newly_ended = self.attempt.submit()
+        if not newly_ended and not self.submission_pending:
             return
         if self.pen_active:
             self.set_pen(False)
-        self.records.record_mistakes(self.attempt.results())
+        self.submission_pending = True
+        error = None
+        try:
+            self.records.record_mistakes(self.attempt.results())
+        except sqlite3.Error as exc:
+            error = exc
+            LOGGER.exception("错题保存失败")
+        else:
+            self.submission_pending = False
         self.refresh_controls()
-        self.show_questions(retain_scroll=True)
+        if newly_ended:
+            self.show_questions(retain_scroll=True)
         self.update_clock()
+        if error is not None:
+            detail = "学习记录正在被其他程序占用。" if records_busy(error) else "无法写入学习记录。"
+            messagebox.showerror("错题保存失败", f"{detail}本次作答仍在当前页面，可点击「重试保存」。",
+                                 parent=self.root)
 
     def toggle_wrong(self):
         if self.pen_active:
@@ -723,7 +824,10 @@ class Reader:
         if self.attempt.aids_open and not self.aid_area.winfo_manager():
             self.aid_area.pack(fill="x")
         if self.attempt.ended is not None:
-            self.submit_button.pack_forget()
+            if self.submission_pending:
+                self.submit_button.configure(text="重试保存")
+            else:
+                self.submit_button.pack_forget()
             if not self.wrong_button.winfo_manager():
                 self.wrong_button.pack(side="right")
 
@@ -745,6 +849,8 @@ class Reader:
             return
         count = sum(q["answer"] == chosen for _, q, chosen in results)
         suffix = f" · 作答时看过 {len(self.attempt.revealed)} 题解析" if self.attempt.revealed else ""
+        if self.submission_pending:
+            suffix += " · 错题待保存"
         self.score_label.configure(text=f"已交卷 · 正确 {count}/{len(results)}{suffix}")
 
     def set_aid(self, status, result):
@@ -794,12 +900,11 @@ class Reader:
         if WORD.fullmatch(content):
             word, meaning = find_word(self.bank["dictionary"], content)
             article = self.current_article()
-            origin = f"2026 年 6 月第 {article['set']} 套第 {article['part']} 篇"
+            origin = f"{paper_label(article)}第 {article['part']} 篇"
             if self.attempt.mode == "training":
                 saved = (word, content, segments[0].english, origin)
-                self.records.remember(word, content, meaning, segments[0].english, origin)
             if meaning:
-                self.set_aid("本地词库" + (" · 已加入单词本" if saved else ""), f"{content}  {meaning}")
+                self.set_aid("本地词库" + self.save_word(saved, meaning), f"{content}  {meaning}")
                 return
         elif all(segment.chinese and start == segment.start and end == segment.end
                  for segment, start, end in ranges):
@@ -813,16 +918,24 @@ class Reader:
         self.set_aid("正在用 Argos 离线翻译…", "")
         self.translations.submit(self.token, content, saved)
 
+    def save_word(self, saved, meaning):
+        if saved is None:
+            return ""
+        word, surface, context, origin = saved
+        try:
+            self.records.remember(word, surface, meaning, context, origin)
+        except sqlite3.Error:
+            LOGGER.exception("单词本保存失败")
+            return " · 单词本保存失败"
+        return " · 已加入单词本"
+
     def receive_translations(self):
         while not self.translations.results.empty():
             token, result, saved = self.translations.results.get_nowait()
-            if result and saved:
-                word, surface, context, origin = saved
-                self.records.remember(word, surface, result, context, origin)
+            suffix = self.save_word(saved, result) if result else ""
             if token == self.token and self.attempt:
                 self.translating = False
                 self.refresh_translate_button()
-                suffix = " · 已加入单词本" if saved else ""
                 if result:
                     self.set_aid(f"Argos 离线译文{suffix}", f"{saved[1]}  {result}" if saved else result)
                 else:
@@ -867,7 +980,7 @@ class Reader:
             question = next((item for item in article["questions"] if item["no"] == number), None)
             if question is None:
                 continue
-            source = f"第 {article['set']} 套 · 第 {article['part']} 篇 · 第 {number} 题"
+            source = f"{paper_label(article)} · 第 {article['part']} 篇 · 第 {number} 题"
             sentences = [s for paragraph in article["paragraphs"] for s in paragraph]
             parts = [(question["stem"] + "\n", "title"), (question["stem_zh"] + "\n", "muted"),
                      (f"  你的答案  {choice or '未作答'}  ", "given"), ("    ", ""),
@@ -890,17 +1003,27 @@ def run():
     parser.add_argument("--version", action="version", version=VERSION)
     parser.add_argument("--data-dir", type=Path, default=HOME)
     args = parser.parse_args()
-    args.data_dir.mkdir(parents=True, exist_ok=True)
-    logging.basicConfig(filename=args.data_dir / "app.log", encoding="utf-8", level=logging.ERROR)
-    bank = load_bank(ROOT / "bank.json")
     if sys.platform == "win32" and not getattr(sys, "frozen", False):
         ctypes.windll.user32.SetProcessDPIAware()
     root = tk.Tk()
-    root.report_callback_exception = lambda exc, value, trace: logging.error(
+    root.report_callback_exception = lambda exc, value, trace: LOGGER.error(
         "界面操作失败", exc_info=(exc, value, trace))
-    Reader(root, bank, args.data_dir / "study.sqlite3")
+    try:
+        args.data_dir.mkdir(parents=True, exist_ok=True)
+        logging.basicConfig(filename=args.data_dir / "app.log", encoding="utf-8", level=logging.ERROR)
+        Reader(root, load_bank(ROOT / "bank.json"), args.data_dir / "study.sqlite3")
+    except (OSError, ValueError, sqlite3.Error) as error:
+        LOGGER.exception("启动失败")
+        root.withdraw()
+        if records_busy(error):
+            detail = "学习记录正在被其他程序占用。请关闭正在使用记录的程序后重试。"
+        else:
+            detail = "无法读取题库或打开学习记录。请检查程序文件和记录目录。"
+        messagebox.showerror("无法启动 CET-4 Reader", f"{detail}\n\n记录目录：{args.data_dir}", parent=root)
+        root.destroy()
+        return 1
     root.mainloop()
 
 
 if __name__ == "__main__":
-    run()
+    raise SystemExit(run())

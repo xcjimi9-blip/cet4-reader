@@ -5,12 +5,19 @@ from ui import (ACCENT, BG, CHINESE, ENGLISH, GOOD, INK, LINE, MUTED, SLOT, WASH
                 WHITE, Button, Card, Scrollbar, draw_icon, px, rounded)
 
 
+PAGE_SIZE = 24
+
+
 class RecordsView(tk.Frame):
     def __init__(self, parent, *, rows, label, empty_title, empty_hint, selected, select):
         super().__init__(parent, bg=BG)
         self.rows = rows
+        self.keys = list(rows)
         self.buttons = {}
         self.selected = None
+        self.page = 0
+        self.page_count = max(1, (len(self.keys) + PAGE_SIZE - 1) // PAGE_SIZE)
+        self.english_rows = label == "单词"
         self.persist = select
         self.stacked = False
         self.columnconfigure(0, weight=1, uniform="records")
@@ -23,6 +30,7 @@ class RecordsView(tk.Frame):
         self.bind("<Configure>", self.resize)
         self.build_list(label)
         self.build_detail(empty_title, empty_hint)
+        self.show_page(self.keys.index(selected) // PAGE_SIZE if selected in self.rows else 0)
         self.show(selected)
 
     def resize(self, event):
@@ -42,27 +50,51 @@ class RecordsView(tk.Frame):
         parent = self.list_card.body
         tk.Label(parent, text=label, bg=WHITE, fg=MUTED, font=(CHINESE, 9)).pack(
             anchor="w", padx=px(self, 9), pady=(px(self, 5), px(self, 6)))
-        canvas = tk.Canvas(parent, bg=WHITE, bd=0, highlightthickness=0,
-                           width=1, height=px(self, min(212, 59 * len(self.rows))))
-        scroll = Scrollbar(parent, canvas.yview)
-        scroll.pack(side="right", fill="y")
+        if self.page_count > 1:
+            pager = tk.Frame(parent, bg=WHITE)
+            pager.pack(side="bottom", fill="x", pady=(px(self, 4), 0))
+            self.previous = Button(pager, "上一页", lambda: self.show_page(self.page - 1), kind="ghost")
+            self.next = Button(pager, "下一页", lambda: self.show_page(self.page + 1), kind="ghost")
+            self.previous.pack(side="left")
+            self.next.pack(side="right")
+            self.page_label = tk.Label(pager, bg=WHITE, fg=MUTED, font=(CHINESE, 9))
+            self.page_label.pack(fill="both", expand=True)
+        self.list_canvas = canvas = tk.Canvas(parent, bg=WHITE, bd=0, highlightthickness=0,
+                                              width=1, height=px(self, min(212, 59 * len(self.rows))))
+        self.list_scroll = Scrollbar(parent, canvas.yview)
+        self.list_scroll.pack(side="right", fill="y")
         canvas.pack(side="left", fill="both", expand=True)
-        canvas.configure(yscrollcommand=scroll.set, yscrollincrement=px(self, 24))
-        menu = tk.Frame(canvas, bg=WHITE)
-        item = canvas.create_window(0, 0, window=menu, anchor="nw")
+        canvas.configure(yscrollcommand=self.list_scroll.set, yscrollincrement=px(self, 24))
+        self.menu = tk.Frame(canvas, bg=WHITE)
+        item = canvas.create_window(0, 0, window=self.menu, anchor="nw")
         canvas.bind("<Configure>", lambda event: canvas.itemconfigure(item, width=event.width))
-        menu.bind("<Configure>", lambda event: canvas.configure(scrollregion=canvas.bbox("all")))
-        canvas.bind("<MouseWheel>", scroll.wheel)
-        menu.bind("<MouseWheel>", scroll.wheel)
-        for key, (name, subtext, _, _) in self.rows.items():
+        self.menu.bind("<Configure>", lambda event: canvas.configure(scrollregion=canvas.bbox(item)))
+        canvas.bind("<MouseWheel>", self.list_scroll.wheel)
+        self.menu.bind("<MouseWheel>", self.list_scroll.wheel)
+
+    def show_page(self, page):
+        if not 0 <= page < self.page_count:
+            return
+        self.page = page
+        for child in self.menu.winfo_children():
+            child.destroy()
+        self.buttons.clear()
+        start = page * PAGE_SIZE
+        for key in self.keys[start:start + PAGE_SIZE]:
+            name, subtext, _, _ = self.rows[key]
             if self.buttons:
-                tk.Frame(menu, bg=LINE, height=1).pack(fill="x", padx=px(self, 9))
-            row = Button(menu, name, lambda k=key: self.show(k), kind="row",
-                         subtext=subtext, english=label == "单词", tooltip=name)
+                tk.Frame(self.menu, bg=LINE, height=1).pack(fill="x", padx=px(self, 9))
+            row = Button(self.menu, name, lambda k=key: self.show(k), kind="row",
+                         selected=key == self.selected, subtext=subtext, english=self.english_rows, tooltip=name)
             row.pack(fill="x")
-            row.bind("<MouseWheel>", scroll.wheel)
-            row.bind("<FocusIn>", lambda event, child=row: self.scroll_to_row(canvas, child), add="+")
+            row.bind("<MouseWheel>", self.list_scroll.wheel)
+            row.bind("<FocusIn>", lambda event, child=row: self.scroll_to_row(self.list_canvas, child), add="+")
             self.buttons[key] = row
+        self.list_canvas.yview_moveto(0)
+        if self.page_count > 1:
+            self.page_label.configure(text=f"{page + 1} / {self.page_count}")
+            self.previous.state(["!disabled" if page > 0 else "disabled"])
+            self.next.state(["!disabled" if page + 1 < self.page_count else "disabled"])
 
     def scroll_to_row(self, canvas, row):
         display_top = canvas.canvasy(0)
@@ -107,7 +139,7 @@ class RecordsView(tk.Frame):
         self.text.configure(yscrollcommand=scroll.set)
 
     def show(self, key):
-        if self.selected is not None:
+        if self.selected in self.buttons:
             self.buttons[self.selected].set_visual("selected", False)
         self.selected = key if key in self.rows else None
         self.persist(self.selected)
@@ -115,7 +147,8 @@ class RecordsView(tk.Frame):
             self.record.pack_forget()
             self.empty.place(relx=0.5, rely=0.5, anchor="center")
             return
-        self.buttons[key].set_visual("selected", True)
+        if key in self.buttons:
+            self.buttons[key].set_visual("selected", True)
         _, _, origin, parts = self.rows[key]
         self.origin.configure(text=origin)
         self.text.configure(state="normal")
@@ -132,5 +165,6 @@ class RecordsView(tk.Frame):
         if key is None:
             return False
         self.show(None)
-        self.buttons[key].focus_set()
+        if key in self.buttons:
+            self.buttons[key].focus_set()
         return True

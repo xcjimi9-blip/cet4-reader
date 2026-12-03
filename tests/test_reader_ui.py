@@ -1,14 +1,18 @@
 import ctypes
 import math
+import sqlite3
 import sys
 import tempfile
+import time
 import tkinter as tk
 import unittest
+from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 
-from app import ROOT, Reader
-from core import load_bank
-from records_view import RecordsView
+from app import ROOT, Reader, run
+from core import EXAM_SECONDS, load_bank
+from records_view import PAGE_SIZE, RecordsView
 
 
 @unittest.skipUnless(sys.platform == "win32", "Windows Tk overlay")
@@ -17,7 +21,7 @@ class ReaderUI(unittest.TestCase):
     def setUpClass(cls):
         ctypes.windll.user32.SetProcessDPIAware()
         cls.bank = load_bank(ROOT / "bank.json")
-        cls.articles = [article for article in cls.bank["articles"] if article["set"] == 1]
+        cls.articles = [article for article in cls.bank["articles"] if article["id"].startswith("2026-06-1-")]
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -59,6 +63,141 @@ class ReaderUI(unittest.TestCase):
         else:
             self.reader.update_ink_tools()
         self.root.update()
+
+    def test_home_scrolls_and_starts_only_the_selected_paper(self):
+        self.root.minsize(1, 1)
+        self.root.geometry("900x480")
+        self.root.update()
+
+        surface = self.reader.host.winfo_children()[0].winfo_children()[0]
+        canvas = next(child for child in surface.winfo_children() if type(child) is tk.Canvas)
+        cards = canvas.winfo_children()[0].winfo_children()
+        headings = [card.body.winfo_children()[0].winfo_children() for card in cards]
+        self.assertEqual([label.cget("text") for label, _ in headings], [
+            "2026 年 6 月第 1 套", "2026 年 6 月第 2 套", "2026 年 6 月第 3 套",
+            "2025 年 12 月第 1 套", "2025 年 12 月第 2 套",
+        ])
+        self.assertLess(canvas.yview()[1], 1)
+        headings[0][1].event_generate("<MouseWheel>", delta=-120)
+        self.root.update()
+        self.assertGreater(canvas.yview()[0], 0)
+
+        last_exam = headings[-1][1]
+        last_exam.event_generate("<FocusIn>")
+        self.root.update()
+        self.assertLessEqual(last_exam.winfo_rooty() + last_exam.winfo_height(),
+                             canvas.winfo_rooty() + canvas.winfo_height())
+        last_exam.invoke()
+        self.root.update()
+        self.assertEqual([article["id"] for article in self.reader.attempt.articles],
+                         ["2025-12-2-careful1", "2025-12-2-careful2"])
+        self.assertEqual(len(self.reader.attempt.results()), 10)
+        self.assertFalse(self.reader.attempt.aids_open)
+
+    def test_startup_reports_an_unavailable_records_directory(self):
+        invalid = Path(self.temp.name) / "not-a-directory"
+        invalid.touch()
+        with patch.object(sys, "argv", ["app.py", "--data-dir", str(invalid)]), \
+                patch("app.tk.Tk") as make_root, patch("app.messagebox.showerror") as error, \
+                self.assertLogs("app", level="ERROR"):
+            self.assertEqual(run(), 1)
+        self.assertEqual(error.call_args.args[0], "无法启动 CET-4 Reader")
+        self.assertIn(str(invalid), error.call_args.args[1])
+        make_root.return_value.destroy.assert_called_once()
+        make_root.return_value.mainloop.assert_not_called()
+
+    def test_exam_timeout_retains_the_review_and_retries_a_failed_write_once(self):
+        reader = self.reader
+        reader.start("exam", self.articles)
+        self.root.update()
+        article = self.articles[0]
+        question = article["questions"][0]
+        reader.record_answer((article["id"], question["no"]), question["answer"])
+        reader.records.db.execute("PRAGMA busy_timeout = 0")
+        with closing(sqlite3.connect(Path(self.temp.name) / "study.sqlite3")) as writer:
+            writer.execute("BEGIN IMMEDIATE")
+            try:
+                reader.attempt.started = time.monotonic() - EXAM_SECONDS
+                self.root.after_cancel(reader.clock_timer)
+                with patch("app.messagebox.showerror") as error, self.assertLogs("app", level="ERROR"):
+                    reader.tick()
+                self.assertIn("占用", error.call_args.args[1])
+                self.assertEqual(reader.clock.cget("text"), "00:00")
+                self.assertTrue(reader.attempt.aids_open)
+                self.assertTrue(reader.submission_pending)
+                self.assertEqual(reader.submit_button.title, "重试保存")
+                self.assertEqual(reader.records.mistakes(), [])
+                with patch("app.messagebox.askyesno", return_value=False) as confirmation:
+                    reader.navigate("home")
+                    self.assertIn("错题记录", confirmation.call_args.args[0])
+                self.assertIsNotNone(reader.attempt)
+            finally:
+                writer.rollback()
+
+        reader.submit_button.invoke()
+        self.assertFalse(reader.submission_pending)
+        self.assertFalse(reader.submit_button.winfo_manager())
+        self.assertIn("1/10", reader.score_label.cget("text"))
+        records = reader.records.mistakes()
+        self.assertEqual(len(records), 9)
+        self.assertTrue(all(count == 1 for _, _, _, count in records))
+        reader.submit()
+        self.assertEqual(reader.records.mistakes(), records)
+
+    def test_failed_marker_write_restores_the_previous_marks(self):
+        self.train()
+        left = self.reader.article
+        sentence = left.segments[1]
+        ranges = list(left.intersections(sentence.start, sentence.end))
+        self.reader.change_markers(left, ranges, "add")
+        original = left.tag_ranges("marker")
+        with patch.object(self.reader.records, "save_highlights", side_effect=sqlite3.OperationalError), \
+                patch("app.messagebox.showerror") as error, self.assertLogs("app", level="ERROR"):
+            self.reader.change_markers(left, ranges, "remove")
+        error.assert_called_once()
+        self.assertEqual(left.tag_ranges("marker"), original)
+
+    def test_translation_is_shown_even_when_saving_the_word_fails(self):
+        self.train()
+        reader = self.reader
+        reader.translating = True
+        reader.refresh_translate_button()
+        saved = ("example", "Example", "Example sentence.", "来源")
+        reader.translations.results.put((reader.token, "示例", saved))
+        self.root.after_cancel(reader.translation_timer)
+        with patch.object(reader.records, "remember", side_effect=sqlite3.OperationalError), \
+                self.assertLogs("app", level="ERROR"):
+            reader.receive_translations()
+        self.assertTrue(reader.translate_button.instate(["!disabled"]))
+        self.assertIn("单词本保存失败", reader.aid_status.cget("text"))
+        self.assertEqual(reader.aid_result.get("1.0", "end-1c"), "Example  示例")
+
+    def test_long_vocabulary_list_only_builds_the_visible_page(self):
+        count = 2 * PAGE_SIZE + 1
+        for i in range(count):
+            word = f"word{i:03}"
+            self.reader.records.remember(word, word, "释义", "语境", "来源")
+
+        def open_vocabulary():
+            self.reader.navigate("vocabulary")
+            self.root.update()
+            surface = self.reader.host.winfo_children()[0].winfo_children()[0]
+            return next(child for child in surface.winfo_children() if isinstance(child, RecordsView))
+
+        view = open_vocabulary()
+        self.assertEqual(len(view.buttons), PAGE_SIZE)
+        view.next.invoke()
+        view.next.invoke()
+        last = f"word{count - 1:03}"
+        self.assertEqual(list(view.buttons), [last])
+        self.assertTrue(view.next.instate(["disabled"]))
+        view.buttons[last].invoke()
+        self.reader.navigate("home")
+        view = open_vocabulary()
+        self.assertEqual(view.selected, last)
+        self.assertTrue(view.buttons[last].selected)
+        view.previous.invoke()
+        self.assertTrue(view.deselect())
 
     def test_overlay_origin_geometry_and_existing_stroke_cache(self):
         self.train()

@@ -922,6 +922,1315 @@
           "explanation": "各文化各有音乐风格，但使用音乐的目的和方式很相似，例如仪式、庆祝和娱乐。"
         }
       ]
+    },
+    {
+      "id": "2026-06-3-careful1",
+      "set": 3,
+      "part": 1,
+      "title": "Do children feel moral disgust?",
+      "title_zh": "儿童会感到道德厌恶吗？",
+      "paragraphs": [
+        [
+          {
+            "en": "Disgust is a universal human emotion.",
+            "zh": "厌恶是一种普遍存在于人类身上的情绪。"
+          },
+          {
+            "en": "One type of disgust is called physical disgust, which protects us from eating or touching things that could be dangerous for us, such as raw meat or insects.",
+            "zh": "厌恶有一种类型被称为生理性厌恶，它保护我们不去食用或触摸可能对我们有害的东西，例如生肉或昆虫。"
+          },
+          {
+            "en": "Children experience physical disgust from a very early age, but do not achieve an understanding of the concept until they are around four years old.",
+            "zh": "儿童从很小的时候就会产生生理性厌恶，但直到大约四岁时才会理解这一概念。"
+          }
+        ],
+        [
+          {
+            "en": "Some researchers maintain that there is another type of disgust, called moral disgust, that protects us from engaging in activities that can be perceived as morally wrong.",
+            "zh": "一些研究人员认为，厌恶还有另一种类型，即道德性厌恶，它保护我们不参与那些可能被视为道德错误的活动。"
+          },
+          {
+            "en": "Examples of moral disgust are stealing, lying or cheating.",
+            "zh": "道德性厌恶的例子包括偷窃、撒谎或作弊。"
+          }
+        ],
+        [
+          {
+            "en": "However, not all academics think that moral disgust really exists.",
+            "zh": "然而，并非所有学者都认为道德性厌恶确实存在。"
+          },
+          {
+            "en": "Some say that when we refer to disgust in relation to moral issues, we are using disgust as a metaphor(隐喻), and what we are feeling is in reality anger.",
+            "zh": "有些人说，当我们将厌恶与道德问题联系起来时，我们是在把厌恶当作隐喻，而实际上我们感受到的是愤怒。"
+          }
+        ],
+        [
+          {
+            "en": "If moral disgust appears quite late in development, it makes sense to think that there is actually a social component to it.",
+            "zh": "如果道德性厌恶在发展过程中出现得相当晚，那么认为它实际上包含社会因素就是合理的。"
+          },
+          {
+            "en": "Children learn about emotions in many different ways.",
+            "zh": "儿童通过许多不同的方式了解情绪。"
+          },
+          {
+            "en": "Of special relevance are parents-children conversations about emotions.",
+            "zh": "其中尤其相关的是亲子之间关于情绪的谈话。"
+          },
+          {
+            "en": "Indeed, children whose parents talk about emotions often have a better emotional understanding than children whose parents do not discuss emotions often.",
+            "zh": "事实上，父母经常谈论情绪的儿童，其情绪理解能力通常优于父母不常讨论情绪的儿童。"
+          }
+        ],
+        [
+          {
+            "en": "However, there are no studies that have examined how parents and children talk about disgust.",
+            "zh": "然而，还没有研究考察过父母和儿童是如何谈论厌恶的。"
+          },
+          {
+            "en": "This is what we set up to examine in our study.",
+            "zh": "这正是我们在研究中着手考察的问题。"
+          }
+        ],
+        [
+          {
+            "en": "We asked 68 English-speaking mothers and their four-, six- or eight-year-old children to discuss some stories about moral and physical disgust.",
+            "zh": "我们邀请了68位讲英语的母亲及其四岁、六岁或八岁的孩子，让他们讨论一些有关道德性厌恶和生理性厌恶的故事。"
+          },
+          {
+            "en": "Our preliminary findings show mothers and children do talk about disgust, but mainly about physical disgust and not so much about moral disgust.",
+            "zh": "我们的初步研究结果表明，母亲和孩子确实会谈论厌恶，但主要谈论的是生理性厌恶，而较少谈论道德性厌恶。"
+          }
+        ],
+        [
+          {
+            "en": "When we asked mothers and children to discuss moral issues, such as whether it is OK to play with a child who has stolen someone else's snack, they linked this type of moral wrongdoing with the emotion of anger and not disgust.",
+            "zh": "当我们让母亲和孩子讨论道德问题时，例如与偷了别人的零食的孩子一起玩是否可以，他们把这种道德错误与愤怒这种情绪联系起来，而不是与厌恶联系起来。"
+          }
+        ],
+        [
+          {
+            "en": "Does this mean that moral disgust does not exist?",
+            "zh": "这是否意味着道德性厌恶并不存在？"
+          },
+          {
+            "en": "Some researchers suggest moral disgust exists in adults.",
+            "zh": "一些研究人员认为，成年人存在道德性厌恶。"
+          },
+          {
+            "en": "Our findings suggest that moral disgust is either understood at a later age or is only used metaphorically, if at all, in children as old as eight years.",
+            "zh": "我们的研究结果表明，八岁及以下的儿童要么在更晚的年龄才理解道德性厌恶，要么根本不使用道德性厌恶，即使使用，也只是将其作为隐喻。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What does the passage tell us about physical disgust?",
+          "options": {
+            "A": "It is an emotion as contrasted with thoughts.",
+            "B": "It is a concept beyond children's understanding.",
+            "C": "It is a mechanism to keep us from being harmed.",
+            "D": "It is an experience gained from any form of danger."
+          },
+          "answer": "C",
+          "stem_zh": "关于生理厌恶，本文告诉我们什么？",
+          "options_zh": {
+            "A": "与思维不同，它是一种情绪。",
+            "B": "这是儿童无法理解的概念。",
+            "C": "它是一种保护我们免受伤害的机制。",
+            "D": "它是一种从各种危险中获得的体验。"
+          },
+          "evidence": [
+            2
+          ],
+          "explanation": "生理厌恶会阻止人吃下或碰触生肉、昆虫等可能带来危险的东西，起到保护作用。"
+        },
+        {
+          "no": 47,
+          "stem": "How do some researchers perceive moral disgust?",
+          "options": {
+            "A": "It tends to appear in various forms of wrongdoing.",
+            "B": "It is just as annoying to people as physical disgust.",
+            "C": "It is a term used by common folk to describe anger.",
+            "D": "It stops people from doing anything morally wrong."
+          },
+          "answer": "D",
+          "stem_zh": "一些研究人员如何理解道德厌恶？",
+          "options_zh": {
+            "A": "它往往表现为各种不当行为。",
+            "B": "它给人带来的烦恼与生理厌恶一样多。",
+            "C": "它是普通人用来描述愤怒的术语。",
+            "D": "它阻止人们做任何违背道德的事。"
+          },
+          "evidence": [
+            4
+          ],
+          "explanation": "部分研究者认为，道德厌恶能阻止人做出可能被视为道德上错误的行为。"
+        },
+        {
+          "no": 48,
+          "stem": "Why does moral disgust appear quite late in children's development?",
+          "options": {
+            "A": "It needs to be learnt through social interactions.",
+            "B": "They have little control over its learning process.",
+            "C": "It is too complex for them to acquire.",
+            "D": "Their parents seldom talk about emotions."
+          },
+          "answer": "A",
+          "stem_zh": "为什么道德厌恶在儿童发育过程中出现得相当晚？",
+          "options_zh": {
+            "A": "它需要通过社会互动来学习。",
+            "B": "儿童几乎无法控制这一学习过程。",
+            "C": "它太复杂，儿童难以掌握。",
+            "D": "父母很少谈论情绪。"
+          },
+          "evidence": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "explanation": "作者提出道德厌恶可能含有社会因素，并以亲子间讨论情绪为例，说明儿童会在互动中学习理解情绪。"
+        },
+        {
+          "no": 49,
+          "stem": "What did the author and his colleagues want to examine in their experiment?",
+          "options": {
+            "A": "What parents tell children against moral wrongdoing.",
+            "B": "What parents and children link moral wrongdoing to.",
+            "C": "How moral disgust is seen by children aged 4, 6 and 8.",
+            "D": "How disgust is discussed between parents and children."
+          },
+          "answer": "D",
+          "stem_zh": "作者和同事想通过实验考察什么？",
+          "options_zh": {
+            "A": "家长怎样劝告孩子避免不道德行为。",
+            "B": "家长和孩子把不道德行为与什么联系起来。",
+            "C": "4 岁、6 岁和 8 岁的儿童如何看待道德厌恶。",
+            "D": "家长和孩子怎样谈论厌恶。"
+          },
+          "evidence": [
+            12,
+            13,
+            14
+          ],
+          "explanation": "研究针对以往尚未考察的问题，让母亲和孩子讨论两类厌恶的故事，观察他们如何谈论厌恶。"
+        },
+        {
+          "no": 50,
+          "stem": "What can we infer about moral disgust from the author and his colleagues' findings?",
+          "options": {
+            "A": "It is a notion hardly comprehensible to children.",
+            "B": "It rarely exists in children younger than eight.",
+            "C": "It is a term most parents use when talking to children.",
+            "D": "It exists in adults with a strong sense of justice."
+          },
+          "answer": "A",
+          "stem_zh": "从作者和同事的研究发现中，可以对道德厌恶作出什么推断？",
+          "options_zh": {
+            "A": "这是个儿童很难理解的概念。",
+            "B": "这种情绪很少出现在八岁以下儿童身上。",
+            "C": "这是大多数家长和孩子交谈时会用的术语。",
+            "D": "正义感很强的成年人会有这种情绪。"
+          },
+          "evidence": [
+            15,
+            16,
+            19
+          ],
+          "explanation": "孩子主要谈论生理厌恶，并把道德过错与愤怒相联系。作者推测，即使到了八岁，孩子也可能仍难以理解道德厌恶。"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-3-careful2",
+      "set": 3,
+      "part": 2,
+      "title": "Knowledge about others reduces one's own sense of anonymity",
+      "title_zh": "了解他人会降低自己的匿名感",
+      "paragraphs": [
+        [
+          {
+            "en": "After finding out details about a stranger, we mistakenly think that they also know about us.",
+            "zh": "《自然》杂志近期发表的一项研究显示，在了解到陌生人的一些情况后，我们会错误地认为对方也了解我们。"
+          },
+          {
+            "en": "As a result, we act more honestly around them, according to a recent study in Nature.",
+            "zh": "因此，我们在他们面前会表现得更加诚实。"
+          }
+        ],
+        [
+          {
+            "en": "Past research has found that we tend to assume social relationships are reciprocal(相互的).",
+            "zh": "以往的研究发现，我们往往认为社会关系是相互的。"
+          },
+          {
+            "en": "Most of the time, this assumption is accurate: someone you think of as a friend will usually consider you a friend too.",
+            "zh": "大多数时候，这一假设是准确的：你认为是朋友的人通常也会把你当作朋友。"
+          },
+          {
+            "en": "But sometimes our social ties are more one-sided: for example, you might learn something about a stranger who doesn't know you at all.",
+            "zh": "但有时我们的社会关系更具单向性：例如，你可能了解到一个完全不认识你的陌生人的一些情况。"
+          },
+          {
+            "en": "Researchers Anuj Shah and Michael LaForest wondered whether our tendency to believe that social ties are reciprocal could lead us to mistakenly feel that a stranger does actually know us.",
+            "zh": "研究人员阿努杰·沙阿和迈克尔·拉福里斯特想知道，我们相信社会关系具有相互性的倾向，是否会导致我们错误地觉得陌生人确实了解我们。"
+          }
+        ],
+        [
+          {
+            "en": "In a series of lab-based studies, this is exactly what the researchers found.",
+            "zh": "研究人员通过一系列实验室研究发现，事实正是如此。"
+          },
+          {
+            "en": "When we know about strangers, we erroneously think they also know about us.",
+            "zh": "当我们了解到陌生人的一些情况时，会错误地认为他们也了解我们。"
+          },
+          {
+            "en": "But the really interesting finding came when the researchers stepped out of the lab, to conduct a field experiment.",
+            "zh": "但真正有趣的发现出现在研究人员走出实验室进行一项实地实验之后。"
+          },
+          {
+            "en": "The team developed leaflets(传单) containing fairly ordinary information about local community police officers, such as their favourite food, hobbies, or reasons for joining the police force.",
+            "zh": "研究团队制作了一些传单，内容是当地社区警察的较为普通的信息，例如他们最喜欢的食物、兴趣爱好或加入警察队伍的原因。"
+          },
+          {
+            "en": "They then sent out these leaflets to every apartment in a number of housing developments in disadvantaged areas.",
+            "zh": "随后，他们将这些传单发放到不发达地区若干住宅小区的每一套公寓。"
+          },
+          {
+            "en": "The officers themselves also dropped off cards to local residents containing similar information.",
+            "zh": "警察本人也向当地居民发放了载有类似信息的卡片。"
+          }
+        ],
+        [
+          {
+            "en": "Two months later, the researchers surveyed residents at these housing developments as well as control areas that did not receive leaflets or outreach cards.",
+            "zh": "两个月后，研究人员对这些住宅小区的居民以及未收到传单或宣传卡片的对照区域居民进行了调查。"
+          },
+          {
+            "en": "Residents were asked to imagine that they had committed a crime and how likely it would be that local officers would find out about it.",
+            "zh": "研究人员要求居民设想自己实施了一项犯罪，并评估当地警察发现这件事的可能性有多大。"
+          },
+          {
+            "en": "They also rated how well the officers in the area knew them.",
+            "zh": "他们还对当地警察对自己的了解程度进行了评价。"
+          }
+        ],
+        [
+          {
+            "en": "The team found that residents of the developments that had received the leaflets believed it more likely that local officers would find out about illegal activity than residents of the control areas.",
+            "zh": "研究团队发现，收到传单的住宅小区居民认为当地警察发现违法活动的可能性高于对照区域的居民。"
+          },
+          {
+            "en": "Even more strikingly, the team found that immediately after the leaflet distribution, there were fewer criminal complaints and arrests in the areas around the developments that had received the leaflets than around the control developments.",
+            "zh": "更令人惊讶的是，研究团队发现，在传单发放后不久，收到传单的住宅小区周边地区的犯罪报案数和逮捕人数都少于对照小区周边地区。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What is the finding of a recent study in Nature?",
+          "options": {
+            "A": "People are more honest with those who know them than with total strangers.",
+            "B": "People we want to have detailed information about are keen to know about us.",
+            "C": "People who get to know about a person wrongly assume the person knows them too.",
+            "D": "People who are familiar with each other tend to behave honestly in their everyday dealings."
+          },
+          "answer": "C",
+          "stem_zh": "最近发表于《自然》的一项研究有什么发现？",
+          "options_zh": {
+            "A": "面对了解自己的人，人们比面对完全陌生的人更诚实。",
+            "B": "我们想深入了解的人也很想了解我们。",
+            "C": "人们在了解某个人后，会误以为对方也了解自己。",
+            "D": "彼此熟悉的人在日常交往中往往诚实相待。"
+          },
+          "evidence": [
+            1,
+            2
+          ],
+          "explanation": "研究发现，人们知道某个陌生人的一些情况后，会误以为对方也了解自己。"
+        },
+        {
+          "no": 52,
+          "stem": "What does the passage say about the assumption that social relationships are reciprocal?",
+          "options": {
+            "A": "It is more the exception than the rule.",
+            "B": "It does not hold true in every situation.",
+            "C": "It does not apply to complex relationships.",
+            "D": "It is more accurate in one-sided social ties."
+          },
+          "answer": "B",
+          "stem_zh": "关于“社会关系是双向的”这一假设，本文说了什么？",
+          "options_zh": {
+            "A": "这种情况是例外，算不上普遍规律。",
+            "B": "这一假设并非在每种情况下都成立。",
+            "C": "这一假设不适用于复杂的人际关系。",
+            "D": "在单向的社会联系中，这一假设反而更准确。"
+          },
+          "evidence": [
+            3,
+            4,
+            5
+          ],
+          "explanation": "人们常假定社会关系是相互的，但有时了解是单向的，因此这个假定并非总成立。"
+        },
+        {
+          "no": 53,
+          "stem": "What did Anuj Shah and Michael LaForest want to find out about the belief that social relationships are reciprocal?",
+          "options": {
+            "A": "Whether it may resolve misunderstandings about social ties.",
+            "B": "Whether it could help develop one's relationships with strangers.",
+            "C": "Whether it could help strengthen interpersonal relationships.",
+            "D": "Whether it may lead to false assumptions about a stranger."
+          },
+          "answer": "D",
+          "stem_zh": "关于社会关系是双向的这一看法，阿努杰·沙阿和迈克尔·拉福雷斯特想弄清什么？",
+          "options_zh": {
+            "A": "它是否可以消除对社会联系的误解。",
+            "B": "它是否有助于与陌生人发展关系。",
+            "C": "它是否有助于巩固人际关系。",
+            "D": "它是否会使人对陌生人作出错误的假设。"
+          },
+          "evidence": [
+            5,
+            6
+          ],
+          "explanation": "研究者想知道，人们倾向于相信关系是相互的，是否会因此误以为素不相识的人也了解自己。"
+        },
+        {
+          "no": 54,
+          "stem": "When did Anuj Shah and Michael LaForest find something really interesting in their research?",
+          "options": {
+            "A": "During lab-based studies.",
+            "B": "During a field experiment.",
+            "C": "While investigating local residents' crime.",
+            "D": "While talking to police officers nearby."
+          },
+          "answer": "B",
+          "stem_zh": "阿努杰·沙阿和迈克尔·拉福雷斯特在研究的哪个阶段有了一项很有意思的发现？",
+          "options_zh": {
+            "A": "在实验室研究期间。",
+            "B": "在现场实验期间。",
+            "C": "在调查当地居民的犯罪行为时。",
+            "D": "在和附近警察交谈时。"
+          },
+          "evidence": [
+            7,
+            8,
+            9
+          ],
+          "explanation": "实验室研究先发现了人们的错误判断，随后研究者走出实验室，在现场实验中发现了更有意思的结果。"
+        },
+        {
+          "no": 55,
+          "stem": "What happened in the areas around the housing developments subjected to the studies?",
+          "options": {
+            "A": "They saw fewer crimes than the control developments.",
+            "B": "They witnessed a swifter elimination of illegal activities.",
+            "C": "Local police responded more quickly to criminal complaints than before.",
+            "D": "Local police related better to residents there than to those in other areas."
+          },
+          "answer": "A",
+          "stem_zh": "参与研究的住宅小区周边发生了什么？",
+          "options_zh": {
+            "A": "与对照小区相比，那些地方的犯罪事件更少。",
+            "B": "那些地方的违法活动被更快地消除。",
+            "C": "当地警方处理犯罪报案的速度比以前更快。",
+            "D": "当地警方与那里的居民比与其他地区的居民相处得更好。"
+          },
+          "evidence": [
+            16,
+            17
+          ],
+          "explanation": "原文以刑事投诉和逮捕记录衡量变化。发过传单的住宅区周边，这两项记录都少于对照区，对应选项 A。"
+        }
+      ]
+    },
+    {
+      "id": "2025-12-1-careful1",
+      "set": 1,
+      "part": 1,
+      "title": "Timing matters for medications – your circadian rhythm influences how well treatments work and how much they might harm you",
+      "title_zh": "用药时间很重要：昼夜节律影响疗效和药物可能造成的伤害",
+      "paragraphs": [
+        [
+          {
+            "en": "All living organisms on Earth are exposed to a 24-hour day-night cycle.",
+            "zh": "地球上所有生物都暴露在24小时昼夜循环之中。"
+          },
+          {
+            "en": "This cycle is the reason why people rest at night and are active during the day.",
+            "zh": "这种循环是人们夜间休息、白天活动的原因。"
+          },
+          {
+            "en": "Consequently, all human body functions also follow this daily rhythm, and the timing of behaviors like exercise or food intake can significantly influence your health.",
+            "zh": "因此,所有人体功能也遵循这一日常节律,而运动或进食等行为的时间安排可以显著影响您的健康。"
+          },
+          {
+            "en": "For example, eating at night can lead to weight gain over time because food intake at night leads to increased fat storage.",
+            "zh": "例如,夜间进食会随着时间推移导致体重增加,因为夜间摄入食物会导致脂肪储存增加。"
+          }
+        ],
+        [
+          {
+            "en": "Many drug targets in the body follow a 24-hour cycle, too.",
+            "zh": "体内许多药物靶点也遵循24小时周期。"
+          },
+          {
+            "en": "This means that the specific proteins a drug is designed to modify can react differently to the medicine over the course of a 24-hour time period.",
+            "zh": "这意味着药物旨在修饰的特定蛋白质在24小时时间段内对药物的反应可能有所不同。"
+          },
+          {
+            "en": "Because how the body responds to a drug can differ depending on the time it is taken, it logically follows that taking medicines at specific times could help increase their effectiveness and reduce unwanted side effects.",
+            "zh": "由于身体对药物的反应会因服药时间而异,因此合乎逻辑的是,在特定时间服药可能有助于提高药效并减少不良副作用。"
+          }
+        ],
+        [
+          {
+            "en": "When doctors prescribe medicine for people, they rarely consider the best time to take it.",
+            "zh": "当医生为患者开药时,他们很少考虑最佳服药时间。"
+          },
+          {
+            "en": "There are two main reasons for that oversight.",
+            "zh": "这种疏忽有两个主要原因。"
+          },
+          {
+            "en": "First, many physicians are not aware that some drugs work better during a specific time of the day.",
+            "zh": "首先,许多医生不知道某些药物在一天中的特定时间效果更好。"
+          },
+          {
+            "en": "And second, most drugs have not been studied for possible different effects during a 24-hour cycle.",
+            "zh": "其次,大多数药物尚未就24小时周期内可能产生的不同效果进行研究。"
+          },
+          {
+            "en": "Therefore, patients are directed to take most drugs during the morning or evening primarily to ensure compliance.",
+            "zh": "因此,患者被指示在早晨或晚上服用大多数药物,主要是为了确保依从性。"
+          }
+        ],
+        [
+          {
+            "en": "Over 50 years ago, researchers found that the cholesterol drug simvastatin is more effective at lowering cholesterol levels when taken at night rather than during the day.",
+            "zh": "50多年前,研究人员发现降胆固醇药物辛伐他汀在夜间服用比白天服用更能有效降低胆固醇水平。"
+          },
+          {
+            "en": "This is because the liver enzyme(酶) these drugs target is more active at night.",
+            "zh": "这是因为这些药物针对的肝酶在夜间更为活跃。"
+          }
+        ],
+        [
+          {
+            "en": "Taking medicine at the wrong time can even cause harm.",
+            "zh": "在错误的时间服药甚至可能造成伤害。"
+          },
+          {
+            "en": "My colleagues and I wondered whether midazolam, the most common sedative(镇静剂) used in surgical procedures worldwide, might interfere with the internal clock that protects the heart at night.",
+            "zh": "我和同事们想知道咪达唑仑——全球外科手术中最常用的镇静剂——是否会干扰夜间保护心脏的内部时钟。"
+          },
+          {
+            "en": "Currently, there are no guidelines regarding when midazolam should be administered.",
+            "zh": "目前,关于何时应给予咪达唑仑尚无指南。"
+          }
+        ],
+        [
+          {
+            "en": "More research is needed to determine the best times to administer treatments for different diseases.",
+            "zh": "需要更多研究来确定针对不同疾病实施治疗的最佳时间。"
+          },
+          {
+            "en": "I believe taking drug timing into account could help make treatments more effective and help more people worldwide.",
+            "zh": "我相信将药物给药时间纳入考虑可以帮助使治疗更有效,并帮助全世界更多的人。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What do we learn from the passage about the timing of our behaviors?",
+          "options": {
+            "A": "It has a considerable impact on our health.",
+            "B": "It confines us to a 24-hour day-night cycle.",
+            "C": "It requires us to follow a particular rhythm.",
+            "D": "It holds the key to all human body functions."
+          },
+          "answer": "A",
+          "stem_zh": "关于我们安排各种行为的时间，本文告诉我们什么？",
+          "options_zh": {
+            "A": "它对我们的健康有很大影响。",
+            "B": "它把我们的活动限制在 24 小时的昼夜周期之内。",
+            "C": "它要求我们遵循特定的节律。",
+            "D": "它是决定人体所有机能的关键。"
+          },
+          "evidence": [
+            3,
+            4
+          ],
+          "explanation": "人体功能遵循昼夜节律，运动或进食的时间会显著影响健康。原文以夜间进食可能导致体重增加为例。"
+        },
+        {
+          "no": 47,
+          "stem": "What does the author say about the proteins in our body?",
+          "options": {
+            "A": "They can modify the effects of medicines in different ways.",
+            "B": "They can reduce unwanted side effects of certain medicines.",
+            "C": "Their reaction to medicines changes during the day-night cycle.",
+            "D": "Their design determines how differently they react to medicines."
+          },
+          "answer": "C",
+          "stem_zh": "关于人体内的蛋白质，作者说了什么？",
+          "options_zh": {
+            "A": "它们能以不同方式改变药物的作用。",
+            "B": "它们能减轻某些药物的不良副作用。",
+            "C": "它们对药物的反应会随昼夜周期而变化。",
+            "D": "它们的构造决定了它们对药物反应的差异。"
+          },
+          "evidence": [
+            5,
+            6
+          ],
+          "explanation": "作为药物作用靶点的一些蛋白质也有昼夜节律，它们在一天中的不同时间对同一药物反应不同。"
+        },
+        {
+          "no": 48,
+          "stem": "What do doctors do when prescribing medicine for people?",
+          "options": {
+            "A": "They give little thought to the time of taking it for maximum effect.",
+            "B": "They rarely consider which medicine works better for which patient.",
+            "C": "They tell patients its possible side effects during a period of 24 hours.",
+            "D": "They tell patients to comply with the directions of drug manufacturers."
+          },
+          "answer": "A",
+          "stem_zh": "医生给人开药时通常怎么做？",
+          "options_zh": {
+            "A": "很少考虑什么时间用药能达到最佳疗效。",
+            "B": "很少考虑哪种药对哪位患者更有效。",
+            "C": "告知患者在 24 小时内可能出现的副作用。",
+            "D": "告知患者按药品制造商的说明用药。"
+          },
+          "evidence": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "explanation": "用药时间可能影响疗效，但医生开药时很少考虑最佳服药时间。作者接着解释了这一现象的两个原因。"
+        },
+        {
+          "no": 49,
+          "stem": "Why do doctors advise patients to take most drugs in the morning or in the evening?",
+          "options": {
+            "A": "To discourage them from making complaints.",
+            "B": "To ensure they take the drugs as instructed.",
+            "C": "To comply with new research findings strictly.",
+            "D": "To guarantee the maximum effect of the drugs."
+          },
+          "answer": "B",
+          "stem_zh": "为什么医生建议患者在早晨或晚上服用大多数药物？",
+          "options_zh": {
+            "A": "让患者少提投诉。",
+            "B": "确保患者遵照医嘱服药。",
+            "C": "严格遵循新的研究发现。",
+            "D": "保证药物发挥最大疗效。"
+          },
+          "evidence": [
+            11,
+            12
+          ],
+          "explanation": "多数药物尚未研究不同时段的效果。安排早上或晚上服用，主要是为了让患者能按照医嘱用药。"
+        },
+        {
+          "no": 50,
+          "stem": "What does the author suggest near the end of the passage?",
+          "options": {
+            "A": "Considering drug-taking timing when prescribing drugs for patients.",
+            "B": "Making treatments less complex by taking drug timing into account.",
+            "C": "Conducting more studies to find out the best timing for treating different diseases.",
+            "D": "Finding out the most effective drugs for treating diseases through further research."
+          },
+          "answer": "C",
+          "stem_zh": "作者在文章接近结尾处提出什么建议？",
+          "options_zh": {
+            "A": "给患者开药时考虑服药时间。",
+            "B": "将用药时机纳入考虑，让治疗变得更简单。",
+            "C": "开展更多研究，找出治疗不同疾病的最佳时机。",
+            "D": "通过进一步研究找出治疗疾病最有效的药物。"
+          },
+          "evidence": [
+            17,
+            18,
+            19
+          ],
+          "explanation": "结尾明确提出，需要进一步研究不同疾病的最佳给药时间。选项 C 同时涵盖了进一步研究、给药时间和不同疾病。"
+        }
+      ]
+    },
+    {
+      "id": "2025-12-1-careful2",
+      "set": 1,
+      "part": 2,
+      "title": "The number of Americans working in their 70s is skyrocketing",
+      "title_zh": "年过七十仍在工作的美国人数量激增",
+      "paragraphs": [
+        [
+          {
+            "en": "Katharine Abraham, an economics professor, was chatting with her hairdresser(理发师) about retirement plans.",
+            "zh": "经济学教授Katharine Abraham正在与她的理发师闲聊退休计划。"
+          },
+          {
+            "en": "The economist said she plans to continue working because she wants to.",
+            "zh": "这位经济学家说她计划继续工作，因为她想这样做。"
+          },
+          {
+            "en": "The hairdresser agreed but for a different reason: She needs the money.",
+            "zh": "理发师表示同意，但原因不同：她需要钱。"
+          },
+          {
+            "en": "Both scenarios(情况) are contributing to a big increase in the number of people in the U.S. working into their 70s.",
+            "zh": "这两种情况都促使美国70多岁仍在工作的人数大幅增加。"
+          }
+        ],
+        [
+          {
+            "en": "Over the past 20 years, the share of Americans working in their 70s has risen from less than 10% to nearly 15%.",
+            "zh": "在过去20年里，70多岁仍在工作的美国人比例已从不到10%上升到近15%。"
+          }
+        ],
+        [
+          {
+            "en": "In addition to people being healthier and living much longer, economists say that a combination of financial considerations such as years of slow rise in real wages and a shift away from traditional pensions in the private sector are some of the reasons people delay retirement.",
+            "zh": "除了人们更健康、寿命更长之外，经济学家表示，实际工资多年缓慢增长以及私营部门传统养老金制度的转变等一系列财务因素，是人们推迟退休的部分原因。"
+          },
+          {
+            "en": "The decline of manufacturing and the increase in the number of people working in less labor-intensive occupations also has contributed to the trend, says Abraham, who researches work and retirement decisions of older Americans.",
+            "zh": "制造业的衰落和从事劳动密集程度较低职业的人数增加也促成了这一趋势，研究美国老年人工作和退休决策的Abraham说。"
+          },
+          {
+            "en": "\"Which matters more depends on what your history up until that point has been in the type of work you're doing,\" Abraham says.",
+            "zh": "Abraham说：\"哪个因素更重要取决于你在那之前从事的工作类型的历史。\""
+          }
+        ],
+        [
+          {
+            "en": "The overall trend is hitting Americans of all different levels of educational attainment, although the percentages vary by category.",
+            "zh": "这一总体趋势正影响着所有不同教育程度的美国人，尽管各类别的百分比有所不同。"
+          },
+          {
+            "en": "The share of Americans with bachelor's degrees who were working into their 70s reached nearly 20% in 2018.",
+            "zh": "拥有学士学位的美国人中，在70多岁仍在工作的比例在2018年达到近20%。"
+          },
+          {
+            "en": "For those with a high school degree or less, the proportion of those working in their 70s had risen to around 10%, while those with some college education were in the middle at around 15%.",
+            "zh": "对于那些拥有高中或更低学历的人，70多岁仍在工作的比例已上升至约10%,而那些受过一些大学教育的人则处于中间水平，约为15%。"
+          }
+        ],
+        [
+          {
+            "en": "Martin Neil Baily, an economist who is leading a research project on retirement security, notes that quitting a career can lead to feelings of isolation and loneliness, particularly for men.",
+            "zh": "正在领导一项退休保障研究项目的经济学家Martin Neil Baily指出，结束职业生涯可能会导致孤立感和孤独感，尤其是对男性而言。"
+          },
+          {
+            "en": "He suggests that many college-educated workers are choosing to stay in the labor force more for social benefits than for financial reasons.",
+            "zh": "他认为，许多受过大学教育的工作者选择留在劳动力市场更多是为了社交利益而非经济原因。"
+          },
+          {
+            "en": "They're also more likely to be in professional occupations where they tend to enjoy their work more.",
+            "zh": "他们也更有可能从事专业职业，往往更享受自己的工作。"
+          },
+          {
+            "en": "Workers in more physical jobs, meanwhile, may be more likely to look forward to retiring, Baily says, suggesting those who stay on are more likely doing so for financial reasons.",
+            "zh": "与此同时,从事体力工作的工作者可能更倾向于期待退休，Baily说，这表明那些继续工作的人更有可能是出于经济原因。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What do we learn from the passage about the economics professor and her hairdresser?",
+          "options": {
+            "A": "They differ in their reasons for continuing to work.",
+            "B": "They are both committed to working into their 70s.",
+            "C": "They are happy about their current financial situation.",
+            "D": "They hold different views about postponing retirement."
+          },
+          "answer": "A",
+          "stem_zh": "关于那位经济学教授和她的理发师，本文告诉我们什么？",
+          "options_zh": {
+            "A": "两人继续工作的原因不同。",
+            "B": "两人都打定主意工作到七十多岁。",
+            "C": "两人都对目前的财务状况感到满意。",
+            "D": "两人对推迟退休有不同看法。"
+          },
+          "evidence": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "explanation": "两人都打算继续工作，经济学教授出于个人意愿，理发师则是因为需要收入。"
+        },
+        {
+          "no": 52,
+          "stem": "What is one of the reasons for people to delay retirement?",
+          "options": {
+            "A": "More and more people have switched to less intellectually challenging jobs.",
+            "B": "The number of jobs suitable for older people has increased in the private sector.",
+            "C": "The rate of wage increase in terms of purchasing power has slowed down for years.",
+            "D": "More and more people in the workplace find it hard to rely on traditional pensions."
+          },
+          "answer": "C",
+          "stem_zh": "人们推迟退休的原因之一是什么？",
+          "options_zh": {
+            "A": "越来越多的人换成了对脑力要求较低的工作。",
+            "B": "私营部门适合年长者的岗位增加了。",
+            "C": "按购买力衡量，工资增长速度已持续多年放缓。",
+            "D": "越来越多的在职者发现，传统养老金难以依靠。"
+          },
+          "evidence": [
+            6
+          ],
+          "explanation": "原文把实际工资多年增长缓慢列为延迟退休的经济原因之一。选项中的购买力对应扣除物价影响后的实际工资。"
+        },
+        {
+          "no": 53,
+          "stem": "What is the general trend in people delaying retirement?",
+          "options": {
+            "A": "The higher their earnings, the more likely they are tempted to delay retirement.",
+            "B": "Those who have more job satisfaction tend to retire later than those who have less.",
+            "C": "More men than women are likely to stay in the labor force until their late seventies.",
+            "D": "The higher their educational level, the more likely they are to delay retirement."
+          },
+          "answer": "D",
+          "stem_zh": "哪些人更倾向推迟退休？",
+          "options_zh": {
+            "A": "收入越高，越容易产生推迟退休的念头。",
+            "B": "工作满意度较高的人，通常比较不满意的人退休更晚。",
+            "C": "与女性相比，更多男性可能一直工作到接近八十岁。",
+            "D": "受教育程度越高，越有可能推迟退休。"
+          },
+          "evidence": [
+            9,
+            10,
+            11
+          ],
+          "explanation": "有学士学位的人到了七十多岁仍工作的比例近 20%，上过大学的人约 15%，高中或以下学历的人约 10%。数据体现了教育程度与继续工作的关系。"
+        },
+        {
+          "no": 54,
+          "stem": "What is the chief reason for college-educated workers delaying retirement according to an economist?",
+          "options": {
+            "A": "Enjoying financial security.",
+            "B": "Staying connected socially.",
+            "C": "Contributing more professionally.",
+            "D": "Increasing social security payments."
+          },
+          "answer": "B",
+          "stem_zh": "据一位经济学家所说，受过大学教育的劳动者推迟退休的主要原因是什么？",
+          "options_zh": {
+            "A": "获得经济保障。",
+            "B": "保持社会联系。",
+            "C": "在职业上作出更多贡献。",
+            "D": "提高社会保障金的领取金额。"
+          },
+          "evidence": [
+            12,
+            13,
+            14
+          ],
+          "explanation": "经济学家指出，退出职场可能带来孤独感，受过大学教育的人继续工作更多是为了保持社交联系。"
+        },
+        {
+          "no": 55,
+          "stem": "What does the passage say about people doing manual work?",
+          "options": {
+            "A": "They are eager to enjoy life after retiring.",
+            "B": "They are likely to have financial troubles.",
+            "C": "They generally don't enjoy doing it.",
+            "D": "They tend to anticipate retirement."
+          },
+          "answer": "D",
+          "stem_zh": "本文怎样描述从事体力劳动的人？",
+          "options_zh": {
+            "A": "他们渴望退休后享受生活。",
+            "B": "他们很可能遇到经济困难。",
+            "C": "他们一般不喜欢干体力活。",
+            "D": "他们往往盼着退休。"
+          },
+          "evidence": [
+            15
+          ],
+          "explanation": "原文说从事体力工作的人更可能盼望退休，其中选择继续工作的人更可能是出于经济考虑。"
+        }
+      ]
+    },
+    {
+      "id": "2025-12-2-careful1",
+      "set": 2,
+      "part": 1,
+      "title": "Teens reject junk food when healthy eating is framed as rebellion",
+      "title_zh": "把健康饮食看作反叛，青少年就会拒绝垃圾食品",
+      "paragraphs": [
+        [
+          {
+            "en": "Junk food is now a staple of many Americans' diets.",
+            "zh": "垃圾食品现在已成为许多美国人饮食的主要组成部分。"
+          },
+          {
+            "en": "Advertising campaigns from the snack food companies, often featuring sports stars, send the message that we can neutralize any negative effects of consuming their products simply by getting more physical exercise.",
+            "zh": "零食公司的广告宣传活动常常以体育明星为代言人,传递这样一种信息:我们可以仅仅通过增加体育锻炼来抵消食用其产品的任何负面影响。"
+          },
+          {
+            "en": "But recent studies show a lack of exercise is not to blame for rising obesity rates.",
+            "zh": "但最近的研究表明,缺乏锻炼并不是肥胖率上升的罪魁祸首。"
+          },
+          {
+            "en": "Bad diets are.",
+            "zh": "不良饮食才是。"
+          }
+        ],
+        [
+          {
+            "en": "Interventions(干预) to help reduce junk food consumption are especially important for children and teenagers.",
+            "zh": "帮助减少垃圾食品消费的干预措施对儿童和青少年尤为重要。"
+          },
+          {
+            "en": "Prevention is better than cure because obesity is so difficult to treat.",
+            "zh": "预防胜于治疗,因为肥胖症非常难以治疗。"
+          },
+          {
+            "en": "Unfortunately, while health education has shown some success among young children, teens have been harder to reach.",
+            "zh": "不幸的是,尽管健康教育在幼儿中取得了一些成功,但青少年却更难触及。"
+          }
+        ],
+        [
+          {
+            "en": "Now a large-scale study has tried an innovative approach to change teenagers' attitudes towards healthy eating, and the results are promising.",
+            "zh": "现在,一项大规模研究尝试了一种创新方法来改变青少年对健康饮食的态度,结果令人鼓舞。"
+          },
+          {
+            "en": "The researchers argued that previous interventions have probably been unsuccessful because of a major flaw: they focused on a future, healthier you and assumed that this would be enough motivation for teenagers.",
+            "zh": "研究人员认为,以往的干预措施可能不成功是因为存在一个重大缺陷:它们关注的是未来更健康的你,并假定这足以激励青少年。"
+          },
+          {
+            "en": "In contrast, the new intervention cleverly exploits teenagers' instinct for rebelliousness and autonomy, and the value they place on social justice.",
+            "zh": "相比之下,新的干预措施巧妙地利用了青少年的叛逆和自主本能,以及他们对社会公正的重视。"
+          }
+        ],
+        [
+          {
+            "en": "To do this, researchers had students read an article on the food industry.",
+            "zh": "为此,研究人员让学生阅读一篇关于食品行业的文章。"
+          },
+          {
+            "en": "It revealed a secret about the manipulative and deceptive strategies used to make junk food more addictive and characterize the products as healthy.",
+            "zh": "文章揭示了一个秘密,即用于使垃圾食品更容易上瘾并将产品标榜为健康食品的操纵性和欺骗性策略。"
+          },
+          {
+            "en": "The article also explained how advertising campaigns specifically target very young and poor people, causing harm for these vulnerable groups.",
+            "zh": "文章还解释了广告宣传活动如何专门针对非常年幼和贫困的人群,对这些弱势群体造成伤害。"
+          },
+          {
+            "en": "Afterwards, the participants read a fictional survey of teens who wanted to \"fight back against the companies by buying and eating less processed food\"",
+            "zh": "之后,参与者阅读了一份虚构的青少年调查,这些青少年想要\"通过少购买和少食用加工食品来反击这些公司\"。"
+          }
+        ],
+        [
+          {
+            "en": "After the intervention, participants associated healthy eating with autonomy and social justice.",
+            "zh": "干预之后,参与者将健康饮食与自主和社会公正联系起来。"
+          },
+          {
+            "en": "The teenagers also rated healthy eating as being more appealing.",
+            "zh": "青少年还认为健康饮食更具吸引力。"
+          }
+        ],
+        [
+          {
+            "en": "Importantly, there were also some promising effects of the new intervention on actual behavior.",
+            "zh": "重要的是,新的干预措施对实际行为也产生了一些令人鼓舞的影响。"
+          },
+          {
+            "en": "A day later the students were offered a choice of snacks and drinks in a seemingly unrelated context.",
+            "zh": "一天后,学生们在一个看似无关的情境中被提供零食和饮料的选择。"
+          },
+          {
+            "en": "The teens chose healthy snacks and drinks (such as fruit or water) more often over unhealthy options (like biscuits and soda).",
+            "zh": "青少年更多地选择健康的零食和饮料(如水果或水),而不是不健康的选项(如饼干和苏打水)。"
+          },
+          {
+            "en": "Apparently associating a healthy diet with teenagers' own values seems to be a promising avenue to prevent obesity.",
+            "zh": "显然,将健康饮食与青少年自身的价值观联系起来似乎是预防肥胖的一个有希望的途径。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What do we learn about advertising campaigns from the snack food companies?",
+          "options": {
+            "A": "They convey the idea that their products are ok if consumers exercise more.",
+            "B": "They send the message that bad diets are responsible for Americans' obesity.",
+            "C": "They usually feature sports stars to emphasize the benefits of their snack foods.",
+            "D": "They claim that lack of exercise is to blame for the increasing obesity rates."
+          },
+          "answer": "A",
+          "stem_zh": "关于零食公司的广告宣传，我们了解到什么？",
+          "options_zh": {
+            "A": "它们传达的意思是，消费者只要多运动，吃这些零食就没问题。",
+            "B": "它们传达的意思是，不良饮食造成了美国人的肥胖问题。",
+            "C": "它们通常请体育明星出镜，强调自家零食的好处。",
+            "D": "它们声称肥胖率上升应归咎于缺乏运动。"
+          },
+          "evidence": [
+            2
+          ],
+          "explanation": "零食广告传递的意思是，只要增加运动，就能抵消吃这些产品带来的负面影响。"
+        },
+        {
+          "no": 47,
+          "stem": "What does the passage say about health education?",
+          "options": {
+            "A": "It has shed light on teens' instinct for rebellion and autonomy.",
+            "B": "It has placed much more emphasis on cure than on prevention.",
+            "C": "It has contributed little to the campaigns against obesity.",
+            "D": "It has largely failed to turn teens away from junk food."
+          },
+          "answer": "D",
+          "stem_zh": "本文怎样评价健康教育？",
+          "options_zh": {
+            "A": "它帮助人们了解青少年叛逆和追求自主的本能。",
+            "B": "它对治疗的重视远大于对预防的重视。",
+            "C": "它对抗击肥胖的行动贡献不大。",
+            "D": "它基本没能让青少年远离垃圾食品。"
+          },
+          "evidence": [
+            5,
+            6,
+            7
+          ],
+          "explanation": "健康教育在年幼儿童中有一定成效，但更难影响青少年，因此过去很难让青少年少吃垃圾食品。"
+        },
+        {
+          "no": 48,
+          "stem": "What is a major flaw in previous interventions to help reduce junk food consumption?",
+          "options": {
+            "A": "They motivated teens to stay away from junk food only temporarily.",
+            "B": "They focused on the benefits young people would reap in the future.",
+            "C": "They were based on the assumption that motivation was the only key.",
+            "D": "They were incapable of appealing to teens' instinct for rebelliousness."
+          },
+          "answer": "B",
+          "stem_zh": "过去旨在减少垃圾食品消费的干预措施有哪个主要缺陷？",
+          "options_zh": {
+            "A": "它们只能暂时激励青少年远离垃圾食品。",
+            "B": "它们着眼于年轻人将来会获得的好处。",
+            "C": "它们基于这样一种假设：动机是唯一的关键。",
+            "D": "它们无法利用青少年天生的叛逆倾向。"
+          },
+          "evidence": [
+            9
+          ],
+          "explanation": "过去的干预把重点放在将来会更健康，并假定未来收益足以激励青少年改变现在的饮食。"
+        },
+        {
+          "no": 49,
+          "stem": "In what way is the new intervention innovative?",
+          "options": {
+            "A": "It emphasizes people's sense of social responsibility.",
+            "B": "It cleverly exploits teenagers' personal weaknesses.",
+            "C": "It takes advantage of teenagers' natural inclination.",
+            "D": "It promises immediate rather than future benefits."
+          },
+          "answer": "C",
+          "stem_zh": "新的干预措施有什么创新之处？",
+          "options_zh": {
+            "A": "它强调人们的社会责任感。",
+            "B": "它巧妙利用了青少年个人的弱点。",
+            "C": "它利用了青少年的天性。",
+            "D": "它承诺让人立刻获益，而非将来获益。"
+          },
+          "evidence": [
+            10,
+            12,
+            13,
+            14
+          ],
+          "explanation": "新做法借助青少年反抗操控、重视自主和社会公正的倾向，把少买加工食品变成一种主动选择。"
+        },
+        {
+          "no": 50,
+          "stem": "What conclusion can be drawn from the new research?",
+          "options": {
+            "A": "A totally different approach could be adopted to combat advertising campaigns for snack food.",
+            "B": "An effective intervention has to be found to persuade teenagers to switch to a healthier lifestyle.",
+            "C": "Obesity can be hopefully prevented by building links between teenagers' values and healthy eating.",
+            "D": "An innovative way to beat obesity is to expose food companies' manipulative and deceptive practices."
+          },
+          "answer": "C",
+          "stem_zh": "这项新研究可以得出什么结论？",
+          "options_zh": {
+            "A": "可采用完全不同的办法应对零食广告宣传。",
+            "B": "必须找到有效的干预手段，说服青少年改用更健康的生活方式。",
+            "C": "把青少年的价值观和健康饮食联系起来，有望预防肥胖。",
+            "D": "揭露食品企业操纵和欺骗消费者的做法，是对抗肥胖的一种创新途径。"
+          },
+          "evidence": [
+            15,
+            16,
+            19,
+            20
+          ],
+          "explanation": "青少年将健康饮食与自身价值观联系起来后，更常选择健康零食和饮料。作者据此认为，这种联系有望帮助预防肥胖。"
+        }
+      ]
+    },
+    {
+      "id": "2025-12-2-careful2",
+      "set": 2,
+      "part": 2,
+      "title": "What Do Babies Dream About?",
+      "title_zh": "婴儿会梦见什么？",
+      "paragraphs": [
+        [
+          {
+            "en": "Adults dream during REM (rapid eye movement) sleep and infants have loads of REM.",
+            "zh": "成年人在REM（快速眼动）睡眠期间做梦，而婴儿有大量的REM睡眠。"
+          },
+          {
+            "en": "So, it might be fair to assume that babies have tons of dreams.",
+            "zh": "因此，可以合理地假设婴儿有很多梦。"
+          },
+          {
+            "en": "But scientists believe REM serves a completely different purpose for newborns and infants than dreaming.",
+            "zh": "但科学家认为，REM对新生儿和婴儿的作用与做梦完全不同。"
+          },
+          {
+            "en": "When babies are in REM, it allows their brain to develop pathways, connections, and eventually, learn languages.",
+            "zh": "当婴儿处于REM状态时,它使他们的大脑得以发展路径、建立连接，并最终学习语言。"
+          }
+        ],
+        [
+          {
+            "en": "Since your baby doesn't dream at this stage of brain development, it's safe to assume babies do not have nightmares, either.",
+            "zh": "由于你的宝宝在大脑发育的这个阶段不做梦，可以有把握地认为婴儿也不会做噩梦。"
+          },
+          {
+            "en": "Nightmares stem from exposure to trauma(创伤), an overactive imagination, and the normal stresses of everyday life.",
+            "zh": "噩梦源于创伤经历、过度活跃的想象力以及日常生活中的正常压力。"
+          }
+        ],
+        [
+          {
+            "en": "Are you wondering, what do babies dream about?",
+            "zh": "你是否想知道，婴儿梦见什么？"
+          },
+          {
+            "en": "Good question, but the answer is nothing!",
+            "zh": "好问题，但答案是什么都没有！"
+          }
+        ],
+        [
+          {
+            "en": "So, when do babies start dreaming?",
+            "zh": "那么，婴儿什么时候开始做梦？"
+          },
+          {
+            "en": "The general consensus is that they start dreaming around the age of two.",
+            "zh": "普遍的共识是他们在两岁左右开始做梦。"
+          }
+        ],
+        [
+          {
+            "en": "Psychologist David Foulkes studies children (from very small kids to teens) to bring the secrets of their dreams to the light of day.",
+            "zh": "心理学家David Foulkes研究儿童（从幼儿到青少年）以将他们梦境的秘密揭示出来。"
+          },
+          {
+            "en": "In his lab, he lets kids fall asleep and then wakes them 3 times a night and asks them to describe what they recall.",
+            "zh": "在他的实验室里，他让孩子们入睡，然后在夜间唤醒他们3次，让他们描述自己记得的内容。"
+          }
+        ],
+        [
+          {
+            "en": "Foulkes' findings are unsurprising.",
+            "zh": "Foulkes的发现并不令人惊讶。"
+          },
+          {
+            "en": "Basically, little kids have little dreams.",
+            "zh": "基本上，小孩子做小梦。"
+          },
+          {
+            "en": "But exactly what kids see while dreaming depends on their age.",
+            "zh": "但孩子们在做梦时看到的具体内容取决于他们的年龄。"
+          },
+          {
+            "en": "As children develop and grow, their dreams do too.",
+            "zh": "随着儿童的发育和成长，他们的梦境也在发展。"
+          }
+        ],
+        [
+          {
+            "en": "Dreams of very small kids are usually just snapshots(快照), looking much more like a slideshow than a movie, when compared to the dreams of adults.",
+            "zh": "与成年人的梦境相比，幼儿的梦境通常只是快照，看起来更像幻灯片而不是电影。"
+          },
+          {
+            "en": "They heavily feature animals and other familiar sights, like images of people eating.",
+            "zh": "梦境中大量出现动物和其他熟悉的景象，比如人们吃东西的画面。"
+          },
+          {
+            "en": "According to Foulkes, \"Children's dream life…seems to be similar to their waking imagination and narration.\"",
+            "zh": "根据Foulkes的说法，\"儿童的梦境生活……似乎与他们清醒时的想象和叙述相似。\""
+          }
+        ],
+        [
+          {
+            "en": "Kids ages 5 – 9 begin seeing moving images and characters in action.",
+            "zh": "5至9岁的孩子开始看到移动的图像和活动中的人物。"
+          },
+          {
+            "en": "Dreams now include multiple events strung together, one after the other.",
+            "zh": "梦境现在包含一个接一个串联起来的多个事件。"
+          },
+          {
+            "en": "They also start developing greater ability to remember dreams.",
+            "zh": "他们也开始发展出更强的记忆梦境的能力。"
+          },
+          {
+            "en": "Still, that's not always the case: When roused during REM sleep, 25% of the kids in Foulkes' studies had no recollection of dreaming, a trend that continues through age 9.",
+            "zh": "不过，情况并非总是如此：在Foulkes的研究中，当在REM睡眠期间被唤醒时，25%的孩子不记得做过梦，这一趋势持续到9岁。"
+          }
+        ],
+        [
+          {
+            "en": "So, if your baby seems to be in a stressful state while sleeping or is upset upon waking, there may be other factors at play.",
+            "zh": "因此，如果你的宝宝在睡眠时似乎处于紧张状态或醒来时感到不安，可能还有其他因素在起作用。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What do scientists think of REM?",
+          "options": {
+            "A": "It is a sign of dreaming in adults and infants alike.",
+            "B": "It is essential to human beings' language learning.",
+            "C": "It determines the formation of connections in the brain.",
+            "D": "It performs a different function in babies than in adults."
+          },
+          "answer": "D",
+          "stem_zh": "科学家如何看待快速眼动睡眠？",
+          "options_zh": {
+            "A": "它是成人和婴儿都在做梦的迹象。",
+            "B": "它对人类学习语言至关重要。",
+            "C": "它决定了大脑中各种连接的形成。",
+            "D": "它在婴儿身上发挥的作用与在成人身上不同。"
+          },
+          "evidence": [
+            1,
+            3,
+            4
+          ],
+          "explanation": "成年人会在快速眼动睡眠阶段做梦。科学家认为，这一阶段对婴儿另有作用，例如帮助大脑建立连接。"
+        },
+        {
+          "no": 52,
+          "stem": "What can we infer about nightmares from the passage?",
+          "options": {
+            "A": "They occur often in people with an active imagination.",
+            "B": "They occur in people suffering from emotional stress.",
+            "C": "They vary in different stages of brain development.",
+            "D": "They appear in the sleep of both adults and infants."
+          },
+          "answer": "B",
+          "stem_zh": "从本文可以对噩梦作出什么推断？",
+          "options_zh": {
+            "A": "想象力活跃的人经常做噩梦。",
+            "B": "承受情绪压力的人会做噩梦。",
+            "C": "在大脑发育的不同阶段，噩梦会有所不同。",
+            "D": "成人和婴儿都会在睡眠中做噩梦。"
+          },
+          "evidence": [
+            5,
+            6
+          ],
+          "explanation": "文中把日常生活中的压力与创伤等因素列为噩梦的来源，因此可以推知，承受情绪压力的人可能会做噩梦。"
+        },
+        {
+          "no": 53,
+          "stem": "What is the aim of psychologist David Foulkes' study?",
+          "options": {
+            "A": "To reveal the secrets of children's dreams.",
+            "B": "To see if children start dreaming at age two.",
+            "C": "To solve the mystery of dreaming and brain growth.",
+            "D": "To confirm the general consensus on when kids dream."
+          },
+          "answer": "A",
+          "stem_zh": "心理学家戴维·福克斯的研究目的是什么？",
+          "options_zh": {
+            "A": "揭开儿童梦境的秘密。",
+            "B": "看看儿童是否从两岁开始做梦。",
+            "C": "解开做梦与大脑发育之谜。",
+            "D": "证实关于儿童何时做梦的普遍看法。"
+          },
+          "evidence": [
+            11,
+            12
+          ],
+          "explanation": "研究的目标是了解儿童梦境的秘密。研究者把睡着的孩子叫醒，请他们描述记得的梦境。"
+        },
+        {
+          "no": 54,
+          "stem": "What are Foulkes' findings about kids' dreams?",
+          "options": {
+            "A": "They feature strange animals.",
+            "B": "They are unsurprising to adults.",
+            "C": "They grow and evolve with age.",
+            "D": "They reflect kids' waking life."
+          },
+          "answer": "C",
+          "stem_zh": "福克斯关于儿童梦境有什么发现？",
+          "options_zh": {
+            "A": "梦里常有奇怪的动物。",
+            "B": "这些梦不会令成年人感到惊讶。",
+            "C": "儿童的梦会随着年龄增长而发展变化。",
+            "D": "梦境反映了儿童清醒时的生活。"
+          },
+          "evidence": [
+            14,
+            15,
+            16,
+            17,
+            20,
+            21
+          ],
+          "explanation": "孩子的梦随年龄发展。年龄较小时多见静态画面，大一些后会看到动作和连续发生的事件。"
+        },
+        {
+          "no": 55,
+          "stem": "What can we assume about babies who appear upset upon waking?",
+          "options": {
+            "A": "They have been roused against their will.",
+            "B": "They have been disturbed by a nightmare.",
+            "C": "They have trouble recollecting the images of their dreams.",
+            "D": "They have been affected by something other than dreaming."
+          },
+          "answer": "D",
+          "stem_zh": "对于醒来时显得不安的婴儿，我们可以推测什么？",
+          "options_zh": {
+            "A": "他们是被强行唤醒的。",
+            "B": "他们是被噩梦惊扰的。",
+            "C": "他们很难回想起梦中的画面。",
+            "D": "他们受到了做梦以外的某种因素影响。"
+          },
+          "evidence": [
+            3,
+            5,
+            24
+          ],
+          "explanation": "文中认为婴儿在这一阶段还不会做梦，因此睡醒时显得不安可能另有原因。"
+        }
+      ]
     }
   ],
   "dictionary": {
@@ -4786,6 +6095,140 @@
     "preschooler": "n. 学龄前儿童",
     "salmonella": "n. 沙门氏菌",
     "trade-off": "n. 权衡；取舍",
-    "vulnerability": "n. 脆弱性；易受影响的程度"
+    "vulnerability": "n. 脆弱性；易受影响的程度",
+    "a": "art. 一个；某个；每一",
+    "able": "adj. 能够的；有能力的",
+    "about": "prep./adv. 关于；大约",
+    "after": "prep./conj./adv. 在……之后；后来",
+    "age": "n. 年龄；时代；v. 变老",
+    "all": "det./pron./adv. 全部；所有；完全",
+    "also": "adv. 也；此外",
+    "among": "prep. 在……之中；在……之间",
+    "an": "art. 一个；某个，用在元音音素前",
+    "and": "conj. 和；而且；然后",
+    "any": "det./pron. 任何；一些",
+    "are": "v. 是；处于……状态；构成进行时或被动语态（be 的现在时形式）",
+    "around": "prep./adv. 在……周围；大约；到处",
+    "as": "prep./conj./adv. 作为；当……时；因为；如同",
+    "at": "prep. 在某处或某时；以某种速度或水平",
+    "babies": "n. 婴儿（baby 的复数）",
+    "be": "v. 是；存在；处于某种状态",
+    "because": "conj. 因为",
+    "been": "v. 曾经是；曾经去过（be 的过去分词）",
+    "best": "adj./adv./n. 最好的；最出色地；最好的人或事物",
+    "better": "adj./adv. 更好的；更好地（good 或 well 的比较级）",
+    "between": "prep. 在两者之间；从……到……之间",
+    "both": "det./pron./adv. 两者都；既……又……",
+    "but": "conj./prep. 但是；除……之外",
+    "by": "prep. 在……旁边；由；通过；不迟于；相差",
+    "can": "modal v. 能；可以；可能；n. 罐头",
+    "children": "n. 儿童；子女（child 的复数）",
+    "could": "modal v. 能够；可能；可用于委婉请求（can 的过去式）",
+    "day": "n. 一天；白天",
+    "did": "v. 做过（do 的过去式，也用作助动词）",
+    "different": "adj. 不同的；各不相同的",
+    "do": "v. 做；执行；也用作助动词",
+    "does": "v. 做（do 的第三人称单数，也用作助动词）",
+    "doing": "v. 正在做；做这件事（do 的 -ing 形式）",
+    "during": "prep. 在……期间",
+    "each": "det./pron. 每个；各自",
+    "even": "adv. 甚至；adj. 平坦的；偶数的",
+    "exercise": "n./v. 锻炼；练习；v. 行使",
+    "find": "v. 找到；发现；认为",
+    "first": "adj./adv./n. 第一；最初；首先",
+    "food": "n. 食物；食品",
+    "for": "prep./conj. 为了；对……而言；持续；因为",
+    "from": "prep. 从；来自；由……引起",
+    "good": "adj. 好的；有益的；擅长的；n. 益处",
+    "had": "v. 有；已经……（have 的过去式或过去分词）",
+    "happier": "adj. 更开心的；更幸福的（happy 的比较级）",
+    "has": "v. 有；已经……（have 的第三人称单数）",
+    "have": "v. 有；吃或喝；经历；构成完成时",
+    "health": "n. 健康；健康状况",
+    "healthier": "adj. 更健康的；更有益于健康的（healthy 的比较级）",
+    "healthy": "adj. 健康的；有益于健康的",
+    "help": "v./n. 帮助；协助",
+    "higher": "adj./adv. 更高的；更高地（high 的比较级）",
+    "how": "adv. 怎样；以何种方式；到何种程度",
+    "if": "conj. 如果；是否",
+    "in": "prep./adv. 在……中；处于某种状态；在……之后",
+    "into": "prep. 进入；变成；对……感兴趣",
+    "is": "v. 是；处于……状态；构成进行时或被动语态（be 的第三人称单数）",
+    "it": "pron. 它；也用作形式主语或宾语",
+    "its": "det. 它的",
+    "know": "v. 知道；了解；认识",
+    "learn": "v. 学习；得知；学会",
+    "like": "v. 喜欢；prep. 像；例如",
+    "little": "adj./det./adv. 小的；很少；几乎没有",
+    "many": "det./pron. 许多；许多人或事物",
+    "may": "modal v. 可能；可以",
+    "medicine": "n. 药；医学",
+    "more": "det./adv./pron. 更多；更；另外",
+    "most": "det./adv./pron. 大多数；最多；最",
+    "much": "det./adv./pron. 许多；很；多得",
+    "music": "n. 音乐；乐曲",
+    "new": "adj. 新的；刚出现的",
+    "night": "n. 夜晚",
+    "no": "det./adv. 没有；不",
+    "not": "adv. 不；不是",
+    "number": "n. 数量；数字；号码；v. 给……编号",
+    "of": "prep. ……的；属于；由……组成",
+    "often": "adv. 经常；常常",
+    "on": "prep./adv. 在……上；关于；在某天；继续",
+    "one": "num./pron. 一；一个人或事物",
+    "only": "adv./adj. 只；仅仅；唯一的",
+    "or": "conj. 或者；否则",
+    "other": "adj./pron. 其他的；另外的人或事物",
+    "our": "det. 我们的",
+    "out": "adv./prep. 在外面；向外；离开",
+    "over": "prep./adv. 在……上方；超过；在……期间；结束",
+    "own": "adj. 自己的；v. 拥有",
+    "parents": "n. 父母；家长（parent 的复数）",
+    "passage": "n. 短文；段落；通道；经过",
+    "people": "n. 人们；人民；民族",
+    "retirement": "n. 退休；退休生活",
+    "say": "v. 说；表示；比方说",
+    "so": "adv./conj. 如此；因此；所以",
+    "some": "det./pron. 一些；某个；有些",
+    "studies": "n. 研究（study 的复数）；v. 学习、研究（study 的第三人称单数）",
+    "study": "n./v. 学习；研究；n. 书房",
+    "such": "det./pron. 这样的；此类的；例如",
+    "take": "v. 拿；带走；花费（时间）；服用",
+    "teens": "n. 青少年；十几岁的年龄段",
+    "than": "conj./prep. 比；用于比较",
+    "that": "det./pron./conj. 那个；那；引导从句",
+    "the": "art. 这；那；用于特指已知的人或事物",
+    "their": "det. 他们的；她们的；它们的",
+    "them": "pron. 他们；她们；它们（宾格）",
+    "there": "adv. 在那里；也用于 there be 结构表示存在",
+    "these": "det./pron. 这些（this 的复数）",
+    "they": "pron. 他们；她们；它们",
+    "think": "v. 想；思考；认为",
+    "this": "det./pron. 这；这个",
+    "those": "det./pron. 那些（that 的复数）",
+    "time": "n. 时间；时刻；次数；v. 为……计时",
+    "to": "prep. 到；向；对于；不定式标记",
+    "together": "adv. 一起；共同；合在一起",
+    "two": "num. 二；两个",
+    "us": "pron. 我们（宾格）",
+    "use": "v./n. 使用；利用；用途",
+    "very": "adv. 很；非常；adj. 正是的；恰好的",
+    "was": "v. 曾是；当时处于（be 的过去时单数形式）",
+    "we": "pron. 我们（主格）",
+    "were": "v. 曾是；当时处于（be 的过去时形式）",
+    "what": "pron./det. 什么；所……的事物",
+    "when": "adv./conj. 何时；当……时",
+    "whether": "conj. 是否；不论",
+    "which": "pron./det. 哪个；哪些；引导定语从句",
+    "while": "conj./n. 当……时；而；虽然；一段时间",
+    "who": "pron. 谁；引导指人的定语从句",
+    "why": "adv. 为什么；……的原因",
+    "will": "modal v. 将；愿意；n. 意志；遗嘱",
+    "with": "prep. 和……一起；用；带有；随着",
+    "work": "v./n. 工作；起作用；作品",
+    "would": "modal v. 将会；愿意；过去常常",
+    "way": "n. 方法；道路；方向",
+    "you": "pron. 你；你们",
+    "your": "det. 你的；你们的"
   }
 }
