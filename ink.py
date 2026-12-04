@@ -38,11 +38,13 @@ def index_key(index):
 
 
 class InkOverlay:
-    def __init__(self, text, pen_settings, save, erase):
+    def __init__(self, text, pen_settings, save, erase, space_held):
         self.text = text
         self.pen_settings = pen_settings
         self.save = save
         self.erase = erase
+        self.space_held = space_held
+        self.primary_pan = False
         self.scale = text.winfo_fpixels("1i") / 96
         self.link_distance = 3 * SAMPLE_DISTANCE * self.scale
         self.tool = None
@@ -117,6 +119,7 @@ class InkOverlay:
     def set_tool(self, tool, eraser_size, whole):
         self.finish()
         self.pan_y = None
+        self.primary_pan = False
         self.tool = tool
         self.whole = whole
         self.radius = ERASER_DIAMETERS[eraser_size] * self.scale / 2
@@ -138,12 +141,11 @@ class InkOverlay:
     def layout(self, starts):
         # Keys follow the source content when the text widget is rebuilt or wrapped.
         self.ordered_blocks = [(key, start) for key, start in starts.items()]
-        self.block_positions = [index_key(start) for _, start in self.ordered_blocks]
+        self.block_positions = [index_key(self.text.index(start)) for _, start in self.ordered_blocks]
         self.blocks = {}
         ends = [start for _, start in self.ordered_blocks[1:]] + [self.text.index("end")]
         for (key, start), end in zip(self.ordered_blocks, ends):
-            length = self.text.count(start, end, "indices")
-            self.blocks[key] = (start, length[0] if length else 0)
+            self.blocks[key] = (start, end, self.text.source_length(start, end, "indices"))
         self.viewport_changed()
 
     def pointer(self, event):
@@ -186,18 +188,25 @@ class InkOverlay:
             self.preview()
 
     def anchor(self, x, y):
-        index = self.text.index(f"@{round(x)},{round(y)}")
-        box = self.text.bbox(index)
+        display_index = self.text.index(f"@{round(x)},{round(y)}")
+        index = self.text.source_at(display_index)
+        if index is None:
+            return None
+        box = self.text.bbox(index if self.text.compare(index, "<", display_index) else display_index)
         position = bisect_right(self.block_positions, index_key(index)) - 1
         if box is None or position < 0:
             return None
         key, start = self.ordered_blocks[position]
-        distance = self.text.count(start, index, "indices")
-        return key, distance[0] if distance else 0, round((x - box[0]) / self.scale, 2), round((y - box[1]) / self.scale, 2)
+        distance = self.text.source_length(start, index, "indices")
+        return key, distance, round((x - box[0]) / self.scale, 2), round((y - box[1]) / self.scale, 2)
 
     def press(self, event):
         if self.tool is None:
             return None
+        self.text.scroll_animation.cancel()
+        if self.space_held() or ctypes.windll.user32.GetKeyState(0x20) & 0x8000:
+            self.primary_pan = True
+            return self.pan_start(event)
         self.text.focus_set()
         self.finish()
         self.gesture = self.tool
@@ -206,6 +215,8 @@ class InkOverlay:
         return "break"
 
     def draw(self, event):
+        if self.primary_pan:
+            return self.pan_move(event)
         if self.tool is None:
             return None
         if self.gesture is not None and self.pan_y is None:
@@ -213,6 +224,9 @@ class InkOverlay:
         return "break"
 
     def release(self, event):
+        if self.primary_pan:
+            self.primary_pan = False
+            return self.pan_end(event)
         if self.tool is None:
             return None
         if self.gesture is not None and self.pan_y is None:
@@ -313,6 +327,7 @@ class InkOverlay:
     def pan_start(self, event):
         if self.tool is None:
             return None
+        self.text.scroll_animation.cancel()
         self.finish()
         self.preview()
         self.pan_y = event.y_root
@@ -439,8 +454,12 @@ class InkOverlay:
         key, offset, dx, dy = point
         anchor = (key, offset)
         if anchor not in self.boxes:
-            start, length = self.blocks.get(key, ("", 0))
-            self.boxes[anchor] = self.text.bbox(f"{start}+{offset}indices") if 0 <= offset < length else None
+            start, end, length = self.blocks.get(key, ("", "", 0))
+            box = None
+            if 0 <= offset < length:
+                index = self.text.source_index(start, end, offset, "indices")
+                box = self.text.bbox(self.text.display_index(index))
+            self.boxes[anchor] = box
         box = self.boxes[anchor]
         return (box[0] + dx * self.scale, box[1] + dy * self.scale) if box else None
 

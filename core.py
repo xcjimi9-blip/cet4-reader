@@ -8,8 +8,12 @@ from pathlib import Path
 
 
 LETTERS = "ABCD"
-VERSION = "2.4"
+VERSION = "2.6"
 EXAM_SECONDS = 25 * 60
+EXAM_NOTICE_SECONDS = 5 * 60
+TIMERS = {"off": "不计时", "summary": "交卷后显示总用时", "live": "做题时显示"}
+FONT_FAMILIES = ("Georgia", "Times New Roman", "Arial")
+FONT_SIZES = {"small": ("小", -2), "medium": ("中", 0), "large": ("大", 2)}
 WORD = re.compile(r"[A-Za-z]+(?:[’'-][A-Za-z]+)*")
 HOME = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "CET4Reader"
 
@@ -21,6 +25,13 @@ def load_bank(path):
 
 def normalize_word(word):
     return word.lower().replace("’", "'")
+
+
+def format_duration(seconds):
+    if seconds is None:
+        return "未计时"
+    minutes, remainder = divmod(seconds, 60)
+    return f"{minutes:02d}:{remainder:02d}"
 
 
 def find_word(dictionary, word):
@@ -40,6 +51,18 @@ def find_word(dictionary, word):
     return key, ""
 
 
+@dataclass(frozen=True)
+class Preferences:
+    timer: str = "live"
+    family: str = FONT_FAMILIES[0]
+    size: str = "medium"
+    quick_lookup: bool = False
+
+    @property
+    def font_delta(self):
+        return FONT_SIZES[self.size][1]
+
+
 @dataclass
 class Attempt:
     mode: str
@@ -50,21 +73,42 @@ class Attempt:
     ended: float | None = None
     marks: dict = field(default_factory=dict)
     ink: dict = field(default_factory=dict)
+    timer: str = "live"
 
     @property
     def aids_open(self):
         return self.mode == "training" or self.ended is not None
 
-    def seconds(self, now=None):
+    def elapsed(self, now=None):
         when = self.ended if self.ended is not None else (time.monotonic() if now is None else now)
-        elapsed = max(0, int(when - self.started))
+        return max(0, int(when - self.started))
+
+    def seconds(self, now=None):
+        elapsed = self.elapsed(now)
         return max(0, EXAM_SECONDS - elapsed) if self.mode == "exam" else elapsed
+
+    @property
+    def duration(self):
+        if self.mode == "training" and self.timer == "off":
+            return None
+        if self.timed_out:
+            return EXAM_SECONDS
+        return self.elapsed()
+
+    @property
+    def timed_out(self):
+        return self.mode == "exam" and self.ended == self.started + EXAM_SECONDS
+
+    @property
+    def target(self):
+        article = self.articles[0]["id"]
+        return article.rsplit("-", 1)[0] if self.mode == "exam" else article
 
     def due(self, now=None):
         return self.mode == "exam" and self.ended is None and self.seconds(now) == 0
 
-    def answer(self, article, number, letter):
-        if self.ended is None and not self.due() and letter in tuple(LETTERS):
+    def answer(self, article, number, letter, now=None):
+        if self.ended is None and not self.due(now) and letter in tuple(LETTERS):
             self.answers[(article, number)] = letter
 
     def submit(self, now=None):
@@ -101,7 +145,8 @@ class Records:
             raise
 
     def _initialize(self):
-        required_objects = {"vocabulary", "mistakes", "highlights", "ink_strokes", "ink_by_article"}
+        required_objects = {"vocabulary", "mistakes", "highlights", "ink_strokes", "ink_by_article",
+                            "reader_preferences", "best_results", "vocabulary_focus"}
         objects = {name for name, in self.db.execute(
             "SELECT name FROM sqlite_master WHERE type IN ('table', 'index')"
         )}
@@ -116,6 +161,7 @@ class Records:
             CREATE TABLE IF NOT EXISTS vocabulary (
                 word TEXT PRIMARY KEY, surface TEXT, meaning TEXT, context TEXT, origin TEXT
             );
+            CREATE TABLE IF NOT EXISTS vocabulary_focus (word TEXT PRIMARY KEY);
             CREATE TABLE IF NOT EXISTS mistakes (
                 article TEXT, number INTEGER, chosen TEXT, attempts INTEGER,
                 PRIMARY KEY (article, number)
@@ -130,6 +176,13 @@ class Records:
                 width TEXT NOT NULL DEFAULT 'medium', fragments TEXT
             );
             CREATE INDEX IF NOT EXISTS ink_by_article ON ink_strokes(article, id);
+            CREATE TABLE IF NOT EXISTS reader_preferences (
+                name TEXT PRIMARY KEY, value TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS best_results (
+                mode TEXT NOT NULL, target TEXT NOT NULL, correct INTEGER NOT NULL,
+                total INTEGER NOT NULL, elapsed INTEGER, PRIMARY KEY (mode, target)
+            );
             """)
             columns = {column[1] for column in self.db.execute("PRAGMA table_info(ink_strokes)")}
             if "width" not in columns:
@@ -147,7 +200,25 @@ class Records:
                   context=excluded.context, origin=excluded.origin
             """, (word, surface, meaning, context, origin))
 
-    def record_mistakes(self, results):
+    def preferences(self):
+        values = dict(self.db.execute("SELECT name, value FROM reader_preferences"))
+        defaults = Preferences()
+        return Preferences(
+            values.get("timer") if values.get("timer") in TIMERS else defaults.timer,
+            values.get("family") if values.get("family") in FONT_FAMILIES else defaults.family,
+            values.get("size") if values.get("size") in FONT_SIZES else defaults.size,
+            values.get("quick_lookup") == "1",
+        )
+
+    def save_preferences(self, preferences):
+        with self.db:
+            self.db.executemany("INSERT INTO reader_preferences VALUES (?, ?) "
+                                "ON CONFLICT(name) DO UPDATE SET value=excluded.value",
+                                (("timer", preferences.timer), ("family", preferences.family),
+                                 ("size", preferences.size), ("quick_lookup", str(int(preferences.quick_lookup)))))
+
+    def record_submission(self, attempt):
+        results = attempt.results()
         wrong = [
             (article["id"], question["no"], chosen)
             for article, question, chosen in results if chosen != question["answer"]
@@ -158,11 +229,42 @@ class Records:
                 ON CONFLICT(article, number) DO UPDATE SET
                   chosen=excluded.chosen, attempts=mistakes.attempts+1
             """, wrong)
+            self.db.execute("""
+                INSERT INTO best_results VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(mode, target) DO UPDATE SET
+                  correct=excluded.correct, total=excluded.total, elapsed=excluded.elapsed
+                WHERE excluded.correct > best_results.correct OR (
+                    excluded.correct = best_results.correct AND excluded.elapsed IS NOT NULL
+                    AND (best_results.elapsed IS NULL OR excluded.elapsed < best_results.elapsed)
+                )
+            """, (attempt.mode, attempt.target, len(results) - len(wrong), len(results), attempt.duration))
+
+    def best_results(self):
+        return {(mode, target): (correct, total, elapsed) for mode, target, correct, total, elapsed
+                in self.db.execute("SELECT mode, target, correct, total, elapsed FROM best_results")}
 
     def vocabulary(self):
         return self.db.execute(
             "SELECT word, surface, meaning, context, origin FROM vocabulary ORDER BY word"
         ).fetchall()
+
+    def focused_words(self):
+        return {word for (word,) in self.db.execute("SELECT word FROM vocabulary_focus")}
+
+    def word_focus(self, word):
+        row = self.db.execute(
+            """SELECT vocabulary_focus.word IS NOT NULL FROM vocabulary
+               LEFT JOIN vocabulary_focus USING (word) WHERE vocabulary.word = ?""", (word,)
+        ).fetchone()
+        return None if row is None else bool(row[0])
+
+    def set_word_focus(self, word, focused):
+        with self.db:
+            if focused:
+                self.db.execute("INSERT OR IGNORE INTO vocabulary_focus SELECT word FROM vocabulary WHERE word = ?",
+                                (word,))
+            else:
+                self.db.execute("DELETE FROM vocabulary_focus WHERE word = ?", (word,))
 
     def mistakes(self):
         return self.db.execute(

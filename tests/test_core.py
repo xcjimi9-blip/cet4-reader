@@ -4,7 +4,7 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
-from core import EXAM_SECONDS, Attempt, Records, Stroke, find_word, load_bank
+from core import EXAM_SECONDS, Attempt, Preferences, Records, Stroke, find_word, load_bank
 
 
 class AttemptTests(unittest.TestCase):
@@ -47,6 +47,59 @@ class RecordsTests(unittest.TestCase):
             with closing(records.db):
                 self.assertEqual(records.strokes("example"),
                                  [Stroke(1, "article", "red", "medium", [[["title", 0, 0, 0]]])])
+
+    def test_preferences_survive_reopening_the_database(self):
+        records = Records(self.path)
+        expected = Preferences("summary", "Arial", "large", quick_lookup=True)
+        with closing(records.db):
+            self.assertEqual(records.preferences(), Preferences())
+            records.save_preferences(expected)
+        records = Records(self.path)
+        with closing(records.db):
+            self.assertEqual(records.preferences(), expected)
+
+    def test_word_focus_migrates_and_survives_dictionary_updates(self):
+        with closing(sqlite3.connect(self.path)) as old, old:
+            old.execute("CREATE TABLE vocabulary (word TEXT PRIMARY KEY, surface TEXT, meaning TEXT, context TEXT, origin TEXT)")
+            old.execute("INSERT INTO vocabulary VALUES ('focus', 'focus', 'old meaning', 'context', 'origin')")
+        records = Records(self.path)
+        with closing(records.db):
+            self.assertIs(records.word_focus("focus"), False)
+            records.set_word_focus("missing", True)
+            records.set_word_focus("focus", True)
+            records.remember("focus", "focused", "new meaning", "new context", "origin")
+            self.assertEqual(records.focused_words(), {"focus"})
+        records = Records(self.path)
+        with closing(records.db):
+            self.assertIs(records.word_focus("focus"), True)
+            self.assertIsNone(records.word_focus("missing"))
+            self.assertEqual(records.vocabulary()[0][1:3], ("focused", "new meaning"))
+            records.set_word_focus("focus", False)
+            self.assertIs(records.word_focus("focus"), False)
+
+    def test_exam_and_training_keep_separate_best_scores_and_associated_times(self):
+        article = {"id": "2026-06-1-careful1", "questions": [{"no": 46, "answer": "A"}, {"no": 47, "answer": "B"}]}
+        records = Records(self.path)
+        with closing(records.db):
+            for mode, timer, answers, elapsed in (
+                    ("training", "off", {46: "A"}, 5),
+                    ("training", "summary", {46: "A"}, 14),
+                    ("training", "live", {46: "A"}, 11),
+                    ("training", "live", {}, 3),
+                    ("exam", "off", {46: "A", 47: "B"}, 12)):
+                attempt = Attempt(mode, [article], started=100, timer=timer)
+                attempt.answers = {(article["id"], no): choice for no, choice in answers.items()}
+                attempt.submit(now=100 + elapsed)
+                records.record_submission(attempt)
+            self.assertEqual(records.best_results(), {
+                ("training", "2026-06-1-careful1"): (1, 2, 11),
+                ("exam", "2026-06-1"): (2, 2, 12),
+            })
+            untimed = Attempt("training", [article], started=100, timer="off")
+            untimed.answers = {(article["id"], 46): "A", (article["id"], 47): "B"}
+            untimed.submit(now=123)
+            records.record_submission(untimed)
+            self.assertEqual(records.best_results()["training", article["id"]], (2, 2, None))
 
 
 class DictionaryTests(unittest.TestCase):

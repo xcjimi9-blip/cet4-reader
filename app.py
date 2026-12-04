@@ -1,26 +1,32 @@
 import argparse
 import ctypes
 import logging
+import re
 import sqlite3
 import sys
 import tkinter as tk
-from dataclasses import dataclass
+from collections import deque
+from dataclasses import replace
 from pathlib import Path
-from tkinter import font, messagebox
+from tkinter import messagebox
 
-from core import HOME, LETTERS, VERSION, WORD, Attempt, Records, Stroke, find_word, load_bank
+from core import (EXAM_NOTICE_SECONDS, EXAM_SECONDS, FONT_FAMILIES, FONT_SIZES, HOME, LETTERS, TIMERS,
+                  VERSION, WORD,
+                  Attempt, Preferences, Records, Stroke, find_word, format_duration, load_bank)
 from ink import PEN_COLORS, TRANSPARENT_COLOR, InkOverlay, make_transparent
 from offline import TranslationWorker
 from option_rows import OptionRows
 from records_view import RecordsView
-from ui import (ACCENT, BAR, BG, CHINESE, ENGLISH, GOOD, BAD, INK, LINE, MUTED,
-                SLOT, WASH, WHITE, Button, Card, Scrollbar, Tooltip, draw_icon, light_caption, px,
-                raster_icon, rounded)
+from study_text import StudyText
+from ui import (ACCENT, BAD, BAD_WASH, BAR, BG, CHINESE, ENGLISH, INK, LINE, MUTED, NUMBER_FONT,
+                SLOT, WASH, WHITE, Animation, Button, Card, Scrollbar, SegmentedControl, SplitPane, Tooltip,
+                blend, draw_icon, hide_floating, light_caption, px, raster_icon, rounded, show_floating)
 
 
 ROOT = Path(__file__).resolve().parent
-SELECT_PROMPT = "选中原文或题目文字后点击翻译"
 LOGGER = logging.getLogger(__name__)
+ARTICLE_SIZES = {"small": 12.5, "medium": 13.5, "large": 15}
+PART_OF_SPEECH = re.compile(r"^((?:adj|adv|conj|det|interj|n|num|prep|pron|v|vi|vt)\.)\s*(.+)$", re.S)
 
 
 def records_busy(error):
@@ -30,96 +36,86 @@ def records_busy(error):
 
 def paper_label(article):
     year, month, _ = article["id"].split("-", 2)
-    return f"{year} 年 {int(month)} 月第 {article['set']} 套"
+    return f"{year} 年 {int(month)} 月 · 第 {article['set']} 套"
 
 
-@dataclass(frozen=True)
-class Segment:
-    key: str
-    start: str
-    end: str
-    english: str
-    chinese: str
+def best_label(result):
+    correct, total, elapsed = result
+    timing = "未计时" if elapsed is None else f"用时 {format_duration(elapsed)}"
+    return f"已做 · 最佳 {correct}/{total} · {timing}"
 
 
-class StudyText(tk.Text):
-    def __init__(self, parent, *, size=13, padding=20, **kwargs):
-        typeface = font.Font(root=parent, family=ENGLISH, size=size)
-        super().__init__(parent, bg=WHITE, fg=INK, relief="flat", bd=0,
-                         height=1, width=1, wrap="word", font=(ENGLISH, size),
-                         padx=px(parent, padding), pady=0, selectbackground="#cde8db",
-                         spacing2=round(typeface.metrics("linespace") * 0.72),
-                         selectforeground=INK, exportselection=False, **kwargs)
-        self.segments = []
-        self.ink_starts = {}
-        self.tag_configure("title", font=(ENGLISH, size + 7, "bold"), spacing2=px(self, 3), spacing3=px(self, 9))
-        self.tag_configure("label", font=(CHINESE, 10), foreground=MUTED, spacing3=px(self, 4))
-        self.tag_configure("stem", font=(ENGLISH, size, "bold"))
-        self.tag_configure("paragraph", spacing3=px(self, 6))
-        self.tag_configure("correct", font=(CHINESE, 10), foreground=GOOD)
-        self.tag_configure("incorrect", font=(CHINESE, 10), foreground=BAD)
-        self.tag_configure("explanation", font=(CHINESE, 10), foreground=INK)
-        self.tag_configure("evidence", background="#ffebad")
-        self.tag_configure("marker", background="#fff176")
-        self.tag_raise("sel")
-        self.configure(state="disabled")
+class LookupPopover(tk.Toplevel):
+    def __init__(self, root, surface, word, set_focus):
+        super().__init__(root, bg=LINE)
+        self.withdraw()
+        self.overrideredirect(True)
+        self.transient(root)
+        self.attributes("-topmost", root.attributes("-topmost"))
+        self.word, self.set_focus = word, set_focus
+        self.focused_word = False
+        panel = tk.Frame(self, bg=WHITE, padx=px(self, 13), pady=px(self, 11))
+        panel.pack(fill="both", expand=True, padx=1, pady=1)
+        top = tk.Frame(panel, bg=WHITE)
+        top.pack(fill="x")
+        tk.Label(top, text=surface, font=(ENGLISH, 15, "bold"), bg=WHITE, fg=INK).pack(side="left")
+        self.star = Button(top, "☆", self.toggle_star, kind="ghost", tooltip="标记或取消重点")
+        self.part = tk.Label(panel, font=(CHINESE, 9), bg=SLOT, fg=MUTED, padx=px(self, 6))
+        self.meaning = tk.Label(panel, font=(CHINESE, 11), bg=WHITE, fg=INK, justify="left", anchor="w",
+                                wraplength=px(self, 290))
+        self.meaning.pack(fill="x", pady=(px(self, 5), 0))
 
-    def reset(self):
-        self.configure(state="normal")
-        self.delete("1.0", "end")
-        self.segments.clear()
-        self.ink_starts.clear()
+    def show_result(self, result, saved, pending):
+        message = result or ("正在离线查词…" if pending else "离线翻译失败，请重试。")
+        match = PART_OF_SPEECH.match(message)
+        if match and not pending:
+            part, message = match.groups()
+            self.part.configure(text=part)
+            self.part.pack(anchor="w", before=self.meaning, pady=(px(self, 4), 0))
+        else:
+            self.part.pack_forget()
+        self.meaning.configure(text=message + ("" if saved else "\n单词本保存失败"))
 
-    def end(self):
-        return self.index("end-1c")
+    def show_star(self, focused):
+        if focused is None:
+            self.star.pack_forget()
+            return
+        self.focused_word = focused
+        self.star.configure(text="★" if focused else "☆")
+        self.star.set_visual("selected", focused)
+        self.star.pack(side="right", padx=(px(self, 12), 0))
 
-    def write(self, value, *tags):
-        self.insert("end", value, tags)
+    def toggle_star(self):
+        if self.set_focus(self.word, not self.focused_word):
+            self.show_star(not self.focused_word)
 
-    def ink_block(self, key):
-        self.ink_starts[key] = self.end()
+    def open_at(self, x, y, line_height):
+        self.anchor = x, y, line_height
+        self.update_idletasks()
+        x, y = self.location()
+        show_floating(self, x, y)
+        self.lift()
 
-    def segment(self, key, en, zh, *tags):
-        start = self.end()
-        self.write(en, *tags)
-        end = self.end()
-        self.segments.append(Segment(key, start, end, en, zh))
-        return start, end
+    def location(self):
+        x, y, line_height = self.anchor
+        root = self.master
+        edge = px(root, 6)
+        left, top = root.winfo_rootx() + edge, root.winfo_rooty() + edge
+        right, bottom = left + root.winfo_width() - 2 * edge, top + root.winfo_height() - 2 * edge
+        width, height = self.winfo_reqwidth(), self.winfo_reqheight()
+        x = max(left, min(right - width, x))
+        y = y + edge if y + height + edge <= bottom else y - height - line_height
+        return max(0, x), max(0, min(bottom - height, max(top, y)))
 
-    def selected(self):
-        if not self.tag_ranges("sel"):
-            return []
-        return list(self.intersections("sel.first", "sel.last"))
-
-    def intersections(self, lo, hi):
-        # The option badges and explanatory text are outside the translatable runs.
-        for segment in self.segments:
-            start = lo if self.compare(lo, ">", segment.start) else segment.start
-            end = hi if self.compare(hi, "<", segment.end) else segment.end
-            if self.compare(start, "<", end):
-                yield segment, self.index(start), self.index(end)
-
-    def restore_markers(self, saved):
-        for segment in self.segments:
-            count = self.count(segment.start, segment.end, "chars")
-            length = count[0] if count else 0
-            for start, end in saved.get(segment.key, ()):
-                if 0 <= start < end <= length:
-                    self.tag_add("marker", f"{segment.start}+{start}c", f"{segment.start}+{end}c")
-
-    def update_markers(self, ranges, action):
-        change = self.tag_add if action == "add" else self.tag_remove
-        for _, start, end in ranges:
-            change("marker", start, end)
-        updates = {segment.key: [] for segment, _, _ in ranges}
-        tagged = self.tag_ranges("marker")
-        for lo, hi in zip(tagged[::2], tagged[1::2]):
-            for segment, start, end in self.intersections(lo, hi):
-                if segment.key in updates:
-                    first = self.count(segment.start, start, "chars")
-                    last = self.count(segment.start, end, "chars")
-                    updates[segment.key].append((first[0] if first else 0, last[0]))
-        return updates
+    def reposition(self):
+        self.update_idletasks()
+        if not self.winfo_exists():
+            return
+        if self.animation.job is not None:
+            self.animation.cancel()
+            self.attributes("-alpha", 1)
+        x, y = self.location()
+        self.geometry(f"+{x}+{y}")
 
 
 class Reader:
@@ -136,15 +132,27 @@ class Reader:
         self.bank = bank
         self.articles = {a["id"]: a for a in bank["articles"]}
         self.records = Records(db_path)
+        self.preferences = self.records.preferences()
         self.attempt = None
         self.submission_pending = False
         self.current = 0
         self.filter_wrong = False
         self.selection = None
         self.token = 0
-        self.translating = False
+        self.translation_pane = None
+        self.translation_pins = {}
+        self.translation_parts = deque()
+        self.translation_job = None
+        self.translation_waiting = None
+        self.lookup_window = None
+        self.lookup_pane = None
+        self.notice = self.notice_job = None
+        self.notice_seen = False
+        self.study_header = None
+        self.vocabulary_quiz = False
         self.translations = TranslationWorker(ROOT / "models")
         self.pen_active = False
+        self.pan_space = False
         self.ink_tool = tk.StringVar(root, "pen")
         self.pen_color = tk.StringVar(root, "red")
         self.pen_width = tk.StringVar(root, "medium")
@@ -154,10 +162,12 @@ class Reader:
         self.exam_ink_history = {}
         self.ink_strokes = []
         self.record_selection = {}
-        self.header = tk.Frame(root, bg=BAR, padx=px(root, 22), pady=px(root, 10))
+        self.header = tk.Frame(root, bg=BAR)
         self.header.pack(fill="x")
-        self.header.grid_columnconfigure((0, 2), weight=1, uniform="header")
-        brand = tk.Frame(self.header, bg=BAR)
+        self.library_header = tk.Frame(self.header, bg=BAR, padx=px(root, 22), pady=px(root, 9))
+        self.library_header.pack(fill="x")
+        self.library_header.grid_columnconfigure((0, 2), weight=1, uniform="header")
+        brand = tk.Frame(self.library_header, bg=BAR)
         brand.grid(row=0, column=0, sticky="w")
         icon = tk.Canvas(brand, width=px(brand, 28), height=px(brand, 28), bg=BAR,
                          highlightthickness=0, bd=0)
@@ -165,18 +175,18 @@ class Reader:
         rounded(icon, 0, 0, px(icon, 28), px(icon, 28), px(icon, 8), fill=WASH, outline="")
         draw_icon(icon, "book", px(icon, 5), px(icon, 5), px(icon, 18), ACCENT)
         self.label(brand, "CET-4 Reader", size=12, bg=BAR, bold=True).pack(side="left")
-        segments = Card(self.header, outer=BAR, fill=SLOT, radius=11, padding=3, shadow=False)
-        segments.grid(row=0, column=1)
-        self.nav_buttons = {}
-        for label, view in (("题库", "home"), ("错题本", "mistakes"), ("单词本", "vocabulary")):
-            button = Button(segments.body, label, lambda v=view: self.navigate(v), kind="segment")
-            button.pack(side="left", padx=px(root, 1))
-            self.nav_buttons[view] = button
+        self.navigation = SegmentedControl(self.library_header,
+                                           {"home": "题库", "mistakes": "错题本", "vocabulary": "单词本"},
+                                           self.navigate)
+        self.navigation.grid(row=0, column=1)
+        self.settings_button = self.button(self.library_header, "设置", lambda: self.navigate("settings"), kind="ghost")
+        self.settings_button.grid(row=0, column=2, sticky="e")
         tk.Frame(root, bg=LINE, height=1).pack(fill="x")
         self.host = tk.Frame(root, bg=BG)
         self.host.pack(fill="both", expand=True)
         self.root.protocol("WM_DELETE_WINDOW", self.close)
         self.root.bind("<Escape>", self.escape_pen, add="+")
+        self.root.bind("<Control-z>", self.undo_shortcut, add="+")
         self.show_home()
         light_caption(root)
         self.clock_timer = self.root.after(160, self.tick)
@@ -190,8 +200,9 @@ class Reader:
                         font=(CHINESE, size, "bold" if bold else "normal"), **kwargs)
 
     def select_nav(self, view):
-        for name, button in self.nav_buttons.items():
-            button.set_visual("selected", name == view)
+        self.library_header.pack(fill="x")
+        self.navigation.select(view)
+        self.settings_button.set_visual("selected", view == "settings")
 
     def centered(self, maximum):
         container = tk.Frame(self.host, bg=BG)
@@ -203,9 +214,13 @@ class Reader:
         return body
 
     def clear(self):
-        self.token += 1
+        self.clear_translation(immediate=True)
+        self.hide_exam_notice()
+        self.notice = None
+        if self.study_header is not None:
+            self.study_header.destroy()
+            self.study_header = None
         self.selection = None
-        self.translating = False
         self.pen_active = False
         self.record_deselect = None
         for child in self.host.winfo_children():
@@ -213,7 +228,7 @@ class Reader:
 
     def confirm_leave(self, action):
         if self.submission_pending:
-            return messagebox.askyesno("错题记录待保存", f"可返回作答页重试保存。确定{action}并放弃本次错题记录吗？",
+            return messagebox.askyesno("成绩和错题记录待保存", f"可返回阅卷页重试保存。确定{action}并放弃本次记录吗？",
                                        parent=self.root, default="no")
         if self.attempt and self.attempt.ended is None:
             return messagebox.askyesno("结束当前作答", f"{action}会结束这次作答。确定{action}吗？",
@@ -227,7 +242,7 @@ class Reader:
             self.set_pen(False)
         try:
             {"home": self.show_home, "mistakes": self.show_mistakes,
-             "vocabulary": self.show_vocabulary}[view]()
+             "vocabulary": self.show_vocabulary, "settings": self.show_settings}[view]()
         except sqlite3.Error as error:
             LOGGER.exception("读取学习记录失败")
             detail = "学习记录正在被其他程序占用。" if records_busy(error) else "无法读取学习记录。"
@@ -240,17 +255,20 @@ class Reader:
         if self.confirm_leave("退出"):
             if self.pen_active:
                 self.set_pen(False)
+            self.clear_translation(immediate=True)
+            self.hide_exam_notice()
             self.root.after_cancel(self.clock_timer)
             self.root.after_cancel(self.translation_timer)
             self.records.db.close()
             self.root.destroy()
 
     def show_home(self):
+        best = self.records.best_results()
         self.clear()
         self.select_nav("home")
         surface = self.centered(920)
-        self.label(surface, "四级仔细阅读", size=23, bold=True).pack(anchor="w")
-        self.label(surface, "训练按篇正计时，考试按套倒计时 25 分钟。",
+        self.label(surface, "四级仔细阅读", size=18, bold=True).pack(anchor="w")
+        self.label(surface, f"训练按篇进行。考试每套限时 {EXAM_SECONDS // 60} 分钟，到时自动交卷。",
                    fg=MUTED).pack(anchor="w", pady=(px(surface, 5), px(surface, 18)))
 
         canvas = tk.Canvas(surface, bg=BG, bd=0, highlightthickness=0)
@@ -285,7 +303,7 @@ class Reader:
         for article in self.articles.values():
             session = article["id"].rsplit("-", 1)[0]
             papers.setdefault(session, []).append(article)
-        for articles in papers.values():
+        for session, articles in papers.items():
             card = Card(papers_view, padding=16)
             card.pack(fill="x", pady=(0, px(surface, 13)))
             heading = tk.Frame(card.body, bg=WHITE)
@@ -293,94 +311,168 @@ class Reader:
             self.label(heading, paper_label(articles[0]), bg=WHITE, size=15, bold=True).pack(side="left")
             self.button(heading, "开始考试 · 10 题",
                         lambda items=articles: self.start("exam", items), primary=True).pack(side="right")
+            exam_result = best.get(("exam", session))
+            if exam_result is not None:
+                self.label(card.body, best_label(exam_result), bg=WHITE, fg=ACCENT, size=10).pack(
+                    anchor="w", pady=(0, px(card, 4)))
             for article in articles:
                 tk.Frame(card.body, bg=LINE, height=1).pack(fill="x", pady=px(card, 4))
                 row = tk.Frame(card.body, bg=WHITE)
                 row.pack(fill="x")
                 self.label(row, f"第 {article['part']} 篇", fg=MUTED, bg=WHITE).pack(side="left", padx=(0, px(row, 13)))
                 self.button(row, "单篇训练", lambda item=article: self.start("training", [item])).pack(side="right")
-                title = tk.Label(row, text=article["title"], anchor="w", justify="left", wraplength=px(row, 500),
+                details = tk.Frame(row, bg=WHITE)
+                details.pack(side="left", fill="x", expand=True, padx=(0, px(row, 12)))
+                title = tk.Label(details, text=article["title"], anchor="w", justify="left", wraplength=px(row, 500),
                                  bg=WHITE, fg=INK, font=(ENGLISH, 12))
-                title.pack(side="left", fill="x", expand=True, padx=(0, px(row, 12)))
-                title.bind("<Configure>", lambda event: event.widget.configure(wraplength=event.width))
+                title.pack(fill="x")
+                details.bind("<Configure>", lambda event, label=title: label.configure(wraplength=event.width))
+                training_result = best.get(("training", article["id"]))
+                if training_result is not None:
+                    self.label(details, best_label(training_result), bg=WHITE, fg=ACCENT, size=10).pack(anchor="w")
         bind_scrolling(canvas)
 
+    def show_settings(self):
+        self.clear()
+        self.select_nav("settings")
+        surface = self.centered(680)
+        self.label(surface, "设置", size=18, bold=True).pack(anchor="w", pady=(0, px(surface, 16)))
+        card = Card(surface, padding=18)
+        card.pack(fill="x")
+        timer = tk.StringVar(surface, self.preferences.timer)
+        family = tk.StringVar(surface, self.preferences.family)
+        size = tk.StringVar(surface, self.preferences.size)
+        for title, variable, choices in (
+                ("训练计时", timer, TIMERS.items()),
+                ("英文字体", family, ((name, name) for name in FONT_FAMILIES)),
+                ("字号", size, ((key, label) for key, (label, _) in FONT_SIZES.items()))):
+            self.label(card.body, title, bg=WHITE, size=13, bold=True).pack(anchor="w")
+            row = tk.Frame(card.body, bg=WHITE)
+            row.pack(fill="x", pady=(px(card, 4), px(card, 13)))
+            for key, label in choices:
+                face = (key, 11) if variable is family else (CHINESE, 11)
+                button = tk.Radiobutton(row, text=label, variable=variable, value=key, font=face, bg=BAR,
+                                        activebackground=SLOT, fg=INK, selectcolor=WASH, highlightthickness=1,
+                                        highlightbackground=WHITE, highlightcolor=ACCENT, indicatoron=False,
+                                        padx=px(row, 11), pady=px(row, 4), bd=0, relief="flat", overrelief="flat")
+                button.pack(side="left", padx=(0, px(row, 12)))
+        actions = tk.Frame(card.body, bg=WHITE)
+        actions.pack(fill="x")
+        status = self.label(actions, "", bg=WHITE, fg=MUTED, size=10)
+        status.pack(side="left")
+
+        def save():
+            preferences = replace(self.preferences, timer=timer.get(), family=family.get(), size=size.get())
+            try:
+                self.records.save_preferences(preferences)
+            except sqlite3.Error:
+                LOGGER.exception("设置保存失败")
+                status.configure(text="设置未能保存，请重试。")
+                return
+            self.preferences = preferences
+            status.configure(text="已保存")
+
+        self.button(actions, "保存设置", save, primary=True).pack(side="right")
+
     def start(self, mode, articles):
-        self.attempt = Attempt(mode, articles)
+        self.attempt = Attempt(mode, articles, timer=self.preferences.timer)
         self.submission_pending = False
         self.exam_ink_history.clear()
         self.current = 0
         self.filter_wrong = False
+        self.notice_seen = False
         self.show_study()
         self.update_clock()
 
     def show_study(self):
         self.clear()
-        self.select_nav("home")
-        bar = tk.Frame(self.host, bg=BG, padx=px(self.host, 22), pady=px(self.host, 9))
-        bar.pack(fill="x")
-        mode = "考试模式" if self.attempt.mode == "exam" else "训练模式"
-        self.label(bar, mode, bold=True, size=12).pack(side="left", padx=(0, px(bar, 10)))
-        clock_pill = Card(bar, fill=SLOT, radius=18, padding=3, inset_x=11, shadow=False)
-        clock_pill.pack(side="left", padx=(0, px(bar, 6)))
-        self.clock = tk.Label(clock_pill.body, bg=SLOT, fg=INK, font=("Consolas", 14, "bold"), width=7)
-        self.clock.pack()
-        self.article_buttons = []
-        for index, article in enumerate(self.attempt.articles):
-            if len(self.attempt.articles) > 1:
-                button = self.button(bar, f"第 {article['part']} 篇", lambda i=index: self.switch_article(i))
-                button.set_visual("selected", index == self.current)
-                button.pack(side="left", padx=px(bar, 2))
-                self.article_buttons.append(button)
-        self.score_label = self.label(bar, "", fg=MUTED)
-        self.score_label.pack(side="left", padx=px(bar, 10))
-        self.submit_button = self.button(bar, "交卷", self.manual_submit, primary=True)
-        self.submit_button.pack(side="right")
-        self.wrong_button = self.button(bar, "只看错题", self.toggle_wrong)
-        self.pen_button = self.button(bar, "批注", lambda: self.set_pen(not self.pen_active))
-        if sys.platform == "win32":
-            self.pen_button.pack(side="right", padx=(0, px(bar, 6)))
+        self.library_header.pack_forget()
+        self.study_header = toolbar = tk.Frame(self.header, bg=BAR, padx=px(self.header, 22), pady=px(self.header, 9))
+        toolbar.pack(fill="x")
+        toolbar.grid_columnconfigure((0, 2), weight=1, uniform="study")
+        left = tk.Frame(toolbar, bg=BAR)
+        left.grid(row=0, column=0, sticky="w")
+        self.button(left, "‹ 题库", lambda: self.navigate("home"), kind="ghost").pack(side="left")
+        self.label(left, paper_label(self.current_article()), bg=BAR, bold=True).pack(
+            side="left", padx=(px(left, 7), 0))
 
-        self.pane_frame = tk.Frame(self.host, bg=BG, padx=px(self.host, 18))
+        choices = {index: f"第 {article['part']} 篇" for index, article in enumerate(self.attempt.articles)}
+        self.article_switcher = None
+        if len(choices) > 1:
+            self.article_switcher = SegmentedControl(toolbar, choices, self.switch_article)
+            self.article_switcher.grid(row=0, column=1)
+            self.article_switcher.select(self.current)
+        else:
+            self.label(toolbar, choices[0], bg=BAR, fg=MUTED).grid(row=0, column=1)
+
+        actions = tk.Frame(toolbar, bg=BAR)
+        actions.grid(row=0, column=2, sticky="e")
+        self.submit_button = self.button(actions, "交卷", self.manual_submit, primary=True)
+        self.submit_button.pack(side="right")
+        self.wrong_button = self.button(actions, "只看错题", self.toggle_wrong)
+        self.pen_button = self.button(actions, "批注", lambda: self.set_pen(not self.pen_active))
+        if sys.platform == "win32":
+            self.pen_button.pack(side="right", padx=(0, px(toolbar, 6)))
+        self.clock_pill = Card(actions, outer=BAR, fill=SLOT, radius=12, padding=4, inset_x=8, shadow=False)
+        if self.attempt.mode == "training" and self.attempt.timer == "live":
+            self.clock_pill.pack(side="right", padx=(0, px(toolbar, 6)))
+        self.clock = tk.Label(self.clock_pill.body, bg=SLOT, fg=INK, font=(NUMBER_FONT, 12, "bold"), width=6)
+        self.clock.pack()
+
+        status = tk.Frame(self.host, bg=BG, padx=px(self.host, 22), pady=px(self.host, 7))
+        status.pack(fill="x")
+        mode = "考试模式" if self.attempt.mode == "exam" else "训练模式"
+        self.label(status, mode, bold=True).pack(side="left", padx=(0, px(status, 12)))
+        self.score_label = self.label(status, "", fg=MUTED)
+        self.score_label.pack(side="left")
+        if self.attempt.mode == "exam":
+            self.make_exam_notice(status)
+
+        self.pane_frame = tk.Frame(self.host, bg=BG, padx=px(self.host, 17), pady=px(self.host, 7))
         self.pane_frame.pack(fill="both", expand=True)
-        panes = tk.PanedWindow(self.pane_frame, sashwidth=px(self.pane_frame, 10), background=BG, borderwidth=0,
-                               orient="horizontal", showhandle=False, opaqueresize=True)
+        panes = SplitPane(self.pane_frame)
         panes.pack(fill="both", expand=True)
-        self.article = self.make_pane(panes, "原文", 13, round(self.study_width * 0.53), "article")
-        self.question_view = self.make_pane(panes, "题目与选项", 12, round(self.study_width * 0.42), "questions")
+        article_size = -px(panes, ARTICLE_SIZES[self.preferences.size] * 96 / 72)
+        self.article = self.make_pane(panes, "原文", article_size, round(self.study_width * 0.52), "article")
+        self.question_view = self.make_pane(panes, "题目与选项", 12 + self.preferences.font_delta,
+                                            round(self.study_width * 0.44), "questions")
         self.make_ink_dock()
 
-        self.aid_area = tk.Frame(self.host, bg=BG, padx=px(self.host, 18), pady=px(self.host, 6))
-        aid = Card(self.aid_area, padding=8, radius=12)
-        aid.pack(fill="x")
-        actions = tk.Frame(aid.body, bg=WHITE)
-        actions.pack(fill="x")
-        self.translate_button = self.button(actions, "翻译", self.request_translation)
-        self.translate_button.pack(side="left")
-        self.aid_status = self.label(actions, SELECT_PROMPT, fg=MUTED, bg=WHITE, size=10)
-        self.aid_status.pack(side="left", padx=px(actions, 6))
-        self.aid_toggle = self.button(actions, "收起", self.toggle_aid, kind="ghost")
-        self.aid_frame = tk.Frame(aid.body, bg=WHITE)
-        tk.Frame(self.aid_frame, bg=LINE, height=1).pack(fill="x", pady=(px(aid, 5), 0))
-        result_body = tk.Frame(self.aid_frame, bg=WHITE)
-        result_body.pack(fill="x")
-        self.aid_result = tk.Text(result_body, height=3, bg=WHITE, fg=INK, wrap="word",
-                                  relief="flat", font=(CHINESE, 11), padx=px(aid, 8), pady=px(aid, 4),
-                                  highlightthickness=0, bd=0,
-                                  state="disabled")
-        result_scroll = Scrollbar(result_body, self.aid_result.yview)
-        self.aid_result.configure(yscrollcommand=result_scroll.set)
-        result_scroll.pack(side="right", fill="y")
-        self.aid_result.pack(side="left", fill="x", expand=True)
         self.refresh_controls()
         self.show_article()
         self.show_questions()
         self.load_strokes()
 
+    def make_exam_notice(self, status):
+        self.notice = tk.Canvas(status, bg=BG, width=px(status, 155), height=px(status, 27),
+                                bd=0, highlightthickness=0, takefocus=False)
+        w, h = int(self.notice.cget("width")), int(self.notice.cget("height"))
+        self.notice_fill = rounded(self.notice, 0, 0, w - 1, h - 1, px(status, 8), fill=BAD_WASH, outline="")
+        draw_icon(self.notice, "warning", px(status, 9), (h - px(status, 15)) / 2, px(status, 15), BAD)
+        self.notice.create_text(px(status, 30), h / 2, anchor="w", text="考试剩余 5 分钟",
+                                font=(CHINESE, 10), fill=BAD)
+        self.notice_animation = Animation(self.notice)
+
+    def show_exam_notice(self):
+        self.notice_seen = True
+        self.notice.place(relx=1, rely=0.5, anchor="e")
+        self.notice_animation.play(300, lambda t: self.notice.itemconfigure(self.notice_fill, fill=blend(BG, BAD_WASH, t)))
+        self.notice_job = self.root.after(3000, self.hide_exam_notice)
+
+    def hide_exam_notice(self):
+        if self.notice_job is not None:
+            self.root.after_cancel(self.notice_job)
+            self.notice_job = None
+        if self.notice is not None:
+            self.notice_animation.cancel()
+            self.notice.place_forget()
+
     def make_ink_dock(self):
         outer = TRANSPARENT_COLOR if sys.platform == "win32" else BG
-        self.pen_bar = Card(self.pane_frame, outer=outer, radius=32, padding=5, inset_x=14,
+        self.pen_bar = Card(self.pane_frame, outer=outer, radius=18, padding=5, inset_x=10,
                             keyed=sys.platform == "win32")
+        self.dock_animation = Animation(self.pen_bar)
+        self.dock_rise = 0
         if sys.platform == "win32":
             make_transparent(self.pen_bar, passthrough=False)
         self.dock_offset = self.dock_grab = None
@@ -390,7 +482,7 @@ class Reader:
                          bd=0, highlightthickness=0, cursor="fleur")
         grip.pack(side="left", padx=(px(body, 3), 0))
         grip.bind("<Configure>", lambda event: raster_icon(grip, "grip", px(grip, 17), MUTED))
-        Tooltip(grip, "拖动工具条 · 中键拖动可滚动当前栏")
+        Tooltip(grip, "拖动工具条")
         grip.bind("<ButtonPress-1>", self.grab_dock, add="+")
         grip.bind("<B1-Motion>", self.drag_dock)
         grip.bind("<ButtonRelease-1>", lambda event: setattr(self, "dock_grab", None))
@@ -404,14 +496,14 @@ class Reader:
         for key, title, size in (("small", "细", 5), ("medium", "中", 8), ("large", "粗", 13)):
             self.ink_choice(self.pen_options, self.pen_width, key, title, dot_size=size)
         self.eraser_options = tk.Frame(body, bg=WHITE)
-        self.ink_choice(self.eraser_options, self.eraser_mode, "partial", "局部擦除")
-        self.ink_choice(self.eraser_options, self.eraser_mode, "whole", "整笔擦除")
+        self.ink_choice(self.eraser_options, self.eraser_mode, "partial", "局部擦除", icon="partial-erase")
+        self.ink_choice(self.eraser_options, self.eraser_mode, "whole", "整笔擦除", icon="whole-erase")
         self.dock_divider(self.eraser_options)
         for key, title, size in (("small", "小橡皮 · 18 px", 6), ("medium", "中橡皮 · 42 px", 10),
                                  ("large", "大橡皮 · 96 px", 16)):
             self.ink_choice(self.eraser_options, self.eraser_size, key, title, dot_size=size)
         self.dock_divider(body)
-        self.undo_button = Button(body, command=self.undo_stroke, kind="ghost", icon="undo", tooltip="撤销上一步")
+        self.undo_button = Button(body, command=self.undo_stroke, kind="ghost", icon="undo", tooltip="撤销 (Ctrl+Z)")
         self.undo_button.pack(side="left", padx=(0, px(body, 3)))
         self.pane_frame.bind("<Configure>", lambda event: self.position_dock())
 
@@ -447,31 +539,53 @@ class Reader:
         x, y = self.dock_offset or (width / 2, px(self.pane_frame, 7))
         x = round(max(half, min(width - half, x)))
         y = round(max(0, min(height - self.pen_bar.winfo_reqheight(), y)))
-        self.pen_bar.place(x=x, y=y, anchor="n", bordermode="outside")
+        self.pen_bar.place(x=x, y=y + self.dock_rise, anchor="n", bordermode="outside")
         self.pen_bar.lift()
 
     def make_pane(self, parent, title, size, initial_width, pane_key):
-        pane = Card(parent, padding=7)
-        self.label(pane.body, title, bg=WHITE, fg=MUTED, bold=True, size=10).pack(
-            anchor="w", padx=px(pane, 13), pady=(px(pane, 6), px(pane, 10)))
+        pane = Card(parent, padding=7, shadow=False)
+        top = tk.Frame(pane.body, bg=WHITE, height=px(pane, 36))
+        top.pack(fill="x", padx=px(pane, 19), pady=(px(pane, 8), px(pane, 3)))
+        top.pack_propagate(False)
+        title_mark = tk.Canvas(top, bg=WHITE, width=px(top, 4), height=px(top, 17),
+                               bd=0, highlightthickness=0)
+        rounded(title_mark, 0, 0, px(top, 4), px(top, 17), px(top, 2), fill=ACCENT, outline="")
+        title_mark.pack(side="left", padx=(0, px(top, 8)))
+        self.label(top, title, bg=WHITE, bold=True, size=11).pack(side="left")
+        if pane_key == "article":
+            self.quick_button = Button(top, "即时查词", self.toggle_quick_lookup, kind="ghost",
+                                       selected=self.preferences.quick_lookup, tooltip="双击单词查看释义")
+        else:
+            self.question_jump = tk.Frame(top, bg=WHITE)
+            self.question_jump.pack(side="right")
+            self.question_jumps = {}
         body = tk.Frame(pane.body, bg=WHITE)
         body.pack(fill="both", expand=True)
-        text = StudyText(body, size=size)
-        scrollbar = Scrollbar(body, text.yview)
-        scrollbar.pack(side="right", fill="y")
-        text.pack(side="left", fill="both", expand=True)
-        parent.add(pane, minsize=px(pane, 255), width=initial_width, stretch="always")
+        text = StudyText(body, family=self.preferences.family, size=size, translation_size=11 + self.preferences.font_delta)
+        scrollbar = Scrollbar(body, text.scroll, wheel=text.wheel)
+        # Keep the scroll thumb clickable without subtracting from the text column.
+        text.pack(fill="both", expand=True)
+        scrollbar.place(relx=1, y=0, relheight=1, anchor="ne")
+        parent.add(pane, minsize=px(pane, 310), width=initial_width, stretch="always")
         text.ink = None
         if sys.platform == "win32":
             text.ink = InkOverlay(
                 text, lambda: (self.pen_color.get(), self.pen_width.get()),
                 lambda color, width, points: self.save_stroke(pane_key, color, width, points),
-                self.erase_strokes,
+                self.erase_strokes, lambda: self.pan_space,
             )
-        text.options = OptionRows(text, self.record_answer, lambda: self.attempt.ended is None and not self.pen_active
-                                  ) if pane_key == "questions" else None
+        if pane_key == "questions":
+            text.options = OptionRows(text, self.record_answer,
+                                      lambda: self.attempt.ended is None and not self.pen_active, self.lookup_enabled)
+
+        view = text.yview()
 
         def scrolled(first, last):
+            nonlocal view
+            new_view = float(first), float(last)
+            if new_view != view and self.lookup_pane is text:
+                self.clear_translation()
+            view = new_view
             scrollbar.set(first, last)
             if text.ink is not None:
                 text.ink.viewport_changed()
@@ -481,32 +595,44 @@ class Reader:
         text.configure(yscrollcommand=scrolled)
         if text.options is not None:
             text.bind("<Configure>", lambda event: text.options.invalidate(), add="+")
+        text.bind("<MouseWheel>", text.wheel, add="+")
         text.bind("<ButtonRelease-1>", lambda event: self.select_widget(event.widget), add="+")
+        text.bind("<Double-Button-1>", self.quick_lookup_click)
+        text.bind("<KeyPress-space>", lambda event: self.space_pan(True))
+        text.bind("<KeyRelease-space>", lambda event: self.space_pan(False))
+        text.bind("<FocusOut>", lambda event: setattr(self, "pan_space", False), add="+")
         text.bind("<KeyRelease>", lambda event: self.select_widget(event.widget), add="+")
         text.marker_menu = tk.Menu(text, tearoff=False, font=(CHINESE, 10))
         text.bind("<Button-3>", self.selection_menu)
         return text
 
     def set_pen(self, enabled):
+        if enabled:
+            self.question_view.options.commit_click()
         self.pen_active = enabled
         self.pen_button.configure(text="退出批注" if enabled else "批注")
         self.pen_button.set_visual("selected", enabled)
+        self.pan_space = False
         if enabled:
             self.selection = None
-        else:
-            self.pen_bar.place_forget()
+            if self.lookup_window is not None:
+                self.clear_translation(immediate=True)
+            self.article.focus_set()
         for text in (self.article, self.question_view):
             if enabled:
                 text.tag_remove("sel", "1.0", "end")
         self.question_view.options.set_hover(None)
         self.update_ink_tools()
-        self.refresh_translate_button()
+        if enabled:
+            self.animate_dock(1)
+        else:
+            self.animate_dock(0)
 
     def update_ink_tools(self):
         tool = self.ink_tool.get() if self.pen_active else None
-        self.pen_options.pack_forget()
-        self.eraser_options.pack_forget()
         if tool is not None:
+            self.pen_options.pack_forget()
+            self.eraser_options.pack_forget()
             options = self.pen_options if tool == "pen" else self.eraser_options
             options.pack(side="left", after=self.mode_divider)
             self.position_dock()
@@ -516,11 +642,43 @@ class Reader:
             if text.ink is not None:
                 text.ink.set_tool(tool, self.eraser_size.get(), self.eraser_mode.get() == "whole")
 
+    def animate_dock(self, opening):
+        if sys.platform != "win32":
+            if not opening:
+                self.pen_bar.place_forget()
+            return
+        start, target = (0, 255) if opening else (255, 0)
+
+        def frame(t):
+            if opening:
+                self.dock_rise = round(px(self.pen_bar, 6) * (1 - t))
+                self.position_dock()
+            make_transparent(self.pen_bar, passthrough=False, opacity=round(start + (target - start) * t))
+
+        self.dock_animation.play(140 if opening else 100, frame, None if opening else self.pen_bar.place_forget)
+
+    def space_pan(self, down):
+        if self.pen_active:
+            self.pan_space = down
+            return "break"
+        return None
+
+    def undo_shortcut(self, event):
+        if self.pen_active:
+            self.undo_stroke()
+            return "break"
+        return None
+
     def escape_pen(self, event):
         if self.pen_active:
             self.set_pen(False)
             return "break"
         if self.record_deselect is not None and self.record_deselect():
+            return "break"
+        if self.translation_pane is not None or self.lookup_window is not None:
+            if self.lookup_pane is not None:
+                self.lookup_pane.focus_set()
+            self.clear_translation()
             return "break"
         return None
 
@@ -601,8 +759,10 @@ class Reader:
         if self.pen_active:
             return "break"
         widget = event.widget
-        ranges = widget.selected()
+        selected = widget.selected()
+        ranges = selected
         index = widget.index(f"@{event.x},{event.y}")
+        options = []
         over_marker = "marker" in widget.tag_names(index)
         if over_marker and "sel" not in widget.tag_names(index):
             start, end = widget.tag_prevrange("marker", f"{index}+1c")
@@ -613,12 +773,22 @@ class Reader:
             if any("marker" in widget.tag_names(start) or widget.tag_nextrange("marker", start, end)
                    for _, start, end in ranges):
                 options.append(("取消荧光标记", "remove"))
-        else:
+        allow_translation = bool(selected and self.attempt.aids_open)
+        can_clear = self.translation_pane is widget
+        if not (options or allow_translation or can_clear):
             return "break"
         menu = widget.marker_menu
         menu.delete(0, "end")
+        if allow_translation:
+            menu.add_command(label="翻译", command=lambda: self.request_translation(widget))
+        if options and allow_translation:
+            menu.add_separator()
         for label, action in options:
             menu.add_command(label=label, command=lambda action=action: self.change_markers(widget, ranges, action))
+        if can_clear:
+            if options or allow_translation:
+                menu.add_separator()
+            menu.add_command(label="收起译文", command=self.clear_translation)
         try:
             menu.tk_popup(event.x_root, event.y_root)
         finally:
@@ -661,14 +831,12 @@ class Reader:
             return
         if self.pen_active:
             self.set_pen(False)
+        self.question_view.options.commit_click()
         self.current = index
-        for position, button in enumerate(self.article_buttons):
-            button.set_visual("selected", position == index)
-        self.token += 1
+        if self.article_switcher is not None:
+            self.article_switcher.select(index)
+        self.clear_translation()
         self.selection = None
-        self.translating = False
-        self.refresh_translate_button()
-        self.set_aid(SELECT_PROMPT, "")
         self.show_article()
         self.show_questions()
         self.load_strokes()
@@ -678,21 +846,23 @@ class Reader:
         text = self.article
         text.reset()
         text.ink_block("heading")
-        text.write(f"2026 年 6 月  /  第 {data['set']} 套  /  第 {data['part']} 篇\n", "label")
+        year, month, _ = data["id"].split("-", 2)
+        text.write(f"{year} 年 {int(month)} 月 · 第 {data['set']} 套 · 第 {data['part']} 篇\n", "label")
         text.ink_block("title")
         text.segment("title", data["title"], data["title_zh"], "title")
-        text.write("\n\n", "title")
+        text.write("\n", "title")
+        text.write("\n", "title-gap")
         self.sentence_ranges = []
         for paragraph in data["paragraphs"]:
-            start = text.end()
             for index, sentence in enumerate(paragraph):
                 if index:
                     text.write(" ")
                 key = f"sentence:{len(self.sentence_ranges) + 1}"
                 text.ink_block(key)
-                self.sentence_ranges.append(text.segment(key, sentence["en"], sentence["zh"]))
-            text.write("\n\n")
-            text.tag_add("paragraph", start, text.end())
+                segment = text.segment(key, sentence["en"], sentence["zh"])
+                self.sentence_ranges.append((segment.start, segment.end))
+            text.write("\n")
+            text.write("\n", "paragraph-gap")
         self.restore_markers(text)
         text.configure(state="disabled")
         text.yview_moveto(0)
@@ -702,8 +872,15 @@ class Reader:
     def show_questions(self, retain_scroll=False):
         data = self.current_article()
         text = self.question_view
+        translations = ({pin: text.inline_result(pin) for pin in self.translation_pins}
+                        if self.translation_pane is text else None)
         scroll = text.yview()[0] if retain_scroll else 0
+        if self.lookup_pane is text:
+            self.clear_translation(immediate=True)
         text.options.clear()
+        for button in self.question_jumps.values():
+            button.destroy()
+        self.question_jumps.clear()
         for window in text.window_names():
             self.root.nametowidget(window).destroy()
         text.reset()
@@ -717,18 +894,28 @@ class Reader:
             if self.filter_wrong and chosen == question["answer"]:
                 continue
             shown += 1
-            text.ink_block(f"{number}:stem")
+            stem_key = f"{number}:stem"
+            text.ink_block(stem_key)
+            jump = Button(self.question_jump, str(number), lambda mark=text.ink_starts[stem_key]: text.jump(mark),
+                          kind="question", selected=bool(chosen), tooltip=f"跳转到第 {number} 题")
+            jump.pack(side="left", padx=px(jump, 1))
+            self.question_jumps[key] = jump
             text.write(f"{number}.  ", "stem")
             text.segment(f"{number}:stem", question["stem"], question["stem_zh"], "stem")
             text.write("\n\n")
             for letter in LETTERS:
-                index = text.end()
                 text.ink_block(f"{number}:{letter}")
-                text.options.add(index, key, letter, chosen == letter)
+                result = ""
+                if self.attempt.ended is not None:
+                    if letter == question["answer"]:
+                        result = "correct"
+                    elif letter == chosen:
+                        result = "wrong"
+                row = text.options.add(key, letter, chosen == letter, result)
                 text.write("  ")
                 text.segment(f"{number}:{letter}", question["options"][letter], question["options_zh"][letter])
                 text.write("\n")
-                text.options.complete(index)
+                text.options.complete(row)
             text.write("\n")
             if self.attempt.ended is not None or key in self.attempt.revealed:
                 text.ink_block(f"{number}:explanation")
@@ -750,37 +937,46 @@ class Reader:
         if text.ink is not None:
             text.ink.layout(text.ink_starts)
         text.options.invalidate()
+        if translations is not None:
+            self.restore_translation(translations)
 
     def write_explanation(self, text, question, chosen):
         correct = question["answer"]
         status = "答对" if chosen == correct else ("答错" if chosen else "未作答")
-        tag = "correct" if chosen == correct else "incorrect"
-        text.write(f"{status}  ·  你的答案 {chosen or '—'}  ·  参考答案 {correct}\n", tag)
+        tag = "correct" if chosen == correct else ("incorrect" if chosen else "unanswered")
+        start = text.ink_starts[f"{question['no']}:explanation"]
+        text.write(f"{status}  ·  你的答案 {chosen or '—'}  ·  参考答案 {correct}",
+                   "explanation", "explanation-title", tag)
+        text.write("\n", "explanation", "explanation-title")
         text.write(question["explanation"] + "\n", "explanation")
         button = self.button(text, "定位原文", lambda indices=question["evidence"]: self.highlight(indices), kind="ghost")
         if text.ink is not None:
             text.ink.bind_pointer(button)
         text.window_create("end", window=button)
-        text.write("\n")
+        text.write("\n", "explanation")
+        text.options.add_explanation(start, text.end())
 
     def highlight(self, indices):
         self.article.tag_remove("evidence", "1.0", "end")
         for index in indices:
             start, end = self.sentence_ranges[index - 1]
-            self.article.tag_add("evidence", start, end)
-        self.article.see(self.sentence_ranges[indices[0] - 1][0])
+            self.article.tag_source("evidence", start, end)
+        self.article.jump(self.sentence_ranges[indices[0] - 1][0])
 
-    def record_answer(self, key, letter):
-        if self.attempt.due():
+    def record_answer(self, key, letter, when=None):
+        if self.attempt.due(when):
             self.submit()
             return
-        self.attempt.answer(*key, letter)
+        self.attempt.answer(*key, letter, now=when)
+        if key in self.question_jumps:
+            self.question_jumps[key].set_visual("selected", True)
         if key in self.attempt.revealed:
             self.show_questions(retain_scroll=True)
         self.update_clock()
 
     def reveal(self, key):
         if self.attempt.mode == "training" and self.attempt.ended is None:
+            self.question_view.options.commit_click()
             self.attempt.revealed.add(key)
             self.show_questions(retain_scroll=True)
 
@@ -790,18 +986,23 @@ class Reader:
             self.submit()
 
     def submit(self):
+        pending = self.question_view.options.take_click()
+        if pending is not None:
+            row, when = pending
+            self.attempt.answer(*row.key, row.letter, now=when)
         newly_ended = self.attempt.submit()
         if not newly_ended and not self.submission_pending:
             return
         if self.pen_active:
             self.set_pen(False)
+        self.hide_exam_notice()
         self.submission_pending = True
         error = None
         try:
-            self.records.record_mistakes(self.attempt.results())
+            self.records.record_submission(self.attempt)
         except sqlite3.Error as exc:
             error = exc
-            LOGGER.exception("错题保存失败")
+            LOGGER.exception("成绩和错题保存失败")
         else:
             self.submission_pending = False
         self.refresh_controls()
@@ -810,7 +1011,7 @@ class Reader:
         self.update_clock()
         if error is not None:
             detail = "学习记录正在被其他程序占用。" if records_busy(error) else "无法写入学习记录。"
-            messagebox.showerror("错题保存失败", f"{detail}本次作答仍在当前页面，可点击「重试保存」。",
+            messagebox.showerror("作答记录保存失败", f"{detail}本次作答仍在当前页面，可点击「重试保存」。",
                                  parent=self.root)
 
     def toggle_wrong(self):
@@ -821,8 +1022,8 @@ class Reader:
         self.show_questions()
 
     def refresh_controls(self):
-        if self.attempt.aids_open and not self.aid_area.winfo_manager():
-            self.aid_area.pack(fill="x")
+        if self.attempt.aids_open and not self.quick_button.winfo_manager():
+            self.quick_button.pack(side="right")
         if self.attempt.ended is not None:
             if self.submission_pending:
                 self.submit_button.configure(text="重试保存")
@@ -833,130 +1034,224 @@ class Reader:
 
     def tick(self):
         if self.attempt:
-            if self.attempt.due():
-                self.submit()
+            if self.attempt.mode == "exam" and self.attempt.ended is None:
+                remaining = self.attempt.seconds()
+                if remaining == 0:
+                    self.submit()
+                elif remaining <= EXAM_NOTICE_SECONDS and not self.notice_seen:
+                    self.show_exam_notice()
             self.update_clock()
         self.clock_timer = self.root.after(160, self.tick)
 
     def update_clock(self):
-        seconds = self.attempt.seconds()
-        minutes, second = divmod(seconds, 60)
-        self.clock.configure(text=f"{minutes:02d}:{second:02d}")
         results = self.attempt.results()
         if self.attempt.ended is None:
+            if self.clock_pill.winfo_manager():
+                self.clock.configure(text=format_duration(self.attempt.elapsed()))
             answered = sum(bool(chosen) for _, _, chosen in results)
             self.score_label.configure(text=f"已答 {answered}/{len(results)}")
             return
+        self.clock_pill.pack_forget()
         count = sum(q["answer"] == chosen for _, q, chosen in results)
-        suffix = f" · 作答时看过 {len(self.attempt.revealed)} 题解析" if self.attempt.revealed else ""
+        score = [f"已交卷 · 正确 {count}/{len(results)}"]
+        if not self.attempt.timed_out:
+            duration = self.attempt.duration
+            score.append("未计时" if duration is None else f"总用时 {format_duration(duration)}")
+        if self.attempt.revealed:
+            score.append(f"作答时看过 {len(self.attempt.revealed)} 题解析")
         if self.submission_pending:
-            suffix += " · 错题待保存"
-        self.score_label.configure(text=f"已交卷 · 正确 {count}/{len(results)}{suffix}")
+            score.append("记录待保存")
+        self.score_label.configure(text=" · ".join(score))
 
-    def set_aid(self, status, result):
-        self.aid_status.configure(text=status)
-        self.aid_result.configure(state="normal")
-        self.aid_result.delete("1.0", "end")
-        self.aid_result.insert("1.0", result)
-        self.aid_result.configure(state="disabled")
-        self.aid_result.yview_moveto(0)
-        if result:
-            self.aid_toggle.pack(side="right")
-            self.set_aid_expanded(True)
-        else:
-            self.aid_toggle.pack_forget()
-            self.set_aid_expanded(False)
-
-    def set_aid_expanded(self, expanded):
-        if expanded:
-            self.aid_frame.pack(fill="x")
-        else:
-            self.aid_frame.pack_forget()
-        self.aid_toggle.configure(text="收起" if expanded else "展开")
-
-    def toggle_aid(self):
-        self.set_aid_expanded(not self.aid_frame.winfo_manager())
-
-    def request_translation(self):
-        if not self.attempt or not self.attempt.aids_open or self.pen_active or self.translating:
-            return
-        widget = self.selection
-        ranges = widget.selected() if widget is not None else []
-        if not ranges:
-            self.set_aid(SELECT_PROMPT, "")
-            return
+    def clear_translation(self, *, immediate=False):
         self.token += 1
-        pieces = []
-        previous_end = None
-        for _, start, end in ranges:
-            if previous_end is not None:
-                gap = widget.get(previous_end, start)
-                pieces.append(gap if gap.isspace() else "\n")
-            pieces.append(widget.get(start, end))
-            previous_end = end
-        content = "".join(pieces).strip()
-        segments = [segment for segment, _, _ in ranges]
+        if self.lookup_window is not None:
+            window, self.lookup_window = self.lookup_window, None
+            if immediate:
+                window.destroy()
+            else:
+                hide_floating(window)
+        self.lookup_pane = None
+        if self.translation_job is not None:
+            self.root.after_cancel(self.translation_job)
+            self.translation_job = None
+        if self.translation_pane is not None:
+            self.translation_pane.clear_inline()
+            self.translation_pane.unpin(self.translation_pins)
+        self.translation_pane = None
+        self.translation_pins.clear()
+        self.translation_parts.clear()
+        self.translation_waiting = None
+
+    def restore_translation(self, results):
+        pane = self.translation_pane
+        segments = {part.key: part for part in pane.segments}
+        if any(key not in segments for key, _ in self.translation_pins.values()):
+            self.clear_translation()
+            return
+        replacements = {}
+        for old_pin, (key, offset) in self.translation_pins.items():
+            segment = segments[key]
+            replacements[old_pin] = pane.pin(pane.source_index(segment.start, segment.end, offset, "indices"))
+        self.translation_pins = {replacements[pin]: target for pin, target in self.translation_pins.items()}
+        self.translation_parts = deque((replacements[pin], content, ready, saved)
+                                       for pin, content, ready, saved in self.translation_parts)
+        if self.translation_waiting is not None:
+            self.translation_waiting = replacements[self.translation_waiting]
+        for old_pin, result in results.items():
+            if result:
+                pane.insert_inline(replacements[old_pin], result)
+
+    def lookup_enabled(self):
+        return self.preferences.quick_lookup and self.attempt.aids_open and not self.pen_active
+
+    def toggle_quick_lookup(self):
+        preferences = replace(self.preferences, quick_lookup=not self.preferences.quick_lookup)
+        try:
+            self.records.save_preferences(preferences)
+        except sqlite3.Error:
+            LOGGER.exception("即时查词设置保存失败")
+            messagebox.showerror("无法保存设置", "即时查词设置未能保存，请稍后重试。", parent=self.root)
+            return
+        self.preferences = preferences
+        self.quick_button.set_visual("selected", preferences.quick_lookup)
+        if not preferences.quick_lookup and self.lookup_window is not None:
+            self.clear_translation()
+
+    def quick_lookup_click(self, event):
+        pane = event.widget
+        if self.pen_active and pane.ink is not None:
+            return pane.ink.press(event)
+        if not self.lookup_enabled():
+            return None
+        found = pane.word_at(event.x, event.y)
+        if found is None:
+            return None
+        segment, surface, first, _ = found
+        if pane.options is not None:
+            pane.options.take_click()
+        self.clear_translation(immediate=True)
+        pane.update_idletasks()
+        self.lookup_pane = pane
+        pane.focus_set()
+        word, meaning = find_word(self.bank["dictionary"], surface)
         saved = None
-        if WORD.fullmatch(content):
-            word, meaning = find_word(self.bank["dictionary"], content)
+        if self.attempt.mode == "training":
             article = self.current_article()
-            origin = f"{paper_label(article)}第 {article['part']} 篇"
-            if self.attempt.mode == "training":
-                saved = (word, content, segments[0].english, origin)
-            if meaning:
-                self.set_aid("本地词库" + self.save_word(saved, meaning), f"{content}  {meaning}")
-                return
-        elif all(segment.chinese and start == segment.start and end == segment.end
-                 for segment, start, end in ranges):
-            self.set_aid("题库译文", "\n".join(segment.chinese for segment in segments))
+            origin = f"{paper_label(article)} · 第 {article['part']} 篇"
+            saved = word, surface, segment.english, origin
+        box = pane.bbox(first)
+        x = event.x_root
+        y = pane.winfo_rooty() + (box[1] + box[3] if box else event.y + px(pane, 11))
+        window = self.lookup_window = LookupPopover(self.root, surface, word, self.toggle_word_focus)
+        window.bind("<Escape>", self.escape_pen)
+        self.show_lookup_result(meaning, self.save_word(saved, meaning), pending=not meaning)
+        if not meaning:
+            self.translations.submit(self.token, surface, saved)
+        window.open_at(x, y, px(pane, 27))
+        return "break"
+
+    def show_lookup_result(self, result, saved, *, pending=False):
+        window = self.lookup_window
+        window.show_result(result, saved, pending)
+        if result:
+            try:
+                window.show_star(self.records.word_focus(window.word))
+            except sqlite3.Error:
+                LOGGER.exception("读取重点词状态失败")
+
+    def toggle_word_focus(self, word, focused):
+        try:
+            self.records.set_word_focus(word, focused)
+        except sqlite3.Error:
+            LOGGER.exception("重点词保存失败")
+            messagebox.showerror("无法保存重点词", "请稍后再试。", parent=self.root)
+            return False
+        return True
+
+    def request_translation(self, widget=None):
+        if not self.attempt or not self.attempt.aids_open or self.pen_active:
             return
-        if not any(char.isascii() and char.isalpha() for char in content):
-            self.set_aid(SELECT_PROMPT, "")
+        widget = widget if widget is not None else self.selection
+        if widget is None or not widget.selected():
             return
-        self.translating = True
-        self.refresh_translate_button()
-        self.set_aid("正在用 Argos 离线翻译…", "")
+        self.clear_translation()
+        parts = widget.selected()
+        for segment, start, end in parts:
+            content = widget.source_text(start, end).strip()
+            if not any(char.isascii() and char.isalpha() for char in content):
+                continue
+            whole = widget.compare(start, "==", segment.start) and widget.compare(end, "==", segment.end)
+            ready = segment.chinese if whole else ""
+            saved = None
+            if len(parts) == 1 and WORD.fullmatch(content):
+                word, meaning = find_word(self.bank["dictionary"], content)
+                ready = meaning or ready
+                if self.attempt.mode == "training":
+                    article = self.current_article()
+                    origin = f"{paper_label(article)} · 第 {article['part']} 篇"
+                    saved = (word, content, segment.english, origin)
+            pin = widget.translation_pin(end, segment, whole)
+            self.translation_pins[pin] = (segment.key, widget.source_length(segment.start, pin, "indices"))
+            self.translation_parts.append((pin, content, ready, saved))
+        if self.translation_parts:
+            self.translation_pane = widget
+            self.advance_translation()
+
+    def advance_translation(self):
+        self.translation_job = None
+        pin, content, ready, saved = self.translation_parts.popleft()
+        if ready:
+            self.show_translation(pin, ready, self.save_word(saved, ready))
+            return
+        self.translation_pane.insert_inline(pin, "正在离线翻译…")
+        self.translation_waiting = pin
         self.translations.submit(self.token, content, saved)
 
     def save_word(self, saved, meaning):
-        if saved is None:
-            return ""
+        if saved is None or not meaning:
+            return True
         word, surface, context, origin = saved
         try:
             self.records.remember(word, surface, meaning, context, origin)
         except sqlite3.Error:
             LOGGER.exception("单词本保存失败")
-            return " · 单词本保存失败"
-        return " · 已加入单词本"
+            return False
+        return True
+
+    def show_translation(self, pin, result, saved):
+        message = result or "离线翻译失败，请重试。"
+        if not saved:
+            message += "（单词本保存失败）"
+        self.translation_pane.insert_inline(pin, message)
+        if self.translation_parts:
+            self.translation_job = self.root.after(65, self.advance_translation)
 
     def receive_translations(self):
         while not self.translations.results.empty():
             token, result, saved = self.translations.results.get_nowait()
-            suffix = self.save_word(saved, result) if result else ""
-            if token == self.token and self.attempt:
-                self.translating = False
-                self.refresh_translate_button()
-                if result:
-                    self.set_aid(f"Argos 离线译文{suffix}", f"{saved[1]}  {result}" if saved else result)
-                else:
-                    self.set_aid(f"Argos 离线翻译失败{suffix}", "可重试，或选中完整句子查看题库译文。")
+            stored = self.save_word(saved, result)
+            if token == self.token:
+                if self.lookup_window is not None:
+                    self.show_lookup_result(result, stored)
+                    self.lookup_window.reposition()
+                elif self.translation_waiting is not None:
+                    pin, self.translation_waiting = self.translation_waiting, None
+                    self.show_translation(pin, result, stored)
         self.translation_timer = self.root.after(100, self.receive_translations)
 
-    def refresh_translate_button(self):
-        self.translate_button.state(["disabled" if self.pen_active or self.translating else "!disabled"])
-
-    def show_records(self, view, title, label, unit, rows, empty_title, empty_hint, no_records):
+    def show_records(self, view, title, label, unit, rows, empty_title, empty_hint, no_records, **details):
         self.clear()
         self.select_nav(view)
         surface = self.centered(950)
         heading = tk.Frame(surface, bg=BG)
         heading.pack(fill="x", pady=(0, px(surface, 15)))
-        self.label(heading, title, size=21, bold=True).pack(side="left")
+        self.label(heading, title, size=18, bold=True).pack(side="left")
         self.label(heading, f"{len(rows)} {unit}", size=10, fg=MUTED).pack(side="right")
         records_view = RecordsView(
             surface, rows=rows, label=label, empty_title=empty_title if rows else f"暂无{unit[1:]}",
             empty_hint=empty_hint if rows else no_records, selected=self.record_selection.get(view),
-            select=lambda key: self.record_selection.__setitem__(view, key),
+            select=lambda key: self.record_selection.__setitem__(view, key), **details,
         )
         records_view.pack(fill="both", expand=True)
         self.record_deselect = records_view.deselect
@@ -964,12 +1259,14 @@ class Reader:
     def show_vocabulary(self):
         rows = {
             key: (surface, meaning or "待补充", origin,
-                  [(surface + "\n", "title"), ((meaning or "暂未收录独立释义") + "\n", "muted"),
+                  [(surface + "\n", "title"), ((meaning or "暂未收录独立释义") + "\n", "definition"),
                    ("原文语境\n", "heading"), (context, "english")])
             for key, surface, meaning, context, origin in self.records.vocabulary()
         }
         self.show_records("vocabulary", "单词本", "单词", "个单词", rows, "选择一个单词",
-                          "查看释义和这个词出现的原文。", "在训练中选中英文单词，点击「翻译」即可收录。")
+                          "查看释义和这个词出现的原文。", "训练中查过释义的单词会自动收录。",
+                          focused=self.records.focused_words(), set_focus=self.toggle_word_focus,
+                          quiz=self.vocabulary_quiz, set_quiz=lambda value: setattr(self, "vocabulary_quiz", value))
 
     def show_mistakes(self):
         rows = {}

@@ -8,6 +8,8 @@ SUPERSAMPLE = 4
 
 
 def display(canvas, image):
+    if not hasattr(canvas, "rendered_photo"):
+        canvas.bind("<Destroy>", lambda event: setattr(event.widget, "rendered_photo", None), add="+")
     canvas.rendered_photo = ImageTk.PhotoImage(image, master=canvas)
     canvas.create_image(0, 0, image=canvas.rendered_photo, anchor="nw")
 
@@ -79,6 +81,9 @@ class Raster:
             radius = (width - 1) / 2
             for x, y in (points[:2], points[-2:]):
                 self.draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=fill)
+
+    def photo(self, canvas):
+        return ImageTk.PhotoImage(self.image.resize(self.size, Image.Resampling.LANCZOS), master=canvas)
 
     def place(self, canvas, *, key=None, matte=None):
         image = self.image.resize(self.size, Image.Resampling.LANCZOS)

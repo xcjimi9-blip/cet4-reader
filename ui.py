@@ -2,26 +2,39 @@
 import ctypes
 import math
 import sys
+import time
 import tkinter as tk
+from functools import lru_cache
 from tkinter import font
+
+from PIL import ImageTk
 
 from ui_raster import CardRaster, Raster
 
 
 BG = "#f5f5f7"
-BAR = "#fbfbfc"
+BAR = "#f8f8fa"
 WHITE = "#ffffff"
 INK = "#1d1d1f"
 MUTED = "#6e6e73"
 WEAK = "#aeaeb2"
-LINE = "#eeeeef"
-SLOT = "#ebebee"
+LINE = "#e5e5ea"
+SLOT = "#e9e9ee"
+SIDEBAR = "#f9f9fb"
+ROW_SELECTED = "#e6f2ed"
+SELECTION = "#d4ebe1"
+MARKER = "#fef0b2"
+EVIDENCE = "#e8f2ff"
+EXPLANATION = "#f7f8fa"
 ACCENT = "#16805c"
 ACCENT_HOVER = "#126b4d"
 WASH = "#ecf5f2"
 WASH_LINE = "#b8d6ca"
 GOOD = "#136651"
 BAD = "#a32732"
+GOOD_WASH = "#eaf6f0"
+BAD_WASH = "#fdf0f1"
+NUMBER_FONT = "Segoe UI"
 CHINESE = "Microsoft YaHei UI"
 ENGLISH = "Georgia"
 
@@ -62,7 +75,7 @@ def light_caption(root):
 
 
 class Card(tk.Frame):
-    def __init__(self, parent, *, outer=BG, fill=WHITE, radius=15, padding=12, inset_x=None,
+    def __init__(self, parent, *, outer=BG, fill=WHITE, radius=14, padding=12, inset_x=None,
                  shadow=True, keyed=False):
         super().__init__(parent, bg=outer, bd=0)
         self.frame_color, self.radius, self.shadow = fill, px(self, radius), shadow
@@ -95,7 +108,7 @@ class Card(tk.Frame):
 
 def draw_icon(canvas, name, x, y, size, color):
     unit = size / 24
-    width = unit * 1.9
+    width = size / 17 * 1.5
     thickness = max(1, width if isinstance(canvas, Raster) else round(width))
 
     def line(*points):
@@ -121,6 +134,22 @@ def draw_icon(canvas, name, x, y, size, color):
             for cy in (5, 12, 19):
                 canvas.create_oval(x + (cx - 1.6) * unit, y + (cy - 1.6) * unit,
                                    x + (cx + 1.6) * unit, y + (cy + 1.6) * unit, fill=color, outline="")
+    elif name == "partial-erase":
+        line(4, 12, 9, 12)
+        line(15, 12, 20, 12)
+        line(12, 8, 12, 16)
+    elif name == "whole-erase":
+        line(4, 12, 20, 12)
+        line(8, 8, 16, 16)
+        line(16, 8, 8, 16)
+    elif name == "search":
+        canvas.create_oval(x + 3 * unit, y + 3 * unit, x + 16 * unit, y + 16 * unit,
+                           fill="", outline=color, width=thickness)
+        line(14, 14, 21, 21)
+    elif name == "warning":
+        line(12, 3, 22, 20, 2, 20, 12, 3)
+        line(12, 9, 12, 13)
+        line(12, 16, 12, 16.2)
     elif name == "chevron":
         line(9, 6, 15, 12, 9, 18)
     elif name == "book":
@@ -128,6 +157,194 @@ def draw_icon(canvas, name, x, y, size, color):
     elif name == "detail":
         line(3, 5, 21, 5, 21, 19, 3, 19, 3, 5)
         line(10, 5, 10, 19)
+
+
+def blend(first, last, progress):
+    start = bytes.fromhex(first[1:])
+    end = bytes.fromhex(last[1:])
+    return "#" + bytes(round(a + (b - a) * progress) for a, b in zip(start, end)).hex()
+
+
+class Animation:
+    def __init__(self, widget):
+        self.widget, self.job = widget, None
+        widget.bind("<Destroy>", self.dispose, add="+")
+
+    def dispose(self, event):
+        self.cancel()
+        self.widget = None
+
+    def cancel(self):
+        if self.job is not None:
+            self.widget.after_cancel(self.job)
+            self.job = None
+
+    def play(self, duration, frame, done=None):
+        self.cancel()
+        start = time.perf_counter()
+
+        def step():
+            self.job = None
+            time_elapsed = (time.perf_counter() - start) * 1000
+            progress = min(1, time_elapsed / duration)
+            frame(1 - (1 - progress) ** 3)
+            if progress < 1:
+                self.job = self.widget.after(16, step)
+            elif done is not None:
+                done()
+
+        step()
+
+
+@lru_cache(maxsize=128)
+def button_face(width, height, radius, fill, outline, background):
+    surface = CardRaster(width, height, background)
+    surface.rounded(1, 1, width - 1, height - 1, radius, fill=fill, outline=outline)
+    return surface.image
+
+
+class SegmentedControl(tk.Canvas):
+    def __init__(self, parent, choices, command):
+        super().__init__(parent, background=parent.cget("bg"), highlightthickness=0, takefocus=True)
+        self.keys = tuple(choices)
+        self.command = command
+        self.active = self.position = None
+        self.focus_slot = 0
+        self.face = font.Font(self, family=CHINESE, size=10)
+        self.padding = px(self, 3)
+        self.item_width = max(self.face.measure(title) for title in choices.values()) + px(self, 25)
+        self.item_height = max(px(self, 29), self.face.metrics("linespace") + px(self, 8))
+        self.configure(width=self.item_width * len(choices) + 2 * self.padding,
+                       height=self.item_height + 2 * self.padding)
+        tray_width, tray_height = int(self.cget("width")), int(self.cget("height"))
+        tray = Raster(tray_width, tray_height)
+        tray.rounded(0, 0, tray_width - 1, tray_height - 1, px(self, 10), fill=SLOT)
+        tray.place(self)
+        p = self.padding
+        pill = Raster(self.item_width, self.item_height + px(self, 1))
+        pill.rounded(0, px(self, 1), self.item_width - 1, self.item_height, px(self, 8), fill=LINE)
+        pill.rounded(0, 0, self.item_width - 1, self.item_height - 1, px(self, 8), fill=WHITE)
+        self.pill_image = pill.photo(self)
+        self.pill = self.create_image(p, p, anchor="nw", image=self.pill_image)
+        self.labels = [self.create_text(p + (index + .5) * self.item_width, p + self.item_height / 2,
+                                        text=title, font=self.face, fill=MUTED)
+                       for index, title in enumerate(choices.values())]
+        self.animation = Animation(self)
+        self.bind("<Button-1>", self.click)
+        self.bind("<FocusIn>", self.focus_ring)
+        self.bind("<FocusOut>", self.focus_ring)
+        self.bind("<Left>", lambda event: self.move_focus(-1))
+        self.bind("<Right>", lambda event: self.move_focus(1))
+        for key in ("<Return>", "<space>"):
+            self.bind(key, lambda event: self.invoke(self.keys[self.focus_slot]))
+        self.itemconfigure(self.pill, state="hidden")
+
+    def destroy(self):
+        super().destroy()
+        self.command = self.face = self.pill_image = None
+
+    def click(self, event):
+        index = (event.x - self.padding) // self.item_width
+        if 0 <= index < len(self.keys):
+            self.focus_slot = index
+            self.focus_set()
+            self.invoke(self.keys[index])
+
+    def invoke(self, key):
+        self.command(key)
+        return "break"
+
+    def move_focus(self, delta):
+        self.focus_slot = (self.focus_slot + delta) % len(self.keys)
+        self.focus_ring()
+        return "break"
+
+    def focus_ring(self, event=None):
+        self.delete("segment-focus")
+        if self.focus_get() is self:
+            x = self.padding + self.item_width * self.focus_slot
+            rounded(self, x, self.padding, x + self.item_width - 1, self.padding + self.item_height - 1,
+                    px(self, 8), fill="", outline=ACCENT, tags="segment-focus")
+
+    def select(self, key):
+        if key == self.active:
+            return
+        self.active = key
+        self.animation.cancel()
+        if key not in self.keys:
+            self.itemconfigure(self.pill, state="hidden")
+            for label in self.labels:
+                self.itemconfigure(label, fill=MUTED)
+            return
+        index = self.keys.index(key)
+        target = index * self.item_width
+        self.focus_slot = index
+        start = self.position
+        colors = [self.itemcget(label, "fill") for label in self.labels]
+        self.itemconfigure(self.pill, state="normal")
+
+        def frame(progress):
+            next_x = target if start is None else start + (target - start) * progress
+            offset = next_x - (self.position or 0)
+            self.position = next_x
+            self.move(self.pill, offset, 0)
+            for i, label in enumerate(self.labels):
+                self.itemconfigure(label, fill=blend(colors[i], INK if i == index else MUTED, progress))
+
+        if start is None:
+            frame(1)
+        else:
+            self.animation.play(200, frame)
+        self.focus_ring()
+
+
+class SplitPane(tk.PanedWindow):
+    def __init__(self, parent):
+        self.gutter = px(parent, 10)
+        super().__init__(parent, sashwidth=self.gutter, background=BG, borderwidth=0,
+                         relief="flat", sashrelief="flat", orient="horizontal", opaqueresize=True)
+        self.divider = tk.Canvas(self, bg=BG, bd=0, highlightthickness=0, cursor="sb_h_double_arrow")
+        self.handle = None
+        self.drag_origin = None
+        self.bind("<Configure>", lambda event: self.position())
+        self.bind("<Map>", lambda event: self.position())
+        self.divider.bind("<Configure>", self.draw_handle)
+        self.divider.bind("<Enter>", lambda event: self.show_handle(True))
+        self.divider.bind("<Leave>", lambda event: self.show_handle(self.drag_origin is not None))
+        self.divider.bind("<ButtonPress-1>", self.grab)
+        self.divider.bind("<B1-Motion>", self.drag)
+        self.divider.bind("<ButtonRelease-1>", self.release)
+
+    def position(self):
+        if len(self.panes()) > 1:
+            x, _ = self.sash_coord(0)
+            self.divider.place(x=x, y=0, width=self.gutter, relheight=1)
+            self.divider.tk.call("raise", str(self.divider))
+
+    def draw_handle(self, event):
+        self.divider.delete("all")
+        x, y = event.width / 2, event.height / 2
+        self.divider.create_line(x, 0, x, event.height, fill=LINE)
+        self.handle = rounded(self.divider, x - px(self, 2), y - px(self, 14), x + px(self, 2), y + px(self, 14),
+                              px(self, 2), fill="#c7c7cc", outline="", state="hidden")
+        self.show_handle(self.drag_origin is not None)
+
+    def show_handle(self, active):
+        if self.handle is not None:
+            self.divider.itemconfigure(self.handle, state="normal" if active else "hidden")
+
+    def grab(self, event):
+        x, _ = self.sash_coord(0)
+        self.drag_origin = x - event.x_root
+
+    def drag(self, event):
+        if self.drag_origin is not None:
+            self.sash_place(0, self.drag_origin + event.x_root, 0)
+            self.position()
+
+    def release(self, event):
+        self.drag_origin = None
+        self.show_handle(0 <= event.x < self.gutter)
 
 
 class Button(tk.Canvas):
@@ -140,6 +357,9 @@ class Button(tk.Canvas):
         self.selected, self.icon = selected, icon
         self.dot, self.dot_size, self.subtext = dot, dot_size, subtext
         self.disabled = self.hovered = self.pressed = self.focused = False
+        self.animation = Animation(self)
+        self.face_images = ()
+        self.fill_color = None
         self.typeface = font.Font(root=self, family=ENGLISH if english else CHINESE,
                                   size=12 if english else 10, weight="bold" if kind in ("primary", "row") else "normal")
         self.small = font.Font(root=self, family=CHINESE, size=9)
@@ -156,9 +376,16 @@ class Button(tk.Canvas):
         if tooltip:
             Tooltip(self, tooltip)
 
+    def destroy(self):
+        super().destroy()
+        self.command = self.typeface = self.small = None
+        self.face_images = ()
+
     def measure(self):
         if self.kind == "row":
-            width, height = px(self, 160), px(self, 59)
+            width, height = px(self, 160), px(self, 57)
+        elif self.kind == "question":
+            width = height = px(self, 25)
         elif self.icon or self.dot_size:
             width = height = px(self, 31)
         else:
@@ -180,7 +407,7 @@ class Button(tk.Canvas):
     def set_visual(self, name, value):
         if getattr(self, name) != value:
             setattr(self, name, value)
-            self.paint()
+            self.paint(transition_from=self.fill_color if name in ("selected", "hovered") else None)
 
     def state(self, spec=()):
         for value in spec:
@@ -220,8 +447,10 @@ class Button(tk.Canvas):
             return self.cget("bg"), LINE if self.kind == "secondary" else "", WEAK
         if self.kind == "primary":
             return (ACCENT_HOVER if hover or self.pressed else ACCENT), "", WHITE
-        if self.kind == "segment":
-            return (WHITE if self.selected else "#f3f3f5" if hover else SLOT), (LINE if self.selected else ""), INK
+        if self.kind == "question":
+            return (ACCENT, "", WHITE) if self.selected else (SLOT, "", MUTED)
+        if self.kind == "row" and self.selected:
+            return ROW_SELECTED, "", ACCENT_HOVER
         if self.selected:
             return WASH, WASH_LINE, ACCENT_HOVER
         if self.kind == "secondary":
@@ -235,20 +464,35 @@ class Button(tk.Canvas):
             text = text[:-1]
         return text + "…"
 
-    def paint(self, event=None):
+    def paint(self, event=None, *, transition_from=None):
+        self.animation.cancel()
         self.delete("all")
+        self.face_images = ()
         w, h = self.winfo_width(), self.winfo_height()
         if min(w, h) < 4:
             return
         base, border, foreground = self.palette()
         if self.focused and not self.disabled:
             border = ACCENT
-        raster = Raster(w, h, self.cget("bg"))
-        if self.kind == "segment" and self.selected:
-            raster.rounded(0, 1, w - 1, h - 1, px(self, 8), fill="#dedee2")
-        raster.rounded(1, 1, w - 2, h - 2, px(self, 9), fill=base, outline=border)
-        self.paint_symbol(raster, w, h, foreground)
-        raster.place(self)
+        radius = min(w, h) // 2 if self.kind == "question" else px(self, 8)
+        background = self.cget("bg")
+        colors = [base]
+        if transition_from and transition_from != base:
+            colors = [blend(transition_from, base, i / 6) for i in range(7)]
+        faces = self.face_images = tuple(
+            ImageTk.PhotoImage(button_face(w, h, radius, color, border, background), master=self)
+            for color in colors
+        )
+        item = self.create_image(0, 0, anchor="nw", image=faces[0])
+        self.fill_color = colors[0]
+        if len(faces) > 1:
+            def frame(t):
+                index = min(len(colors) - 1, round(t * (len(colors) - 1)))
+                self.itemconfigure(item, image=faces[index])
+                self.fill_color = colors[index]
+
+            self.animation.play(120, frame, lambda: setattr(self, "face_images", (faces[-1],)))
+        self.paint_symbol(self, w, h, foreground)
         if self.kind == "row":
             margin = px(self, 11)
             room = w - 3 * margin - px(self, 12)
@@ -258,6 +502,9 @@ class Button(tk.Canvas):
                              font=self.small, text=self.line_text(self.subtext, self.small, room))
         elif not (self.icon or self.dot_size):
             self.create_text(w / 2, h / 2, text=self.title, fill=foreground, font=self.typeface)
+        if self.pressed:
+            for item in self.find_all()[1:]:
+                self.move(item, 0, px(self, 1))
 
     def paint_symbol(self, surface, w, h, foreground):
         if self.kind == "row":
@@ -287,6 +534,23 @@ def raster_icon(canvas, name, size, color):
     raster.place(canvas)
 
 
+def show_floating(window, x, y):
+    window.animation = Animation(window)
+    window.attributes("-alpha", 0)
+    window.deiconify()
+
+    def frame(t):
+        window.attributes("-alpha", t)
+        window.geometry(f"+{x}+{y + round(px(window, 6) * (1 - t))}")
+
+    window.animation.play(140, frame)
+
+
+def hide_floating(window):
+    opacity = float(window.attributes("-alpha"))
+    window.animation.play(100, lambda t: window.attributes("-alpha", opacity * (1 - t)), window.destroy)
+
+
 class Tooltip:
     def __init__(self, widget, text):
         self.widget, self.text = widget, text
@@ -302,6 +566,7 @@ class Tooltip:
     def show(self):
         self.timer = None
         self.window = tk.Toplevel(self.widget)
+        self.window.withdraw()
         self.window.overrideredirect(True)
         self.window.attributes("-topmost", True)
         message = tk.Label(self.window, bg=INK, fg=WHITE, text=self.text,
@@ -310,22 +575,25 @@ class Tooltip:
         self.window.update_idletasks()
         x = min(self.widget.winfo_rootx(), self.widget.winfo_screenwidth() - self.window.winfo_reqwidth() - 6)
         y = self.widget.winfo_rooty() + self.widget.winfo_height() + 5
-        self.window.geometry(f"+{max(0, x)}+{max(0, y)}")
+        show_floating(self.window, max(0, x), max(0, y))
 
     def hide(self, event=None):
         if self.timer is not None:
             self.widget.after_cancel(self.timer)
             self.timer = None
         if self.window is not None:
-            self.window.destroy()
-            self.window = None
+            window, self.window = self.window, None
+            if event is not None and event.type == tk.EventType.Destroy:
+                window.destroy()
+            else:
+                hide_floating(window)
 
 
 class Scrollbar(tk.Canvas):
     """An inset, rounded vertical thumb without track or arrow buttons."""
 
-    def __init__(self, parent, command):
-        super().__init__(parent, bg=parent.cget("bg"), width=px(parent, 12), bd=0,
+    def __init__(self, parent, command, *, wheel=None):
+        super().__init__(parent, bg=parent.cget("bg"), width=px(parent, 10), bd=0,
                          highlightthickness=0, takefocus=False)
         self.command = command
         self.first, self.last = 0, 1
@@ -337,7 +605,7 @@ class Scrollbar(tk.Canvas):
         self.bind("<ButtonPress-1>", self.press)
         self.bind("<B1-Motion>", self.drag)
         self.bind("<ButtonRelease-1>", self.release)
-        self.bind("<MouseWheel>", self.wheel)
+        self.bind("<MouseWheel>", wheel or self.wheel)
 
     def set(self, first, last):
         self.first, self.last = float(first), float(last)
@@ -360,9 +628,9 @@ class Scrollbar(tk.Canvas):
         if self.last - self.first >= 0.9999 or self.winfo_height() <= px(self, 8):
             return
         x = self.winfo_width() / 2
-        radius = px(self, 6 if self.active else 4) / 2
+        radius = px(self, 6) / 2
         y, size, _, _ = self.thumb()
-        color = "#949499" if self.active else "#c9c9cd"
+        color = "#8e8e93" if self.active else "#d1d1d6"
         rounded(self, x - radius, y, x + radius, y + size, radius, fill=color, outline="")
 
     def press(self, event):
