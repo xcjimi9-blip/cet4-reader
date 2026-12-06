@@ -92,13 +92,19 @@ def verify_runtime(executable, binaries):
 
 def main():
     parser = argparse.ArgumentParser(description="Build the CET4 Reader Windows x64 executable")
-    parser.add_argument("model_package", type=Path, help="Path to translate-en_zh-1_9.argosmodel")
+    parser.add_argument("model_package", nargs="?", type=Path,
+                        help="Path to translate-en_zh-1_9.argosmodel (optional when models/ is already prepared)")
     parser.add_argument("--dist-dir", type=Path, default=ROOT / "dist" / f"v{VERSION}")
     args = parser.parse_args()
     if sys.platform != "win32" or struct.calcsize("P") != 8 or sys.version_info[:2] != (3, 12):
         parser.error("Use Windows with 64-bit Python 3.12.")
     dist = args.dist_dir.resolve()
-    prepare_model(args.model_package)
+    if args.model_package is not None:
+        prepare_model(args.model_package)
+    else:
+        missing_models = [name for name in MODEL_FILES if not (ROOT / "models" / name).is_file()]
+        if missing_models:
+            parser.error(f"未提供 .argosmodel 且 models/ 缺少文件：{', '.join(missing_models)}")
     notices = prepare_notices()
     icon = ensure_app_icon(ROOT / "assets" / "app.ico")
     binaries = sentencepiece_runtime()

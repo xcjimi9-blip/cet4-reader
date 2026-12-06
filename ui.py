@@ -265,6 +265,10 @@ class Card(tk.Frame):
         self.keyed = keyed
         self.matte = matte
         self.corner_tiles = None
+        self._tile_theme = None
+        self._rect_items = ()
+        self._corner_items = ()
+        self._paint_key = None
         self.background = tk.Canvas(self, bg=outer, bd=0, highlightthickness=0, takefocus=False)
         self.background.place(x=0, y=0, relwidth=1, relheight=1)
         pad_x = px(self, padding if inset_x is None else inset_x)
@@ -279,24 +283,54 @@ class Card(tk.Frame):
     def paint(self, event):
         canvas = self.background
         w, h = event.width, event.height
-        canvas.delete("all")
         if min(w, h) < 8:
+            canvas.delete("all")
+            self._rect_items = ()
+            self._corner_items = ()
+            self._paint_key = None
             return
         outer = canvas.cget("bg")
+        theme_key = (outer, self.frame_color, LINE, SHADOW_OUTER, SHADOW_INNER, DARK_MODE)
+        paint_key = (w, h, theme_key)
+        if paint_key == self._paint_key:
+            return
+        self._paint_key = paint_key
         tile = self.radius + (9 if self.elevation == "floating" else 5)
         if not self.keyed and self.elevation != "floating" and min(w, h) >= 2 * tile:
-            if self.corner_tiles is None:
+            if self.corner_tiles is None or self._tile_theme != theme_key:
                 sample = CardRaster(2 * tile, 2 * tile, outer)
                 self.draw_face(sample, 2 * tile, 2 * tile)
                 self.corner_tiles = corner_photos(canvas, sample.image, tile)
+                self._tile_theme = theme_key
+                self._rect_items = ()
+                self._corner_items = ()
             bottom = h - (5 if self.shadow else 1)
+            rect_specs = []
             if self.shadow:
-                canvas.create_rectangle(0, 3, w - 1, h - 1, fill=SHADOW_OUTER, outline="")
-                canvas.create_rectangle(1, 2, w - 2, h - 3, fill=SHADOW_INNER, outline="")
-            canvas.create_rectangle(1, 0, w - 2, bottom, fill=LINE, outline="")
-            canvas.create_rectangle(2, 1, w - 3, bottom - 1, fill=self.frame_color, outline="")
-            place_corners(canvas, self.corner_tiles, 0, 0, w, h)
+                rect_specs.append((0, 3, w - 1, h - 1, SHADOW_OUTER))
+                rect_specs.append((1, 2, w - 2, h - 3, SHADOW_INNER))
+            rect_specs.append((1, 0, w - 2, bottom, LINE))
+            rect_specs.append((2, 1, w - 3, bottom - 1, self.frame_color))
+            corner_coords = ((0, 0), (w, 0), (0, h), (w, h))
+            if len(self._rect_items) == len(rect_specs) and len(self._corner_items) == 4:
+                for item, (x1, y1, x2, y2, _) in zip(self._rect_items, rect_specs):
+                    canvas.coords(item, x1, y1, x2, y2)
+                for item, (cx, cy) in zip(self._corner_items, corner_coords):
+                    canvas.coords(item, cx, cy)
+                return
+            canvas.delete("all")
+            self._rect_items = tuple(
+                canvas.create_rectangle(x1, y1, x2, y2, fill=color, outline="")
+                for x1, y1, x2, y2, color in rect_specs
+            )
+            self._corner_items = tuple(
+                canvas.create_image(cx, cy, image=photo, anchor=anchor)
+                for photo, (cx, cy), anchor in zip(self.corner_tiles, corner_coords, ("nw", "ne", "sw", "se"))
+            )
             return
+        canvas.delete("all")
+        self._rect_items = ()
+        self._corner_items = ()
         raster = Raster(w, h) if (self.keyed or self.elevation == "floating") else CardRaster(w, h, outer)
         if not self.keyed and isinstance(raster, Raster):
             raster = Raster(w, h, outer)
@@ -490,6 +524,12 @@ def blend(first, last, progress):
     return "#" + bytes(round(a + (b - a) * progress) for a, b in zip(start, end)).hex()
 
 
+def rubberband(overshoot, dimension, constant=0.55):
+    """Progressive boundary resistance modeled on Apple's fluid interface curve."""
+    dim = max(1.0, float(dimension))
+    return (overshoot * dim * constant) / (dim + constant * abs(overshoot))
+
+
 class Animation:
     def __init__(self, widget):
         self.widget, self.job = widget, None
@@ -528,10 +568,10 @@ class Animation:
 
         step()
 
-    def play_spring(self, start, target, frame, *, damping=1.0, response=0.28, done=None):
+    def play_spring(self, start, target, frame, *, damping=1.0, response=0.28, initial_velocity=0.0, done=None):
         active = self.job is not None and self.spring_value is not None
         pos = self.spring_value if active else float(start)
-        vel = self.spring_velocity if active else 0.0
+        vel = self.spring_velocity if active else float(initial_velocity)
         if self.job is not None and self.widget is not None:
             self.widget.after_cancel(self.job)
             self.job = None
@@ -575,7 +615,12 @@ class Animation:
                 self.job = self.widget.after(16, step)
 
         self.spring_value = pos
-        step()
+        if active:
+            frame(pos, 0.0)
+            if self.widget is not None:
+                self.job = self.widget.after(16, step)
+        else:
+            step()
 
 
 @lru_cache(maxsize=256)
@@ -712,11 +757,14 @@ class Slider(tk.Canvas):
         self.command = command
         initial = variable.get() if variable is not None and value is None else (low if value is None else value)
         self._value = self._clamp(initial)
+        self._display_value = self._value
         if variable is not None:
             variable.set(self._value)
         self.grab_offset = None
         self.hovered = self.focused = False
         self.thumb_photo = self.track_photo = None
+        self._paint_key = None
+        self.animation = Animation(self)
         self.bind("<Configure>", self.paint)
         self.bind("<Enter>", lambda e: self._set_state("hovered", True))
         self.bind("<Leave>", lambda e: self._set_state("hovered", False))
@@ -742,18 +790,27 @@ class Slider(tk.Canvas):
     def get(self):
         return self._value
 
-    def set(self, value, *, notify=True):
+    def set(self, value, *, notify=True, animate=False):
         clamped = self._clamp(value)
         changed = clamped != self._value
         self._value = clamped
         if self.variable is not None and self.variable.get() != clamped:
             self.variable.set(clamped)
-        self.paint()
+        if animate and animations_enabled() and abs(clamped - self._display_value) > 1e-4:
+            self.animation.play_spring(
+                self._display_value, clamped,
+                lambda pos, _: (setattr(self, "_display_value", max(self.low, min(self.high, pos))), self.paint()),
+                damping=1.0, response=0.20,
+            )
+        else:
+            self.animation.cancel()
+            self._display_value = clamped
+            self.paint()
         if changed and notify and self.command is not None:
             self.command(clamped)
 
     def step_by(self, count):
-        self.set(self._value + count * self.step)
+        self.set(self._value + count * self.step, animate=True)
         return "break"
 
     def _metrics(self):
@@ -762,7 +819,7 @@ class Slider(tk.Canvas):
         knob_r = px(self, 9)
         pad = knob_r + px(self, 3)
         span = max(1, w - 2 * pad)
-        frac = 0.0 if self.high <= self.low else (self._value - self.low) / (self.high - self.low)
+        frac = 0.0 if self.high <= self.low else (self._display_value - self.low) / (self.high - self.low)
         cx = pad + frac * span
         return w, h, pad, span, cx, h / 2, knob_r
 
@@ -770,17 +827,18 @@ class Slider(tk.Canvas):
         self.focus_set()
         _, _, pad, span, cx, _, knob_r = self._metrics()
         if abs(event.x - cx) <= knob_r + px(self, 2):
+            self.animation.cancel()
             self.grab_offset = event.x - cx
         else:
             self.grab_offset = 0.0
-            self._update_from_x(event.x, pad, span)
+            self._update_from_x(event.x, pad, span, animate=True)
         self.paint()
         return "break"
 
     def drag(self, event):
         if self.grab_offset is not None:
             _, _, pad, span, _, _, _ = self._metrics()
-            self._update_from_x(event.x - self.grab_offset, pad, span)
+            self._update_from_x(event.x - self.grab_offset, pad, span, animate=False)
         return "break"
 
     def release(self, event):
@@ -788,17 +846,25 @@ class Slider(tk.Canvas):
         self.paint()
         return "break"
 
-    def _update_from_x(self, x, pad, span):
+    def _update_from_x(self, x, pad, span, *, animate=False):
         frac = max(0.0, min(1.0, (x - pad) / max(1, span)))
-        self.set(self.low + frac * (self.high - self.low))
+        self.set(self.low + frac * (self.high - self.low), animate=animate)
 
     def paint(self, event=None):
-        self.delete("all")
         w, h = self.winfo_width(), self.winfo_height()
         if min(w, h) < 8:
+            self.delete("all")
+            self._paint_key = None
             return
+        bg = self.cget("bg")
+        paint_key = (w, h, round(self._display_value, 4), self.hovered, self.focused,
+                     self.grab_offset is not None, DARK_MODE, bg)
+        if paint_key == self._paint_key:
+            return
+        self._paint_key = paint_key
+        self.delete("all")
         w, h, pad, span, cx, cy, knob_r = self._metrics()
-        raster = Raster(w, h, self.cget("bg"))
+        raster = Raster(w, h, bg)
         track_h = max(3, px(self, 4))
         ty1, ty2 = cy - track_h / 2, cy + track_h / 2
         tr = track_h / 2
@@ -833,6 +899,7 @@ class Switch(tk.Canvas):
         self.accessible_handle = None
         self.accessible_name = None
         self.face_photo = None
+        self._paint_key = None
         self.measure()
         self.bind("<Configure>", self.paint)
         self.bind("<Enter>", lambda e: self.set_visual("hovered", True))
@@ -922,16 +989,24 @@ class Switch(tk.Canvas):
         return None
 
     def paint(self, event=None):
-        self.delete("all")
         w, h = self.winfo_width(), self.winfo_height()
         if min(w, h) < 6:
+            self.delete("all")
+            self._paint_key = None
             return
+        bg = self.cget("bg")
+        paint_key = (w, h, round(self.progress, 4), self.hovered, self.focused,
+                     self.pressed, self.disabled, self.title, DARK_MODE, bg)
+        if paint_key == self._paint_key:
+            return
+        self._paint_key = paint_key
+        self.delete("all")
         track_w, track_h = px(self, 34), px(self, 20)
         tx2 = w - px(self, 3)
         tx1 = tx2 - track_w
         ty1 = (h - track_h) / 2
         ty2 = ty1 + track_h
-        raster = Raster(w, h, self.cget("bg"))
+        raster = Raster(w, h, bg)
         off_color = blend(SWITCH_OFF, INK, 0.08 if self.hovered else 0.0)
         on_color = ACCENT_HOVER if self.hovered else ACCENT
         track_fill = blend(off_color, on_color, self.progress)
@@ -962,41 +1037,98 @@ class SplitPane(tk.PanedWindow):
                          relief="flat", sashrelief="flat", orient="horizontal", opaqueresize=True)
         self.divider = tk.Canvas(self, bg=BG, bd=0, highlightthickness=0, cursor="sb_h_double_arrow")
         self.handle = None
+        self.handle_photo = None
+        self._handle_key = None
+        self._divider_line = None
         self.drag_origin = None
         self.drag_target = None
         self.drag_job = None
-        self.bind("<Configure>", lambda event: self.position())
-        self.bind("<Map>", lambda event: self.position())
+        self._pos_job = None
+        self._watched_left = None
+        self.default_fraction = 0.52
+        self.reset_animation = Animation(self)
+        self.bind("<Configure>", lambda event: self.schedule_position())
+        self.bind("<Map>", lambda event: self.schedule_position())
         self.divider.bind("<Configure>", self.draw_handle)
         self.divider.bind("<Enter>", lambda event: self.show_handle(True))
         self.divider.bind("<Leave>", lambda event: self.show_handle(self.drag_origin is not None))
         self.divider.bind("<ButtonPress-1>", self.grab)
         self.divider.bind("<B1-Motion>", self.drag)
         self.divider.bind("<ButtonRelease-1>", self.release)
+        self.divider.bind("<Double-Button-1>", self.reset_split)
         self.bind("<Destroy>", self._cleanup, add="+")
 
     def _cleanup(self, event):
-        if event.widget is self and self.drag_job is not None:
-            self.after_cancel(self.drag_job)
-            self.drag_job = None
+        if event.widget is self:
+            if self.drag_job is not None:
+                self.after_cancel(self.drag_job)
+                self.drag_job = None
+            if self._pos_job is not None:
+                self.after_cancel(self._pos_job)
+                self._pos_job = None
+            self.reset_animation.cancel()
+
+    def schedule_position(self):
+        if self._pos_job is None and self.winfo_exists():
+            self._pos_job = self.after_idle(self._run_position)
+
+    def _run_position(self):
+        self._pos_job = None
+        if self.winfo_exists():
+            self.position()
+
+    def _divider_x(self):
+        panes = self.panes()
+        if len(panes) <= 1:
+            return 0
+        x, _ = self.sash_coord(0)
+        try:
+            left = self.nametowidget(panes[0])
+        except KeyError:
+            left = None
+        if left is not None and left.winfo_width() > 1 and self.drag_origin is None:
+            x = left.winfo_x() + left.winfo_width()
+        total = self.winfo_width()
+        if total > self.gutter:
+            x = max(0, min(total - self.gutter, x))
+        return x
 
     def position(self):
-        if len(self.panes()) > 1:
-            x, _ = self.sash_coord(0)
+        panes = self.panes()
+        if len(panes) > 1:
+            try:
+                left = self.nametowidget(panes[0])
+            except KeyError:
+                left = None
+            if left is not None and left is not self._watched_left:
+                left.bind("<Configure>", lambda event: self.schedule_position(), add="+")
+                self._watched_left = left
+            x = self._divider_x()
             self.divider.place(x=x, y=0, width=self.gutter, relheight=1)
             self.divider.tk.call("raise", str(self.divider))
         else:
             self.drag_origin = None
+            self._watched_left = None
+            self.reset_animation.cancel()
             self.divider.place_forget()
 
     def draw_handle(self, event):
-        self.divider.delete("all")
         x, y = event.width / 2, event.height / 2
-        self.divider.create_line(x, 0, x, event.height, fill=LINE)
-        handle = Raster(max(3, px(self, 6)), max(3, px(self, 30)), BG)
-        handle.rounded(1, 1, handle.size[0] - 1, handle.size[1] - 1, px(self, 2), fill=HANDLE)
-        self.handle_photo = handle.photo(self.divider)
-        self.handle = self.divider.create_image(x, y, image=self.handle_photo, state="hidden")
+        theme_key = (BG, LINE, HANDLE, DARK_MODE)
+        if self._handle_key != theme_key or self.handle_photo is None:
+            self.divider.delete("all")
+            self.divider.configure(bg=BG)
+            self._divider_line = self.divider.create_line(x, 0, x, event.height, fill=LINE)
+            handle = Raster(max(3, px(self, 6)), max(3, px(self, 30)), BG)
+            handle.rounded(1, 1, handle.size[0] - 1, handle.size[1] - 1, px(self, 2), fill=HANDLE)
+            self.handle_photo = handle.photo(self.divider)
+            self.handle = self.divider.create_image(x, y, image=self.handle_photo, state="hidden")
+            self._handle_key = theme_key
+        else:
+            if self._divider_line is not None:
+                self.divider.coords(self._divider_line, x, 0, x, event.height)
+            if self.handle is not None:
+                self.divider.coords(self.handle, x, y)
         self.show_handle(self.drag_origin is not None)
 
     def show_handle(self, active):
@@ -1004,7 +1136,8 @@ class SplitPane(tk.PanedWindow):
             self.divider.itemconfigure(self.handle, state="normal" if active else "hidden")
 
     def grab(self, event):
-        x, _ = self.sash_coord(0)
+        self.reset_animation.cancel()
+        x = self._divider_x()
         self.drag_origin = x - event.x_root
 
     def _flush_drag(self):
@@ -1012,7 +1145,7 @@ class SplitPane(tk.PanedWindow):
         if self.drag_target is not None and len(self.panes()) > 1:
             target, self.drag_target = self.drag_target, None
             self.sash_place(0, target, 0)
-            self.position()
+            self.schedule_position()
 
     def drag(self, event):
         if self.drag_origin is not None:
@@ -1021,12 +1154,14 @@ class SplitPane(tk.PanedWindow):
             self.divider.place_configure(x=pos)
             if self.drag_job is None:
                 self._flush_drag()
-                self.drag_job = self.after(16, self._flush_drag)
+                self.drag_job = self.after(24, self._flush_drag)
 
     def drag_position(self, event):
         left, right = self.panes()
         minimum = int(self.panecget(left, "minsize"))
         maximum = self.winfo_width() - self.gutter - int(self.panecget(right, "minsize"))
+        if maximum < minimum:
+            return max(0, min(max(0, self.winfo_width() - self.gutter), minimum))
         return max(minimum, min(maximum, self.drag_origin + event.x_root))
 
     def release(self, event):
@@ -1037,8 +1172,32 @@ class SplitPane(tk.PanedWindow):
             self.drag_target = None
             self.sash_place(0, self.drag_position(event), 0)
         self.drag_origin = None
-        self.position()
+        self.schedule_position()
         self.show_handle(0 <= event.x < self.gutter)
+
+    def reset_split(self, event=None):
+        if len(self.panes()) <= 1:
+            return "break"
+        span = self.winfo_width() - self.gutter
+        if span <= 1:
+            return "break"
+        left, right = self.panes()
+        minimum = int(self.panecget(left, "minsize"))
+        maximum = span - int(self.panecget(right, "minsize"))
+        target = round(span * self.default_fraction)
+        if maximum >= minimum:
+            target = max(minimum, min(maximum, target))
+        start = self._divider_x()
+
+        def apply_x(pos, _):
+            if len(self.panes()) > 1:
+                x = round(pos)
+                self.sash_place(0, x, 0)
+                self.divider.place_configure(x=x)
+
+        self.reset_animation.play_spring(start, target, apply_x, damping=1.0, response=0.26,
+                                         done=self.schedule_position)
+        return "break"
 
 
 class Button(tk.Canvas):
@@ -1061,6 +1220,7 @@ class Button(tk.Canvas):
         self.face_images = ()
         self.badge_photo = None
         self.fill_color = None
+        self._paint_key = None
         bold_kinds = ("primary", "tinted", "destructive", "row")
         self.typeface = font.Font(root=self, family=ENGLISH if english else CHINESE,
                                   size=12 if english else 10, weight="bold" if kind in bold_kinds else "normal")
@@ -1195,11 +1355,14 @@ class Button(tk.Canvas):
         if self.disabled:
             return self.cget("bg"), LINE if self.kind == "secondary" else "", WEAK
         if self.kind == "primary":
-            return (ACCENT_HOVER if hover or self.pressed else ACCENT), "", "#ffffff"
+            fill = blend(ACCENT_HOVER, "#000000", 0.14) if self.pressed else (ACCENT_HOVER if hover else ACCENT)
+            return fill, "", "#ffffff"
         if self.kind == "destructive":
-            return (DESTRUCTIVE_HOVER if hover or self.pressed else BAD_SOLID), "", "#ffffff"
+            fill = blend(DESTRUCTIVE_HOVER, "#000000", 0.14) if self.pressed else (DESTRUCTIVE_HOVER if hover else BAD_SOLID)
+            return fill, "", "#ffffff"
         if self.kind == "tinted":
-            return (WASH_HOVER if hover or self.pressed else WASH), "", ACCENT_TEXT
+            fill = blend(WASH_HOVER, ACCENT, 0.12) if self.pressed else (WASH_HOVER if hover else WASH)
+            return fill, "", ACCENT_TEXT
         if self.kind == "question":
             if self.review in ("wrong", "unanswered"):
                 return BAD_WASH, "", BAD
@@ -1226,11 +1389,12 @@ class Button(tk.Canvas):
         return text + "…"
 
     def paint(self, event=None, *, transition_from=None):
-        self.animation.cancel()
-        self.delete("all")
-        self.face_images = ()
         w, h = self.winfo_width(), self.winfo_height()
         if min(w, h) < 4:
+            self.animation.cancel()
+            self.delete("all")
+            self.face_images = ()
+            self._paint_key = None
             return
         base, border, foreground = self.palette()
         if self.focused and not self.disabled:
@@ -1242,6 +1406,18 @@ class Button(tk.Canvas):
             ring = max(1, px(self, 1.5))
         radius = min(w, h) // 2 if self.kind in ("question", "tinted") else px(self, 8)
         background = self.cget("bg")
+        paint_key = (
+            w, h, base, border, foreground, ring, radius, background,
+            self.title, self.subtext, self.icon, self.dot, self.dot_size,
+            self.selected, self.pressed, self.current, self.review,
+            self.disabled, self.chevron, DARK_MODE,
+        )
+        if transition_from is None and paint_key == self._paint_key and self.animation.job is None:
+            return
+        self._paint_key = paint_key
+        self.animation.cancel()
+        self.delete("all")
+        self.face_images = ()
         colors = [base]
         if transition_from and transition_from != base and animations_enabled():
             colors = [blend(transition_from, base, i / 6) for i in range(7)]
@@ -1477,7 +1653,9 @@ class Scrollbar(tk.Canvas):
         self.hide_job = None
         self.fade_animation = Animation(self)
         self.grab_offset = None
-        self.bind("<Configure>", self.paint)
+        self._last_height = 0
+        self._paint_key = None
+        self.bind("<Configure>", self._on_configure)
         self.bind("<Enter>", lambda event: self.hover(True))
         self.bind("<Leave>", lambda event: self.hover(False))
         self.bind("<ButtonPress-1>", self.press)
@@ -1531,15 +1709,26 @@ class Scrollbar(tk.Canvas):
             lambda t: (setattr(self, "opacity", start * (1.0 - t)), self.paint()),
         )
 
+    def _on_configure(self, event):
+        self._last_height = event.height
+        self.paint(event)
+
     def set(self, first, last):
         new_first, new_last = float(first), float(last)
-        changed = abs(new_first - self.first) > 1e-5 or abs(new_last - self.last) > 1e-5
+        old_span = self.last - self.first
+        new_span = new_last - new_first
+        pos_changed = abs(new_first - self.first) > 1e-4
+        span_changed = abs(new_span - old_span) > 1e-4
         self.first, self.last = new_first, new_last
         if not self.initialized:
             self.initialized = True
+            self._last_height = self.winfo_height()
             self.paint()
             return
-        if changed and new_last - new_first < 0.9999:
+        # 仅窗口缩放引起内容折行范围变化时（无主动滚动且当前不可见），静默更新不误触淡入动画
+        if not pos_changed and span_changed and self.opacity <= 0.01 and not self.active and self.grab_offset is None:
+            return
+        if (pos_changed or span_changed) and new_span < 0.9999:
             self.reveal()
         else:
             self.paint()
@@ -1561,14 +1750,24 @@ class Scrollbar(tk.Canvas):
         return first, size, inset, travel
 
     def paint(self, event=None):
-        self.delete("all")
-        if self.opacity <= 0.01 or self.last - self.first >= 0.9999 or self.winfo_height() <= px(self, 8):
+        w, h = self.winfo_width(), self.winfo_height()
+        bg = self.cget("bg")
+        if self.opacity <= 0.01 or self.last - self.first >= 0.9999 or h <= px(self, 8):
+            if self._paint_key != ("empty", bg):
+                self.delete("all")
+                self._paint_key = ("empty", bg)
             return
-        x = self.winfo_width() / 2
+        paint_key = (w, h, round(self.first, 4), round(self.last, 4),
+                     round(self.opacity, 3), self.active, self.grab_offset is not None, DARK_MODE, bg)
+        if paint_key == self._paint_key:
+            return
+        self._paint_key = paint_key
+        self.delete("all")
+        x = w / 2
         radius = px(self, 6) / 2
         y, size, _, _ = self.thumb()
         target_color = MUTED if (self.active or self.grab_offset is not None) else SCROLL_THUMB
-        color = blend(self.cget("bg"), target_color, self.opacity)
+        color = blend(bg, target_color, self.opacity)
         rounded(self, x - radius, y, x + radius, y + size, radius, fill=color, outline="")
 
     def press(self, event):

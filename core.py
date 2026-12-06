@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 LETTERS = "ABCD"
-VERSION = "2.8"
+VERSION = "2.9"
 EXAM_SECONDS = 25 * 60
 EXAM_NOTICE_SECONDS = 5 * 60
 TIMERS = {"off": "不计时", "summary": "交卷后显示总用时", "live": "做题时显示"}

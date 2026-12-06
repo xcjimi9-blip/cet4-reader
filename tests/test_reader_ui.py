@@ -1006,6 +1006,78 @@ class ReaderUI(unittest.TestCase):
         finally:
             ui.set_theme(previous_dark)
 
+    def test_split_divider_stays_aligned_on_window_resize_and_double_click_reset(self):
+        self.train()
+        panes = self.reader.panes
+        left_card = self.reader.article.card
+
+        def wait(ms):
+            done = tk.BooleanVar(value=False)
+            self.root.after(ms, done.set, True)
+            self.root.wait_variable(done)
+
+        def assert_aligned():
+            self.root.update()
+            wait(50)
+            self.root.update()
+            if len(panes.panes()) > 1:
+                expected = left_card.winfo_x() + left_card.winfo_width()
+                self.assertLessEqual(abs(panes.divider.winfo_x() - expected), 1)
+
+        # 依次放大、缩小、切窄到单栏、再拉宽回双栏，验证分隔条绝不错位压住左栏
+        w_wide = max(1360, ui.px(self.root, 1200))
+        w_mid = max(1080, ui.px(self.root, 1000))
+        w_narrow = max(680, ui.px(self.root, 640))
+        h = max(740, ui.px(self.root, 680))
+        for width in (w_wide, w_mid, w_narrow, w_wide):
+            self.root.geometry(f"{width}x{h}+40+40")
+            assert_aligned()
+        self.assertEqual(len(panes.panes()), 2)
+
+        # 偏离默认比例后双击分隔条，应弹簧复位回默认比例并保持对齐
+        panes.sash_place(0, panes.winfo_width() // 3, 0)
+        panes.position()
+        self.root.update()
+        panes.reset_split()
+        wait(380)
+        self.root.update()
+        expected_mid = round((panes.winfo_width() - panes.gutter) * panes.default_fraction)
+        self.assertLessEqual(abs(panes.divider.winfo_x() - expected_mid), 4)
+        assert_aligned()
+
+    def test_card_reuses_canvas_items_on_resize_and_dock_rubberbands_back(self):
+        self.train()
+        card = self.reader.article.card
+        self.root.update()
+        initial_rects = card._rect_items
+        self.assertTrue(initial_rects)
+
+        def wait(ms):
+            done = tk.BooleanVar(value=False)
+            self.root.after(ms, done.set, True)
+            self.root.wait_variable(done)
+
+        self.root.geometry("1380x820+40+40")
+        self.root.update()
+        wait(50)
+        self.root.update()
+        # 缩放时九宫格背景复用已有图元而非每帧重建
+        self.assertEqual(card._rect_items, initial_rects)
+
+        # 批注栏拖出安全边界后松手应回弹进边界内
+        self.pen()
+        _, _, min_x, max_x, min_y, max_y = self.reader.dock_bounds()
+        self.reader.dock_offset = (min_x - 80, max_y + 60)
+        self.reader.position_dock(clamp=False)
+        self.reader.release_dock()
+        wait(380)
+        self.root.update()
+        ox, oy = self.reader.dock_offset
+        self.assertGreaterEqual(ox, min_x - 1)
+        self.assertLessEqual(ox, max_x + 1)
+        self.assertGreaterEqual(oy, min_y - 1)
+        self.assertLessEqual(oy, max_y + 1)
+
 
 if __name__ == "__main__":
     unittest.main()

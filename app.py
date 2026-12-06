@@ -21,8 +21,8 @@ from study_text import StudyText
 import ui
 from ui import (Animation, Button, Card, ContextMenu, Scrollbar, SegmentedControl, Slider, SplitPane,
                 Switch, Tooltip, apply_app_icon, apply_window_theme, ask_confirm, blend, draw_icon,
-                ensure_app_icon, hide_floating, px, raster_icon, rounded, show_alert, show_floating,
-                tk_points)
+                ensure_app_icon, hide_floating, px, raster_icon, rounded, rubberband, show_alert,
+                show_floating, tk_points)
 
 
 ROOT = Path(__file__).resolve().parent
@@ -226,8 +226,15 @@ class Reader:
         container.pack(fill="both", expand=True)
         body = tk.Frame(container, bg=ui.BG, pady=px(container, 24))
         body.place(relx=0.5, y=0, anchor="n", relheight=1)
-        container.bind("<Configure>", lambda event: body.place_configure(
-            width=max(1, min(px(body, maximum), event.width - px(body, 48)))))
+        last_width = [None]
+
+        def fit_width(event):
+            target = max(1, min(px(body, maximum), event.width - px(body, 48)))
+            if target != last_width[0]:
+                last_width[0] = target
+                body.place_configure(width=target)
+
+        container.bind("<Configure>", fit_width)
         return body
 
     def clear(self):
@@ -367,7 +374,14 @@ class Reader:
                 title = tk.Label(details, text=article["title"], anchor="w", justify="left", wraplength=px(row, 500),
                                  bg=ui.WHITE, fg=ui.INK, font=(ui.ENGLISH, 12))
                 title.pack(fill="x")
-                details.bind("<Configure>", lambda event, label=title: label.configure(wraplength=event.width))
+                title._wrap_w = None
+
+                def fit_title(event, label=title):
+                    if event.width > 1 and event.width != label._wrap_w:
+                        label._wrap_w = event.width
+                        label.configure(wraplength=event.width)
+
+                details.bind("<Configure>", fit_title)
                 training_result = best.get(("training", article["id"]))
                 if training_result is not None:
                     self.label(details, best_label(training_result), bg=ui.WHITE, fg=ui.ACCENT_TEXT, size=10).pack(
@@ -459,7 +473,15 @@ class Reader:
             example = self.label(fonts, sample, bg=ui.WASH if index == 2 else ui.WHITE,
                                  fg=ui.INLINE_GREEN if index == 2 else ui.INK, justify="left", anchor="w")
             example.grid(row=index, column=1, sticky="ew", pady=(0, px(fonts, 8)))
-            example.bind("<Configure>", lambda event: event.widget.configure(wraplength=max(1, event.width)))
+            example._wrap_w = None
+
+            def fit_example(event):
+                w = max(1, event.width)
+                if w != event.widget._wrap_w:
+                    event.widget._wrap_w = w
+                    event.widget.configure(wraplength=w)
+
+            example.bind("<Configure>", fit_example)
             sizes.append(slider)
             previews.append((slider, value_label, example))
 
@@ -557,28 +579,42 @@ class Reader:
         frame = tk.Frame(viewport, bg=ui.BG, padx=px(viewport, 17), pady=px(viewport, 9))
         frame.place(x=0, y=0)
         self.reading_background.update((viewport, frame))
-        applied = pending = None
+        applied = pending = queued = None
 
         def cancel(event=None):
-            nonlocal pending
+            nonlocal pending, queued
             if pending is not None:
                 viewport.after_cancel(pending)
                 pending = None
+            queued = None
 
         def apply_size(size):
-            nonlocal applied, pending
+            nonlocal applied
+            if size != applied:
+                applied = size
+                frame.place_configure(width=size[0], height=size[1])
+
+        def flush():
+            nonlocal pending, queued
             pending = None
-            applied = size
-            frame.place_configure(width=size[0], height=size[1])
+            if queued is not None:
+                target, queued = queued, None
+                apply_size(target)
 
         def resize(event):
-            nonlocal pending
+            nonlocal pending, queued
             size = event.width, event.height
-            cancel()
+            if size == applied:
+                queued = None
+                return
             if applied is None:
                 apply_size(size)
-            elif size != applied:
-                pending = viewport.after(60, apply_size, size)
+            elif pending is None:
+                # 首帧立即跟随，随后按 20ms 节流合并，既跟手又避免压垮 Tk 重排
+                apply_size(size)
+                pending = viewport.after(20, flush)
+            else:
+                queued = size
 
         viewport.bind("<Configure>", resize)
         viewport.bind("<Destroy>", cancel)
@@ -603,15 +639,19 @@ class Reader:
             self.panes.add(self.reading_panes[side].card, minsize=px(self.panes, 310),
                            width=self.pane_width(side), stretch="always")
         self.panes.update_idletasks()
-        if len(sides) == 2:
+        if len(sides) == 2 and self.panes.winfo_width() > self.panes.gutter + 2:
             self.panes.sash_place(0, round((self.panes.winfo_width() - self.panes.gutter) * self.split_fraction), 0)
         self.panes.position()
+        self.panes.schedule_position()
         for side in sides:
             if side in self.pane_positions:
                 self.reading_panes[side].restore_position(self.pane_positions[side])
 
     def set_pane_layout(self, event=None):
         width = self.study_width if event is None else event.width
+        if event is not None and width == getattr(self, "_last_pane_width", None):
+            return
+        self._last_pane_width = width
         article, question, _ = self.preferences.reading_sizes
         narrow = width < px(self.pane_frame, max(920, 660 + 18 * max(article, question)))
         if self.narrow == narrow:
@@ -671,11 +711,13 @@ class Reader:
         self.pen_bar = Card(self.pane_frame, outer=outer, fill=ui.WHITE, radius=18, padding=5, inset_x=10,
                             elevation="floating", keyed=sys.platform == "win32", matte=ui.WHITE)
         self.dock_animation = Animation(self.pen_bar)
-        self.dock_rise = px(self.pen_bar, 6)
+        self.dock_snap_animation = Animation(self.pen_bar)
+        self.dock_rise = px(self.pen_bar, 12)
         self.dock_opacity = 0
         if sys.platform == "win32":
             make_transparent(self.pen_bar, passthrough=False)
         self.dock_offset = self.dock_grab = None
+        self._dock_place_key = None
         self.ink_buttons = []
         body = self.pen_bar.body
         grip = tk.Canvas(body, width=px(body, 26), height=px(body, 31), bg=ui.WHITE,
@@ -685,7 +727,7 @@ class Reader:
         Tooltip(grip, "拖动工具条")
         grip.bind("<ButtonPress-1>", self.grab_dock, add="+")
         grip.bind("<B1-Motion>", self.drag_dock)
-        grip.bind("<ButtonRelease-1>", lambda event: setattr(self, "dock_grab", None))
+        grip.bind("<ButtonRelease-1>", self.release_dock)
         self.ink_choice(body, self.ink_tool, "pen", "画笔", icon="pen")
         self.ink_choice(body, self.ink_tool, "eraser", "橡皮", icon="eraser")
         self.mode_divider = self.dock_divider(body)
@@ -725,28 +767,79 @@ class Reader:
         button.pack(side="left", padx=px(parent, 1))
         self.ink_buttons.append((button, variable, value))
 
+    def dock_bounds(self):
+        width, height = self.pane_frame.winfo_width(), self.pane_frame.winfo_height()
+        req_w = self.pen_bar.winfo_reqwidth()
+        req_h = self.pen_bar.winfo_reqheight()
+        half = req_w / 2
+        min_x = half
+        max_x = max(half, width - half)
+        min_y = 0.0
+        max_y = max(0.0, float(height - req_h))
+        return width, height, min_x, max_x, min_y, max_y
+
     def grab_dock(self, event):
+        self.dock_snap_animation.cancel()
         self.dock_grab = (event.x_root - self.pen_bar.winfo_rootx() - self.pen_bar.winfo_width() / 2,
                           event.y_root - self.pen_bar.winfo_rooty())
 
     def drag_dock(self, event):
         if self.dock_grab is not None:
-            self.dock_offset = (event.x_root - self.pane_frame.winfo_rootx() - self.dock_grab[0],
-                                event.y_root - self.pane_frame.winfo_rooty() - self.dock_grab[1])
+            raw_x = event.x_root - self.pane_frame.winfo_rootx() - self.dock_grab[0]
+            raw_y = event.y_root - self.pane_frame.winfo_rooty() - self.dock_grab[1]
+            width, height, min_x, max_x, min_y, max_y = self.dock_bounds()
+            if raw_x < min_x:
+                x = min_x + rubberband(raw_x - min_x, max(60, width * 0.25))
+            elif raw_x > max_x:
+                x = max_x + rubberband(raw_x - max_x, max(60, width * 0.25))
+            else:
+                x = raw_x
+            if raw_y < min_y:
+                y = min_y + rubberband(raw_y - min_y, max(60, height * 0.25))
+            elif raw_y > max_y:
+                y = max_y + rubberband(raw_y - max_y, max(60, height * 0.25))
+            else:
+                y = raw_y
+            self.dock_offset = (x, y)
+            self.position_dock(clamp=False)
+
+    def release_dock(self, event=None):
+        self.dock_grab = None
+        if self.dock_offset is None:
+            return
+        _, _, min_x, max_x, min_y, max_y = self.dock_bounds()
+        sx, sy = self.dock_offset
+        tx = max(min_x, min(max_x, sx))
+        ty = max(min_y, min(max_y, sy))
+        if abs(tx - sx) > 0.5 or abs(ty - sy) > 0.5:
+            def step(pos, _):
+                self.dock_offset = (sx + (tx - sx) * pos, sy + (ty - sy) * pos)
+                self.position_dock(clamp=False)
+
+            self.dock_snap_animation.play_spring(
+                0.0, 1.0, step, damping=0.86, response=0.26,
+                done=lambda: (setattr(self, "dock_offset", (tx, ty)), self.position_dock()),
+            )
+        else:
+            self.dock_offset = (tx, ty)
             self.position_dock()
 
-    def position_dock(self):
+    def position_dock(self, *, clamp=True):
         if not self.pen_active and not self.pen_bar.winfo_manager():
             return
-        width, height = self.pane_frame.winfo_width(), self.pane_frame.winfo_height()
-        req_w = self.pen_bar.winfo_reqwidth()
+        width, height, min_x, max_x, min_y, max_y = self.dock_bounds()
         req_h = self.pen_bar.winfo_reqheight()
-        half = req_w / 2
         default_y = max(px(self.pane_frame, 8), height - req_h - px(self.pane_frame, 14))
         x, y = self.dock_offset or (width / 2, default_y)
-        x = round(max(half, min(max(half, width - half), x)))
-        y = round(max(0, min(max(0, height - req_h), y)))
-        self.pen_bar.place(x=x, y=y + self.dock_rise, anchor="n", bordermode="outside")
+        if clamp:
+            x = max(min_x, min(max_x, x))
+            y = max(min_y, min(max_y, y))
+        px_x, px_y = round(x), round(y + self.dock_rise)
+        key = (px_x, px_y, bool(self.pen_bar.winfo_manager()))
+        if key == self._dock_place_key:
+            return
+        self._dock_place_key = key
+        self.pen_bar.place(x=px_x, y=px_y, anchor="n", bordermode="outside")
         self.pen_bar.lift()
 
     def make_pane(self, parent, title, size, pane_key):
@@ -869,19 +962,30 @@ class Reader:
         if sys.platform != "win32":
             if not opening:
                 self.pen_bar.place_forget()
+                self._dock_place_key = None
             return
-        start_opacity, start_rise = self.dock_opacity, self.dock_rise
-        target_opacity = 255 if opening else 0
-        target_rise = 0 if opening else px(self.pen_bar, 6)
+        max_rise = px(self.pen_bar, 12)
+        start_progress = self.dock_opacity / 255.0
+        target_progress = 1.0 if opening else 0.0
 
-        def frame(t):
-            self.dock_rise = round(start_rise + (target_rise - start_rise) * t)
-            self.dock_opacity = round(start_opacity + (target_opacity - start_opacity) * t)
+        def frame(pos, _):
+            clamped = max(0.0, min(1.0, pos))
+            self.dock_rise = round(max_rise * (1.0 - pos))
+            self.dock_opacity = round(255 * clamped)
             self.position_dock()
             make_transparent(self.pen_bar, passthrough=False, opacity=self.dock_opacity)
 
-        duration = round((140 if opening else 100) * abs(target_opacity - start_opacity) / 255)
-        self.dock_animation.play(duration, frame, None if opening else self.pen_bar.place_forget)
+        def finish():
+            if not opening:
+                self.pen_bar.place_forget()
+                self._dock_place_key = None
+
+        self.dock_animation.play_spring(
+            start_progress, target_progress, frame,
+            damping=0.88 if opening else 1.0,
+            response=0.26 if opening else 0.20,
+            done=finish,
+        )
 
     def space_pan(self, down):
         if self.pen_active:
