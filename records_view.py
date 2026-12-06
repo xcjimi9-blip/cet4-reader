@@ -8,6 +8,29 @@ from ui import Button, Card, Scrollbar, Switch, Tooltip, draw_icon, px, raster_i
 PAGE_SIZE = 24
 
 
+def bind_search_icon(canvas, name, size, normal_color, hover_color=None):
+    last_drawn = None
+    hovered = False
+
+    def paint(event):
+        nonlocal last_drawn, hovered
+        if event.type == tk.EventType.Configure:
+            width, height = event.width, event.height
+        else:
+            hovered = event.type == tk.EventType.Enter
+            width, height = canvas.winfo_width(), canvas.winfo_height()
+        color = (hover_color if hovered else normal_color)()
+        key = width, height, color
+        if min(width, height) >= 4 and key != last_drawn:
+            raster_icon(canvas, name, size, color)
+            last_drawn = key
+
+    canvas.bind("<Configure>", paint)
+    if hover_color is not None:
+        canvas.bind("<Enter>", paint)
+        canvas.bind("<Leave>", paint)
+
+
 class RecordsView(tk.Frame):
     def __init__(self, parent, *, rows, label, empty_title, empty_hint, selected, select,
                  focused=None, set_focus=None, quiz=False, set_quiz=None):
@@ -30,6 +53,7 @@ class RecordsView(tk.Frame):
             for key, (name, subtext, origin, parts) in rows.items()
         }
         self.stacked = False
+        self.last_width = None
         self.columnconfigure(0, weight=1, uniform="records")
         self.columnconfigure(1, weight=2, uniform="records")
         self.rowconfigure(0, weight=1)
@@ -45,8 +69,9 @@ class RecordsView(tk.Frame):
         self.show(selected)
 
     def resize(self, event):
-        if event.widget is not self:
+        if event.widget is not self or event.width == self.last_width:
             return
+        self.last_width = event.width
         stacked = event.width < px(self, 855)
         if stacked == self.stacked:
             return
@@ -67,7 +92,7 @@ class RecordsView(tk.Frame):
         search.pack(fill="x", padx=px(self, 3), pady=(px(self, 3), px(self, 8)))
         size = px(self, 16)
         icon = tk.Canvas(search.body, bg=ui.SLOT, width=size, height=size, bd=0, highlightthickness=0)
-        icon.bind("<Configure>", lambda e: raster_icon(icon, "search", size, ui.MUTED))
+        bind_search_icon(icon, "search", size, lambda: ui.MUTED)
         icon.pack(side="left", padx=(0, px(self, 6)))
 
         entry_host = tk.Frame(search.body, bg=ui.SLOT)
@@ -82,12 +107,9 @@ class RecordsView(tk.Frame):
         self.placeholder.place(x=0, rely=0.5, anchor="w")
         self.placeholder.bind("<Button-1>", lambda e: self.search_entry.focus_set())
 
-        clear_size = px(self, 16)
-        self.clear_search_btn = tk.Canvas(search.body, bg=ui.SLOT, width=clear_size, height=clear_size,
+        self.clear_search_btn = tk.Canvas(search.body, bg=ui.SLOT, width=size, height=size,
                                           bd=0, highlightthickness=0, cursor="hand2")
-        self.clear_search_btn.bind("<Configure>", lambda e: raster_icon(self.clear_search_btn, "clear", clear_size, ui.WEAK))
-        self.clear_search_btn.bind("<Enter>", lambda e: raster_icon(self.clear_search_btn, "clear", clear_size, ui.MUTED))
-        self.clear_search_btn.bind("<Leave>", lambda e: raster_icon(self.clear_search_btn, "clear", clear_size, ui.WEAK))
+        bind_search_icon(self.clear_search_btn, "clear", size, lambda: ui.WEAK, lambda: ui.MUTED)
         self.clear_search_btn.bind("<Button-1>", self.clear_search_click)
         Tooltip(self.clear_search_btn, "清除搜索")
         self.search_entry.bind("<Escape>", self.clear_search)
@@ -109,8 +131,23 @@ class RecordsView(tk.Frame):
         canvas.configure(yscrollcommand=self.list_scroll.set, yscrollincrement=px(self, 24))
         self.menu = tk.Frame(canvas, bg=ui.SIDEBAR)
         item = canvas.create_window(0, 0, window=self.menu, anchor="nw")
-        canvas.bind("<Configure>", lambda event: canvas.itemconfigure(item, width=event.width))
-        self.menu.bind("<Configure>", lambda event: canvas.configure(scrollregion=canvas.bbox(item)))
+        item_width = menu_size = None
+
+        def resize_list(event):
+            nonlocal item_width
+            if event.width != item_width:
+                canvas.itemconfigure(item, width=event.width)
+                item_width = event.width
+
+        def resize_menu(event):
+            nonlocal menu_size
+            size = event.width, event.height
+            if size != menu_size:
+                canvas.configure(scrollregion=canvas.bbox(item))
+                menu_size = size
+
+        canvas.bind("<Configure>", resize_list)
+        self.menu.bind("<Configure>", resize_menu)
         canvas.bind("<MouseWheel>", self.list_scroll.wheel)
         self.menu.bind("<MouseWheel>", self.list_scroll.wheel)
 

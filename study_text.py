@@ -79,20 +79,25 @@ class StudyText(tk.Text):
             return "break"
         start = self.yview()[0]
         direction = 1 if event.delta < 0 else -1
-        target = self.scroll_target if self.scroll_animation.job is not None and self.wheel_direction == direction else start
-        self.interrupt_scroll()
+        animate = animations_enabled()
+        continuing = animate and self.scroll_animation.job is not None and self.wheel_direction == direction
+        if not continuing:
+            self.scroll_animation.cancel()
+        if self.manual_scroll is not None:
+            self.manual_scroll()
         self.wheel_direction = direction
-        if target != start:
-            self.yview_moveto(target)
+        if continuing:
+            self.yview_moveto(self.scroll_target)
         self.yview_scroll(round(-event.delta * px(self, 88) / 120), "pixels")
         target = self.yview()[0]
-        if animations_enabled():
+        if animate:
             self.yview_moveto(start)
             self.smooth_to(target)
+        else:
+            self.scroll_target = target
         return "break"
 
     def jump(self, index):
-        self.scroll_animation.cancel()
         self.wheel_direction = 0
         start = self.yview()[0]
         self.yview(index)
@@ -100,15 +105,16 @@ class StudyText(tk.Text):
         target = self.yview()[0]
         if animations_enabled():
             self.yview_moveto(start)
-            self.smooth_to(target, duration=230)
+            self.smooth_to(target)
+        else:
+            self.scroll_animation.cancel()
+            self.scroll_target = target
 
-    def smooth_to(self, target, *, duration=170):
+    def smooth_to(self, target):
         start = self.yview()[0]
         self.scroll_target = target
-        if start == target:
-            self.scroll_animation.cancel()
-            return
-        self.scroll_animation.play(duration, lambda t: self.yview_moveto(start + (target - start) * t))
+        self.scroll_animation.play_spring(start, target, lambda position, _: self.yview_moveto(position),
+                                          damping=1.0, response=0.26)
 
     def scroll(self, *args):
         self.interrupt_scroll()
@@ -217,6 +223,7 @@ class StudyText(tk.Text):
 
     def reset(self):
         self.scroll_animation.cancel()
+        self.wheel_direction = 0
         self.cancel_right_selection()
         self.clear_inline()
         self.configure(state="normal")

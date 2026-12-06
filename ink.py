@@ -73,6 +73,7 @@ class InkOverlay:
         self.curve_end = None
         self.pan_y = None
         self.redraw_id = None
+        self.resize_id = None
         self.blocks = {}
         self.boxes = {}
         self.ordered_blocks = []
@@ -90,7 +91,7 @@ class InkOverlay:
         self.ring_fill = self.tint.create_oval(0, 0, 0, 0, fill="#4e907b", outline="", state="hidden")
         self.child_bindtag = f"InkPointer:{self.canvas}"
         self.bind_pointer(text)
-        text.bind("<Configure>", lambda event: self.viewport_changed(), add="+")
+        text.bind("<Configure>", lambda event: self.viewport_changed(resizing=True), add="+")
         text.bind("<Destroy>", self.destroy, add="+")
 
     def bind_pointer(self, widget):
@@ -117,6 +118,9 @@ class InkOverlay:
         if self.redraw_id is not None:
             self.text.after_cancel(self.redraw_id)
             self.redraw_id = None
+        if self.resize_id is not None:
+            self.text.after_cancel(self.resize_id)
+            self.resize_id = None
 
     def set_tool(self, tool, eraser_size, whole):
         self.finish()
@@ -278,7 +282,7 @@ class InkOverlay:
                 radius = self.radius + self.stroke_width(stroke.width) / 2
                 sweeps[stroke.width] = EraserSweep(start, end, radius)
             sweep = sweeps[stroke.width]
-            if not self.rebuild:
+            if not self.rebuild and self.resize_id is None:
                 bounds = self.canvas.bbox(f"stroke-{stroke.id}")
                 left, top, right, bottom = sweep.bounds
                 if (bounds is None and stroke.id in self.rendered
@@ -383,11 +387,24 @@ class InkOverlay:
         if self.redraw_id is None and self.canvas.winfo_manager():
             self.redraw_id = self.text.after_idle(self.redraw)
 
-    def viewport_changed(self):
+    def viewport_changed(self, *, resizing=False):
         self.boxes.clear()
+        if not self.strokes and not self.draft and not self.rendered:
+            return
+        if resizing:
+            if self.resize_id is not None:
+                self.text.after_cancel(self.resize_id)
+            self.resize_id = self.text.after(50, self.resize_redraw)
+        # 文本重排也会触发 yscrollcommand，将它一并合入本次缩放重绘。
+        if self.resize_id is not None:
+            return
         self.rebuild = True
         self.strokes_dirty = True
         self.schedule_redraw()
+
+    def resize_redraw(self):
+        self.resize_id = None
+        self.viewport_changed()
 
     def redraw(self):
         self.redraw_id = None

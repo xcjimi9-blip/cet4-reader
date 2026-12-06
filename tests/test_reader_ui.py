@@ -530,6 +530,50 @@ class ReaderUI(unittest.TestCase):
             self.assertIsNone(reader.dock_animation.job)
             self.assertFalse(reader.pen_bar.winfo_manager())
 
+    def test_reading_scroll_retargets_the_spring_and_honors_reduced_motion(self):
+        self.reader.start("training", self.articles)
+        self.root.update()
+        pane = self.reader.article
+        animation = pane.scroll_animation
+        down, up = SimpleNamespace(delta=-120), SimpleNamespace(delta=240)
+        pane.yview_moveto(0.35)
+        self.root.update()
+        with patch("study_text.animations_enabled", return_value=True), patch("ui.animations_enabled", return_value=True):
+            pane.wheel(down)
+            first_target = pane.scroll_target
+            self.assertGreater(animation.spring_velocity, 0)
+            with patch.object(animation, "cancel", wraps=animation.cancel) as cancel, \
+                    patch.object(animation, "play_spring", wraps=animation.play_spring) as play:
+                pane.wheel(down)
+                cancel.assert_not_called()
+                self.assertGreater(pane.scroll_target, first_target)
+                self.assertEqual(play.call_args.kwargs, {"damping": 1.0, "response": 0.26})
+                before_reversal = pane.yview()[0]
+                pane.wheel(up)
+                cancel.assert_called_once()
+                self.assertLess(pane.scroll_target, before_reversal)
+                self.assertLess(animation.spring_velocity, 0)
+
+            pane.scroll("moveto", 0.2)
+            self.assertIsNone(animation.job)
+            pane.jump(pane.segments[-1].start)
+            self.assertIsNotNone(animation.job)
+            self.reader.switch_article(1)
+            self.assertIsNone(animation.job)
+            self.assertEqual(pane.yview()[0], 0)
+            pane.wheel(down)
+            self.assertIsNotNone(animation.job)
+
+        with patch("study_text.animations_enabled", return_value=False), patch("ui.animations_enabled", return_value=False):
+            before = pane.yview()[0]
+            pane.wheel(down)
+            self.assertIsNone(animation.job)
+            self.assertGreater(pane.yview()[0], before)
+            self.assertEqual(pane.yview()[0], pane.scroll_target)
+            pane.jump("1.0")
+            self.assertIsNone(animation.job)
+            self.assertEqual(pane.yview()[0], 0)
+
     def test_exam_notice_appears_once_for_three_seconds_and_keeps_exam_aids_locked(self):
         reader = self.reader
         reader.start("exam", self.articles)
@@ -675,6 +719,44 @@ class ReaderUI(unittest.TestCase):
             self.assertEqual(ink.canvas.find_withtag(f"stroke-{ink.strokes[-1].id}"), static)
             self.event(text, "<ButtonRelease-1>", (145, 260))
 
+    def test_ink_viewport_skips_empty_canvas_and_debounces_configure(self):
+        self.train()
+        self.pen()
+        pane = self.reader.article
+        ink = pane.ink
+        with patch.object(ink, "schedule_redraw", wraps=ink.schedule_redraw) as schedule:
+            ink.boxes[("title", 0)] = None
+            ink.viewport_changed()
+            pane.event_generate("<Configure>", width=pane.winfo_width(), height=pane.winfo_height())
+            self.assertFalse(ink.boxes)
+            self.assertIsNone(ink.resize_id)
+            schedule.assert_not_called()
+
+        self.drag(pane, (125, 160), (220, 162))
+        tag = f"stroke-{ink.strokes[-1].id}"
+        items = ink.canvas.find_withtag(tag)
+        self.assertTrue(items)
+        with patch.object(ink, "schedule_redraw", wraps=ink.schedule_redraw) as schedule:
+            width, height = pane.winfo_width(), pane.winfo_height()
+            for extra in (1, 2, 3):
+                pane.event_generate("<Configure>", width=width + extra, height=height)
+                ink.viewport_changed()
+            schedule.assert_not_called()
+            self.assertEqual(ink.canvas.find_withtag(tag), items)
+            done = tk.BooleanVar(self.root, False)
+            self.root.after(90, done.set, True)
+            self.root.wait_variable(done)
+            self.root.update_idletasks()
+            schedule.assert_called_once()
+            self.assertIsNone(ink.resize_id)
+            self.assertNotEqual(ink.canvas.find_withtag(tag), items)
+
+        self.reader.attempt.submit()
+        pane.event_generate("<Configure>", width=width, height=height)
+        self.assertIsNotNone(ink.resize_id)
+        self.reader.navigate("home")
+        self.assertIsNone(ink.resize_id)
+
     def test_small_eraser_only_removes_ink_in_all_directions(self):
         self.train()
         for widget in (self.reader.article, self.reader.question_view):
@@ -737,6 +819,41 @@ class ReaderUI(unittest.TestCase):
         self.assertFalse(self.reader.attempt.answers)
         self.assertEqual(self.reader.ink_strokes[-1].pane, "questions")
 
+    def test_option_row_press_is_immediate_and_clears_on_exit_or_release(self):
+        self.train()
+        pane = self.reader.question_view
+        row = next(iter(pane.options.rows.values()))
+        segment = next(part for part in pane.segments if part.key.endswith(":A"))
+        x, y, width, height = pane.bbox(segment.start)
+        point = x + width // 2, y + height // 2
+        self.event(pane, "<Leave>", (0, 0))
+
+        pane.event_generate("<ButtonPress-1>", x=point[0], y=point[1], time=1000)
+        self.assertIs(pane.options.pressed, row)
+        self.assertNotEqual(pane.tag_cget(row.text_index, "background"), ui.WHITE)
+        self.assertNotEqual(row.outline, ui.LINE)
+        self.assertFalse(self.reader.attempt.answers)
+        self.event(pane, "<Motion>", (2, point[1]), 0x100)
+        self.assertIsNone(pane.options.pressed)
+        self.assertEqual(row.fill, ui.WHITE)
+        self.assertEqual(row.outline, ui.LINE)
+        pane.event_generate("<ButtonRelease-1>", x=2, y=point[1], time=1050)
+        self.assertFalse(self.reader.attempt.answers)
+
+        pane.event_generate("<ButtonPress-1>", x=point[0], y=point[1], time=2000)
+        self.assertIs(pane.options.pressed, row)
+        pane.event_generate("<ButtonRelease-1>", x=point[0], y=point[1], time=2050)
+        self.assertIsNone(pane.options.pressed)
+        self.assertTrue(row.selected)
+        self.assertEqual(row.outline, ui.ACCENT)
+        self.assertEqual(self.reader.attempt.answers[row.key], "A")
+
+        row.badge.event_generate("<ButtonPress-1>", x=8, y=8)
+        self.assertIs(pane.options.pressed, row)
+        row.badge.event_generate("<Leave>", x=-1, y=8)
+        self.assertIsNone(pane.options.pressed)
+        row.badge.event_generate("<ButtonRelease-1>", x=-1, y=8)
+
     def test_record_views_show_empty_detail_and_keep_selection_per_page(self):
         self.reader.records.remember("focus", "focus", "专注", "Focus on the passage.", "训练")
         self.train()
@@ -757,6 +874,43 @@ class ReaderUI(unittest.TestCase):
             self.assertTrue(view.deselect())
             self.root.update()
             self.assertTrue(view.empty.winfo_ismapped())
+
+    def test_records_resize_skips_duplicate_layout_and_icon_repaints(self):
+        self.reader.records.remember("focus", "focus", "专注", "Focus on the passage.", "训练")
+        self.reader.navigate("vocabulary")
+        self.root.update()
+        surface = self.reader.host.winfo_children()[0].winfo_children()[0]
+        view = next(child for child in surface.winfo_children() if isinstance(child, RecordsView))
+        view.search_value.set("focus")
+        self.root.update()
+        clear = view.clear_search_btn
+        search = next(child for child in clear.master.winfo_children() if type(child) is tk.Canvas and child is not clear)
+        canvas, menu = view.list_canvas, view.menu
+
+        with patch("records_view.px", wraps=px) as measure, \
+                patch("records_view.raster_icon", wraps=ui.raster_icon) as raster, \
+                patch.object(canvas, "itemconfigure", wraps=canvas.itemconfigure) as set_item, \
+                patch.object(canvas, "configure", wraps=canvas.configure) as set_canvas:
+            view.event_generate("<Configure>", width=view.winfo_width(), height=view.winfo_height() + 1)
+            canvas.event_generate("<Configure>", width=canvas.winfo_width(), height=canvas.winfo_height() + 1)
+            for widget in (menu, search, clear):
+                widget.event_generate("<Configure>", width=widget.winfo_width(), height=widget.winfo_height())
+            measure.assert_not_called()
+            set_item.assert_not_called()
+            set_canvas.assert_not_called()
+            raster.assert_not_called()
+
+            canvas.event_generate("<Configure>", width=canvas.winfo_width() - 1, height=canvas.winfo_height())
+            menu.event_generate("<Configure>", width=menu.winfo_width(), height=menu.winfo_height() + 1)
+            set_item.assert_called_once()
+            set_canvas.assert_called_once()
+            search.event_generate("<Configure>", width=search.winfo_width() + 1, height=search.winfo_height())
+            raster.assert_called_once()
+            self.assertEqual(raster.call_args.args[1], "search")
+
+        view.event_generate("<Configure>", width=px(view, 840), height=view.winfo_height())
+        self.assertTrue(view.stacked)
+        self.assertTrue(view.buttons["focus"].chevron)
 
     def test_zero_latency_option_click_commits_instantly_and_rolls_back_on_double_click(self):
         self.train()

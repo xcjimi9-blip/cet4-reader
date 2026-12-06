@@ -36,7 +36,7 @@ class OptionRows:
         self.focus_question = focus_question
         self.rows = {}
         self.explanations = []
-        self.hovered = self.press = self.job = None
+        self.hovered = self.pressed = self.press = self.job = None
         self.pending = None
         self.recent_click = None
         self.suppress_release = False
@@ -57,6 +57,7 @@ class OptionRows:
         text.bind("<ButtonPress-1>", self.begin, add="+")
         text.bind("<ButtonRelease-1>", self.end, add="+")
         text.bind("<Motion>", self.motion, add="+")
+        text.bind("<B1-Motion>", self.motion, add="+")
         text.bind("<Leave>", self.leave, add="+")
         text.bind("<Destroy>", self.destroy, add="+")
 
@@ -66,7 +67,7 @@ class OptionRows:
             self.text.tag_delete(row.text_index)
         self.rows.clear()
         self.explanations.clear()
-        self.press = self.hovered = None
+        self.press = self.hovered = self.pressed = None
         self.suppress_release = False
         if self.canvas is not None:
             self.canvas.delete("all")
@@ -75,7 +76,8 @@ class OptionRows:
     def add(self, key, letter, selected, result="", description=""):
         index = self.text.pin(self.text.end())
         badge = LetterBadge(self.text, letter, lambda: self.select(key, letter), selected=selected, result=result,
-                            question=key[1], description=description)
+                            question=key[1], description=description,
+                            show_press=lambda pressed: self.set_pressed(self.rows[index] if pressed else None))
         if self.text.ink is not None:
             self.text.ink.bind_pointer(badge)
         badge.state(("disabled",) if not self.can_answer() else ())
@@ -120,6 +122,10 @@ class OptionRows:
             {"correct": (ui.GOOD_WASH, ui.LINE), "wrong": (ui.BAD_WASH, ui.LINE)}.get(row.result)
             or ((ui.WASH, ui.ACCENT) if row.selected else (hover_bg if row is self.hovered else ui.WHITE, ui.LINE))
         )
+        if row is self.pressed:
+            target = blend(target, ui.ACCENT, 0.12)
+            outline = blend(outline, ui.ACCENT, 0.48)
+            animate = False
         before = row.fill or ui.WHITE
         row.outline = outline
         row.badge.set_visual("selected", row.selected)
@@ -134,6 +140,7 @@ class OptionRows:
         if animate:
             row.badge.animation.play(120, frame)
         else:
+            row.badge.animation.cancel()
             frame(1)
 
     def set_hover(self, row):
@@ -145,6 +152,15 @@ class OptionRows:
         if row is not None:
             self.style(row)
         self.invalidate()
+
+    def set_pressed(self, row):
+        if row is self.pressed:
+            return
+        previous, self.pressed = self.pressed, row
+        if previous is not None:
+            self.style(previous, animate=False)
+        if row is not None:
+            self.style(row, animate=False)
 
     def row_at(self, event):
         text = self.text
@@ -166,8 +182,10 @@ class OptionRows:
             self.suppress_release = False
         row = self.row_at(event) if self.can_answer() else None
         self.press = (row, event.x_root, event.y_root) if row is not None else None
+        self.set_pressed(row)
 
     def end(self, event):
+        self.set_pressed(None)
         if self.suppress_release:
             self.suppress_release = False
             self.press = None
@@ -201,6 +219,7 @@ class OptionRows:
     def rollback_lookup_click(self, event=None):
         """Revert the immediate single-click selection when a double-click word lookup occurs."""
         self.press = None
+        self.set_pressed(None)
         self.suppress_release = True
         recent, self.recent_click = self.recent_click, None
         if recent is None:
@@ -228,6 +247,7 @@ class OptionRows:
 
     def take_click(self):
         self.press = None
+        self.set_pressed(None)
         self.clear_recent_click()
         return None
 
@@ -243,10 +263,14 @@ class OptionRows:
 
     def motion(self, event):
         if self.can_answer():
-            self.set_hover(self.row_at(event))
+            row = self.row_at(event)
+            self.set_hover(row)
+            if row is not self.pressed:
+                self.set_pressed(None)
 
     def leave(self, event):
         self.set_hover(None)
+        self.set_pressed(None)
 
     def invalidate(self):
         if self.canvas is not None and self.job is None:
@@ -342,10 +366,11 @@ class OptionRows:
 
 
 class LetterBadge(Button):
-    def __init__(self, parent, letter, command, *, selected, result, question, description):
+    def __init__(self, parent, letter, command, *, selected, result, question, description, show_press):
         self.row_background = ui.WHITE
         self.result = result
         self.question, self.description = question, description
+        self.show_press = show_press
         super().__init__(parent, letter, command, kind="ghost", selected=selected,
                          tooltip=f"选项 {letter}", bg=ui.WHITE)
         self.update_accessible_name()
@@ -356,6 +381,16 @@ class LetterBadge(Button):
 
     def measure(self):
         self.configure(width=px(self, 27), height=px(self, 30))
+
+    def press(self, event):
+        if not self.disabled:
+            self.show_press(True)
+        return super().press(event)
+
+    def release(self, event):
+        if self.pressed:
+            self.show_press(False)
+        return super().release(event)
 
     def paint(self, event=None, *, transition_from=None):
         self.delete("all")
