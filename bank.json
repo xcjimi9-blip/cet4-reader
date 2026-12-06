@@ -2231,6 +2231,4223 @@
           "explanation": "文中认为婴儿在这一阶段还不会做梦，因此睡醒时显得不安可能另有原因。"
         }
       ]
+    },
+    {
+      "id": "2025-12-3-careful1",
+      "set": 3,
+      "part": 1,
+      "title": "Eleven Madison vegan restaurant in New York becomes the first to earn three Michelin stars",
+      "title_zh": "纽约十一麦迪逊公园餐厅成为首家获米其林三星的纯素餐厅",
+      "paragraphs": [
+        [
+          {
+            "en": "New York's Eleven Madison Park has become the first vegan(素食主义的) restaurant to be awarded three Michelin stars.",
+            "zh": "纽约的Eleven Madison Park成为首家获得米其林三星的纯素餐厅。"
+          }
+        ],
+        [
+          {
+            "en": "The fine dining establishment received its first three-star Michelin rating in 2011 when the menu was famed for its fancy animal-based dishes.",
+            "zh": "这家高级餐厅于2011年首次获得米其林三星评级,当时菜单以其精致的动物性菜肴而闻名。"
+          },
+          {
+            "en": "However, last year, the restaurant's co-owner and famous chef, Daniel Humm, made the bold decision to remove meat from the menu, citing our unsustainable food system.",
+            "zh": "然而,去年,该餐厅的共同所有人兼著名厨师Daniel Humm做出了大胆决定,将肉类从菜单中移除,理由是我们不可持续的食物系统。"
+          },
+          {
+            "en": "While cow milk is still served for tea and coffee, the menu is almost 100 percent vegan.",
+            "zh": "虽然茶和咖啡仍然供应牛奶,但菜单几乎百分之百是纯素的。"
+          }
+        ],
+        [
+          {
+            "en": "At the time, Humm acknowledged the move was risky, admitting that \"it wasn't clear if guests would come\", but called the gamble \"a risk worth taking.\"",
+            "zh": "当时,Humm承认此举有风险,他坦言\"不清楚客人是否会来\",但称这场赌博是\"值得冒的风险\"。"
+          },
+          {
+            "en": "\"In view of the climate crisis, I didn't want to open the same restaurant,\" Humm told the Financial Times in an interview.",
+            "zh": "\"鉴于气候危机,我不想开一家同样的餐厅,\"Humm在接受《金融时报》采访时表示。\""
+          },
+          {
+            "en": "\"If we can show the possibilities of eating plant-based food in this setting, it can open a lot of doors\" for others to follow.",
+            "zh": "如果我们能在这种环境下展示植物性食物的可能性,就能为其他人效仿打开许多扇门。\""
+          }
+        ],
+        [
+          {
+            "en": "Now, this impressive new accomplishment validates Eleven Madison Park's decision to take meat off the menu and embrace plant-based foods, with Michelin's 2022 New York guide branding it 'a bold vision of luxury dining'.",
+            "zh": "现在,这一令人瞩目的新成就证实了Eleven Madison Park将肉类从菜单中去除并拥抱植物性食物的决定是正确的,米其林2022年纽约指南将其誉为\"奢华餐饮的大胆愿景\"。"
+          }
+        ],
+        [
+          {
+            "en": "\"We took the jump to transform Eleven Madison Park into a plant-based fine dining restaurant knowing in our hearts this is what we believed in,\" stated Humm on Instagram.",
+            "zh": "\"我们大胆转型,将Eleven Madison Park打造成一家植物性高级餐厅,因为我们内心深知这是我们的信念所在,\"Humm在Instagram上表示。\""
+          },
+          {
+            "en": "\"Last night, we were honored to be awarded three Michelin stars for the 11th year in a row.",
+            "zh": "昨晚,我们荣幸地连续第11年获得米其林三星。"
+          },
+          {
+            "en": "I am so grateful to the team members who contributed through its nearly 25-year history.",
+            "zh": "我非常感谢在餐厅近25年历史中做出贡献的团队成员。"
+          },
+          {
+            "en": "We are also grateful to our guests and partners who believed in our vision and encouraged us to push harder.\"",
+            "zh": "我们也感谢相信我们愿景并鼓励我们更加努力的客人和合作伙伴。\""
+          }
+        ],
+        [
+          {
+            "en": "Three Michelin stars is the highest award, given to chefs who are at the peak of their profession.",
+            "zh": "米其林三星是最高荣誉,授予处于职业巅峰的厨师。\""
+          },
+          {
+            "en": "\"Their cooking is elevated to an art form and some of their dishes are destined to become classics,\" reads Michelin's website, in a clear nod to plant-based foods' growing significance in the culinary(烹饪的) world.",
+            "zh": "他们的烹饪被提升为一种艺术形式,他们的一些菜肴注定会成为经典,\"米其林网站如是说,这显然是对植物性食物在烹饪世界日益增长的重要性的认可。"
+          }
+        ],
+        [
+          {
+            "en": "\"I think luxury companies have a real role to play and a responsibility,\" says Humm.",
+            "zh": "\"我认为奢侈品公司可以发挥真正的作用,也负有责任,\"Humm说。\""
+          },
+          {
+            "en": "\"The more creative we are, the more beautiful and delicious our future will be.\"",
+            "zh": "我们越有创造力,我们的未来就会越美好、越美味。\""
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What do we learn about New York's Eleven Madison Park?",
+          "options": {
+            "A": "It is the first vegan restaurant to receive the highest Michelin rating.",
+            "B": "It is the first restaurant in the city to remove meat from its menu.",
+            "C": "It was famed throughout the U.S. for its fancy regional dishes.",
+            "D": "It was established as a three-star Michelin restaurant in 2011."
+          },
+          "answer": "A",
+          "stem_zh": "关于纽约的十一麦迪逊公园餐厅，我们了解到什么？",
+          "options_zh": {
+            "A": "它是首家获得米其林最高评级的纯素餐厅。",
+            "B": "它是纽约第一家把肉类从菜单中撤下的餐厅。",
+            "C": "它曾以精致的地方菜肴闻名全美。",
+            "D": "它在 2011 年以米其林三星餐厅的身份创立。"
+          },
+          "evidence": [
+            1,
+            13
+          ],
+          "explanation": "原文说这是首家获得米其林三星的纯素餐厅，后文说明三星是米其林的最高评级。"
+        },
+        {
+          "no": 47,
+          "stem": "Why did Daniel Humm decide to remove meat from the menu of his restaurant?",
+          "options": {
+            "A": "To encourage more customers to be vegan.",
+            "B": "To contribute to a sustainable food system.",
+            "C": "To show the appeal of a plant-based menu.",
+            "D": "To strive for the three-star Michelin rating."
+          },
+          "answer": "B",
+          "stem_zh": "丹尼尔·胡姆为什么决定从自家餐厅的菜单中去掉肉类？",
+          "options_zh": {
+            "A": "鼓励更多顾客成为纯素食者。",
+            "B": "为建立可持续的食物体系出一份力。",
+            "C": "展示植物性菜单的吸引力。",
+            "D": "争取获得米其林三星评级。"
+          },
+          "evidence": [
+            3
+          ],
+          "explanation": "胡姆将肉类撤出菜单，理由是现有食物体系难以持续。这一调整体现了他希望推动食物体系走向可持续。"
+        },
+        {
+          "no": 48,
+          "stem": "What did Daniel Humm think of his move to a meat-free menu?",
+          "options": {
+            "A": "It was a worthwhile effort even though he was unsure of its success.",
+            "B": "It would set a model for many more restaurants to follow.",
+            "C": "It was a mad gamble few chefs in the fine dining world would risk taking.",
+            "D": "It would prove a right step to take in today's catering business."
+          },
+          "answer": "A",
+          "stem_zh": "丹尼尔·胡姆如何看待自己改用无肉菜单的举措？",
+          "options_zh": {
+            "A": "虽然他拿不准能否成功，但值得一试。",
+            "B": "这会为更多餐厅树立可效仿的榜样。",
+            "C": "这是一场疯狂的赌局，高端餐饮界很少有厨师敢冒这个险。",
+            "D": "事实将证明，这是当今餐饮业该走的正确一步。"
+          },
+          "evidence": [
+            5
+          ],
+          "explanation": "胡姆当时拿不准顾客是否还会来，但他认为这项尝试值得冒险。"
+        },
+        {
+          "no": 49,
+          "stem": "What does Michelin's 2022 New York guide say about Eleven Madison Park's decision?",
+          "options": {
+            "A": "It elevates the restaurant's cooking to an art form.",
+            "B": "It proves the validity of ratings awarded by Michelin.",
+            "C": "It shows a daring foresight regarding future fine dining.",
+            "D": "It is an effort to transform the restaurant into a luxury one."
+          },
+          "answer": "C",
+          "stem_zh": "《米其林指南》纽约 2022 年版怎样评价十一麦迪逊公园餐厅的决定？",
+          "options_zh": {
+            "A": "它将餐厅的烹饪提升到了艺术层面。",
+            "B": "它证明了米其林评级的有效性。",
+            "C": "它对未来的高端餐饮展现了大胆的远见。",
+            "D": "这是将该餐厅转型为豪华餐厅的一次尝试。"
+          },
+          "evidence": [
+            8
+          ],
+          "explanation": "《米其林指南》将这次转型称为对高端餐饮的大胆构想，对应选项所说的远见。"
+        },
+        {
+          "no": 50,
+          "stem": "What does the awarding of three Michelin stars to Eleven Madison Park indicate?",
+          "options": {
+            "A": "An optimistic vision of vegan foods becoming mainstream.",
+            "B": "A greater responsibility for the culinary world to undertake.",
+            "C": "A strong incentive for more restaurants to offer healthier foods to their customers.",
+            "D": "An explicit recognition of the rising importance of restaurants serving vegan foods."
+          },
+          "answer": "D",
+          "stem_zh": "十一麦迪逊公园餐厅获米其林三星意味着什么？",
+          "options_zh": {
+            "A": "人们对纯素食品成为主流抱有乐观预期。",
+            "B": "餐饮界将承担更大的责任。",
+            "C": "它会大力激励更多餐厅向顾客提供更健康的食物。",
+            "D": "它明确认可了纯素餐厅日益上升的重要性。"
+          },
+          "evidence": [
+            13,
+            14
+          ],
+          "explanation": "米其林把三星授予厨艺达到顶尖水平的厨师。作者将这次授星解读为对植物性餐饮日益重要的明确认可。"
+        }
+      ]
+    },
+    {
+      "id": "2025-12-3-careful2",
+      "set": 3,
+      "part": 2,
+      "title": "How accurate are DNA tests?",
+      "title_zh": "DNA 检测有多准确？",
+      "paragraphs": [
+        [
+          {
+            "en": "With genetic testing becoming increasingly popular, many people are left wondering exactly how accurate it is.",
+            "zh": "随着基因检测越来越普及,许多人想知道它到底有多准确。"
+          },
+          {
+            "en": "Whether you are taking a DNA test to build your extended DNA family tree, or want precise information on inborn(先天的) health conditions, it is important to understand how accurate genetic tests are, and what information we can rely upon.",
+            "zh": "无论你是进行DNA测试来构建你的扩展DNA家谱,还是想获得有关先天健康状况的精确信息,了解基因测试的准确程度以及我们可以依赖哪些信息都是很重要的。"
+          }
+        ],
+        [
+          {
+            "en": "How accurate DNA tests are relies greatly upon the kind of test being taken, on the specific question you ask, and on how complex the genetics behind a trait(特征) is.",
+            "zh": "DNA测试的准确程度在很大程度上取决于所进行的测试类型、你提出的具体问题以及特征背后遗传学的复杂程度。"
+          },
+          {
+            "en": "For example, tests for traits that depend on a single gene provide much more reliable results, because you can see whether a disease-causing trait is present.",
+            "zh": "例如,依赖于单个基因的特征测试提供的结果要可靠得多,因为你可以看到是否存在致病特征。"
+          }
+        ],
+        [
+          {
+            "en": "Ancestry tests claim to reveal our genetic identities.",
+            "zh": "祖源测试声称能揭示我们的基因身份。"
+          },
+          {
+            "en": "But saying you are 30 percent East Asian or American hardly reflects your real ancestry.",
+            "zh": "但说你是百分之三十的东亚人或美国人几乎不能反映你真正的祖源。"
+          }
+        ],
+        [
+          {
+            "en": "What about using DNA tests to discover distant family members?",
+            "zh": "那么使用DNA测试来发现远房亲戚呢?"
+          },
+          {
+            "en": "There are tools to compare one's DNA with others' to find distant relatives based on their genetic identification.",
+            "zh": "有一些工具可以将一个人的DNA与其他人的DNA进行比较,以根据他们的基因识别找到远房亲戚。"
+          },
+          {
+            "en": "These kinds of applications are generally accurate.",
+            "zh": "这类应用通常是准确的。"
+          },
+          {
+            "en": "It's relatively easy to tell whether two DNA samples belong to close relatives.",
+            "zh": "判断两个DNA样本是否属于近亲是相对容易的。"
+          },
+          {
+            "en": "With distant relatives, results become hazier.",
+            "zh": "对于远房亲戚,结果就变得模糊了。"
+          }
+        ],
+        [
+          {
+            "en": "Genetic health tests claim to be able to detect certain hereditary(遗传的) diseases, or other health conditions.",
+            "zh": "基因健康测试声称能够检测某些遗传性疾病或其他健康状况。"
+          },
+          {
+            "en": "While certain rare diseases can be easily identified, most potential health conditions cannot be identified by genetic testing alone.",
+            "zh": "虽然某些罕见疾病可以很容易地识别出来,但大多数潜在的健康状况无法仅通过基因测试来识别。"
+          },
+          {
+            "en": "The large majority of our traits and diseases also depend upon non-genetic factors, such as lifestyle, the environment, and many others.",
+            "zh": "我们的特征和疾病中的绝大多数还取决于非遗传因素,如生活方式、环境和许多其他因素。"
+          }
+        ],
+        [
+          {
+            "en": "Genetic tests for multi-factorial traits are often very tricky to interpret.",
+            "zh": "多因素特征的基因测试通常很难解释。"
+          },
+          {
+            "en": "Height, for example, depends on hundreds of genes, each contributing a little to the outcome, together with a bunch of environmental factors.",
+            "zh": "例如,身高取决于数百个基因,每个基因对结果的贡献都很小,再加上一系列环境因素。"
+          },
+          {
+            "en": "A test can look at many genes at once, but it's difficult to predict how they will play together.",
+            "zh": "测试可以同时观察许多基因,但很难预测它们将如何共同发挥作用。"
+          },
+          {
+            "en": "Then you should also account for non-genetic factors that are not written in the DNA.",
+            "zh": "然后你还应该考虑DNA中没有写入的非遗传因素。"
+          }
+        ],
+        [
+          {
+            "en": "Tests that offer to find your perfect romantic match and those claiming to predict personality or talents based on your DNA are pure nonsense.",
+            "zh": "那些提供寻找完美浪漫伴侣的测试以及那些声称根据你的DNA预测性格或天赋的测试都是纯粹的胡说八道。"
+          },
+          {
+            "en": "At the moment, the scientific bases for these applications are non-existent or incredibly weak.",
+            "zh": "目前,这些应用的科学基础要么不存在,要么非常薄弱。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What does the passage say is of importance regarding genetic tests?",
+          "options": {
+            "A": "Knowing their accuracy.",
+            "B": "Evaluating their applicability.",
+            "C": "Utilizing the information they provide.",
+            "D": "Weighing the consequences they have."
+          },
+          "answer": "A",
+          "stem_zh": "本文指出，关于基因检测，什么很重要？",
+          "options_zh": {
+            "A": "了解检测的准确性。",
+            "B": "评估检测的适用性。",
+            "C": "利用检测提供的信息。",
+            "D": "权衡检测带来的后果。"
+          },
+          "evidence": [
+            2
+          ],
+          "explanation": "原文强调，做基因检测时应了解结果有多准确，以及哪些信息可以信赖。"
+        },
+        {
+          "no": 52,
+          "stem": "What kind of genetic tests tend to be comparatively reliable?",
+          "options": {
+            "A": "Those complex enough to reveal the genetics behind a trait.",
+            "B": "Those looking for traits responsible for certain diseases.",
+            "C": "Those focusing on the specific questions being asked.",
+            "D": "Those looking for traits determined by a single gene."
+          },
+          "answer": "D",
+          "stem_zh": "哪类基因检测通常相对可靠？",
+          "options_zh": {
+            "A": "复杂程度足以揭示某种性状背后的遗传机制的检测。",
+            "B": "寻找导致某些疾病的性状的检测。",
+            "C": "聚焦于所提出的具体问题的检测。",
+            "D": "寻找由单个基因决定的性状的检测。"
+          },
+          "evidence": [
+            4
+          ],
+          "explanation": "原文以由单个基因决定的性状为例，说明检测这类性状能得到相对可靠的结果。"
+        },
+        {
+          "no": 53,
+          "stem": "What do we learn about genetic health tests from the passage?",
+          "options": {
+            "A": "They are unable to identify certain hereditary diseases by themselves.",
+            "B": "They are generally unable to separate genetic and non-genetic factors.",
+            "C": "They cannot independently identify the majority of potential diseases.",
+            "D": "They cannot tell apart the impact of lifestyle and that of the environment."
+          },
+          "answer": "C",
+          "stem_zh": "关于健康相关的基因检测，本文告诉我们什么？",
+          "options_zh": {
+            "A": "单凭它们无法识别某些遗传性疾病。",
+            "B": "它们一般无法区分遗传因素和非遗传因素。",
+            "C": "它们无法独立识别大多数潜在疾病。",
+            "D": "它们无法区分生活方式的影响和环境的影响。"
+          },
+          "evidence": [
+            13,
+            14
+          ],
+          "explanation": "仅靠基因检测无法识别大多数潜在健康问题，因为许多性状和疾病还受生活方式、环境等因素影响。"
+        },
+        {
+          "no": 54,
+          "stem": "What makes genetic tests for multi-factorial traits tricky to interpret?",
+          "options": {
+            "A": "The challenge in determining the role of each individual gene.",
+            "B": "The difficulty of foretelling how the various genes will interact.",
+            "C": "The difficulty of telling genetic factors from environmental ones.",
+            "D": "The enormous work to identify the hundreds of genes involved."
+          },
+          "answer": "B",
+          "stem_zh": "什么让多因素性状的基因检测结果难以解读？",
+          "options_zh": {
+            "A": "难以确定每一个基因所起的作用。",
+            "B": "难以预测各种基因如何相互作用。",
+            "C": "难以区分遗传因素和环境因素。",
+            "D": "识别其中涉及的数百个基因，工作量极大。"
+          },
+          "evidence": [
+            16,
+            17
+          ],
+          "explanation": "以身高为例，检测可以同时查看许多基因，但很难预测这些基因如何共同影响结果。"
+        },
+        {
+          "no": 55,
+          "stem": "What does the passage say about DNA tests to predict personality or talents?",
+          "options": {
+            "A": "They are solid scientific bases for application.",
+            "B": "They are helpful in finding a romantic match.",
+            "C": "They do not look promising at the moment.",
+            "D": "They do not make any sense at present."
+          },
+          "answer": "D",
+          "stem_zh": "本文如何评价用于预测性格或天赋的 DNA 检测？",
+          "options_zh": {
+            "A": "它们为实际应用提供了可靠的科学依据。",
+            "B": "它们有助于找到合适的恋爱对象。",
+            "C": "目前看来，这类检测的前景并不乐观。",
+            "D": "目前，这类检测毫无意义。"
+          },
+          "evidence": [
+            19,
+            20
+          ],
+          "explanation": "作者直言，靠 DNA 预测性格或天赋毫无意义，并指出这类应用目前缺乏可靠的科学依据。"
+        }
+      ]
+    },
+    {
+      "id": "2025-06-1-careful1",
+      "set": 1,
+      "part": 1,
+      "title": "Why discomfort could save pandas from extinction",
+      "title_zh": "为什么让大熊猫过得没那么舒服，反而可能避免它们灭绝",
+      "paragraphs": [
+        [
+          {
+            "en": "New research suggests that pandas may be at risk of dying out because they are too comfortable.",
+            "zh": "新研究表明,大熊猫可能因过于舒适而面临灭绝风险。"
+          },
+          {
+            "en": "Experts say too much happiness can stop the bears from searching for new mates.",
+            "zh": "专家称,过度的幸福感可能阻止这些熊去寻找新的配偶。"
+          }
+        ],
+        [
+          {
+            "en": "Environmentalists have long believed that building roads or homes near the bears may threaten their survival by \"reducing or fragmenting their natural: habitats\", The Times reported.",
+            "zh": "据《泰晤士报》报道,环保人士长期以来一直认为,在大熊猫附近修建道路或房屋可能会通过\"减少或分割它们的自然栖息地\"而威胁它们的生存。"
+          },
+          {
+            "en": "But the new research suggests that a \"modest degree of discomfort and fragmentation\" may actually help preserve panda populations.",
+            "zh": "但这项新研究表明,\"适度的不适和栖息地分割\"实际上可能有助于保护大熊猫种群。"
+          }
+        ],
+        [
+          {
+            "en": "The research was conducted by scientists from Michigan State University.",
+            "zh": "这项研究由Michigan State University的科学家进行。"
+          },
+          {
+            "en": "It concluded that pandas fail to wander off in search of new mates if they find their habitat too comfortable, resulting in a lack of vital genetic diversity.",
+            "zh": "研究得出结论,如果大熊猫发现它们的栖息地过于舒适,就不会外出寻找新配偶,从而导致重要的遗传多样性缺乏。"
+          }
+        ],
+        [
+          {
+            "en": "For their study—outlined in a paper in the journal Conservation Biology—the team looked at genetic diversity and spread among a Chinese panda population.",
+            "zh": "在发表于《Conservation Biology》期刊的论文中概述的这项研究中,研究团队考察了中国大熊猫种群的遗传多样性和分布情况。"
+          },
+          {
+            "en": "The ideal level of perfectly livable habitat was found to be only 80% of an area, with the remainder either too harsh or too affected by human activity.",
+            "zh": "研究发现,完全适宜居住的栖息地的理想比例仅为一个区域的80%,其余部分要么过于恶劣,要么受人类活动影响过大。"
+          },
+          {
+            "en": "The experts concluded that pandas should ideally \"be happy enough to thrive, but not so content that they don't want to move around and find new mates\".",
+            "zh": "专家们得出结论,大熊猫理想状态应该是\"足够快乐以茁壮成长,但又不至于过于满足而不愿四处走动寻找新配偶\"。"
+          }
+        ],
+        [
+          {
+            "en": "Their conclusions about what The Guardian described as this \"sweet spot\" are in line with the so-called Goldilocks principle: that there can be just the right amount of something.",
+            "zh": "他们关于《卫报》所描述的这个\"最佳点\"的结论符合所谓的Goldilocks原则:即某种事物可以有恰到好处的量。"
+          },
+          {
+            "en": "The concept has been applied to a wide range of disciplines, from developmental psychology to economics and engineering.",
+            "zh": "这一概念已被应用于从发展心理学到经济学和工程学等广泛学科。"
+          }
+        ],
+        [
+          {
+            "en": "Claudio Sillero, a professor of conservation biology at Oxford University, told the newspaper that the new findings could have implications beyond panda conservation.",
+            "zh": "Oxford University保护生物学教授Claudio Sillero告诉该报,这些新发现可能对大熊猫保护以外的领域产生影响。"
+          },
+          {
+            "en": "\"Most large animals that eat meat live in increasingly fragmented landscapes,\" said Sillero, who was not involved in the research.",
+            "zh": "Sillero说:\"大多数食肉的大型动物生活在日益破碎化的景观中。\"他没有参与这项研究。\""
+          },
+          {
+            "en": "\"It may well be that the messy nature of their relationship with human efforts induces more animals to scatter or travel further, and might result in greater genetic connectivity and enhanced population persistence.\"",
+            "zh": "很可能它们与人类活动之间这种混乱关系的本质促使更多动物分散或走得更远,并可能导致更强的遗传连通性和更持久的种群存续。"
+          }
+        ],
+        [
+          {
+            "en": "The most recent count of pandas found that there were more than 1,800 left in the wild, putting them on the list of vulnerable, but not endangered, species.",
+            "zh": "最近的大熊猫统计发现,野外现存大熊猫超过1800只,使它们被列入易危物种名单,而非濒危物种。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What do we learn from new research about pandas?",
+          "options": {
+            "A": "They are losing habitat due to the building of roads and houses.",
+            "B": "They have stopped seeking new mates for reproduction.",
+            "C": "They may not adapt to the fragmentation of their habitat.",
+            "D": "They may cease to exist as a result of enjoying too good a life."
+          },
+          "answer": "D",
+          "stem_zh": "关于大熊猫，新研究告诉我们什么？",
+          "options_zh": {
+            "A": "道路和房屋的建设使它们正在失去栖息地。",
+            "B": "它们已不再寻找新的配偶繁殖。",
+            "C": "它们可能无法适应栖息地的破碎化。",
+            "D": "它们可能因为日子过得太舒服而灭绝。"
+          },
+          "evidence": [
+            1,
+            2
+          ],
+          "explanation": "新研究认为，栖息地过于舒适可能降低大熊猫外出寻找新配偶的意愿，使其面临灭绝风险。"
+        },
+        {
+          "no": 47,
+          "stem": "What can we conclude from the new research by scientists at Michigan State University?",
+          "options": {
+            "A": "Environmentalists' long-time belief regarding panda conservation may be misleading.",
+            "B": "Housing development near pandas' homes may threaten their survival.",
+            "C": "Pandas' natural habitats are becoming less suitable for reproduction.",
+            "D": "The increased panda population is attributed to the fragmentation of their habitat."
+          },
+          "answer": "A",
+          "stem_zh": "从密歇根州立大学科学家的这项新研究中，可以得出什么结论？",
+          "options_zh": {
+            "A": "环保人士长期以来关于保护大熊猫的看法可能有误导性。",
+            "B": "在大熊猫栖息地附近开发住宅可能威胁它们的生存。",
+            "C": "大熊猫的自然栖息地越来越不适合它们繁殖。",
+            "D": "大熊猫种群数量增加归因于栖息地破碎化。"
+          },
+          "evidence": [
+            3,
+            4
+          ],
+          "explanation": "环保人士长期把栖息地破碎化视为威胁，但新研究发现，适度的破碎化反而可能有助于维持大熊猫种群。"
+        },
+        {
+          "no": 48,
+          "stem": "What is the experts' conclusion regarding pandas?",
+          "options": {
+            "A": "It is urgent to provide an ideal habitat for them to thrive.",
+            "B": "It is very important to preserve their genetic diversity.",
+            "C": "Their chances of finding new mates have a lot to do with their habitat.",
+            "D": "Their environment for survival has been continuously worsening."
+          },
+          "answer": "C",
+          "stem_zh": "专家关于大熊猫得出了什么结论？",
+          "options_zh": {
+            "A": "当务之急是提供理想的栖息地，让它们繁衍壮大。",
+            "B": "保护它们的遗传多样性非常重要。",
+            "C": "它们找到新配偶的机会与栖息地密切相关。",
+            "D": "它们的生存环境一直在恶化。"
+          },
+          "evidence": [
+            9
+          ],
+          "explanation": "专家认为，栖息地宜居程度会影响大熊猫是否愿意走动并寻找新配偶。"
+        },
+        {
+          "no": 49,
+          "stem": "What can we infer from the passage about the Goldilocks principle?",
+          "options": {
+            "A": "It needs to be confirmed by more studies on pandas.",
+            "B": "It applies to the preservation of pandas too.",
+            "C": "It has implications for future panda research.",
+            "D": "It can be used to locate the right spot for pandas."
+          },
+          "answer": "B",
+          "stem_zh": "关于“金发姑娘原则”（凡事讲究恰到好处），从本文可以推断出什么？",
+          "options_zh": {
+            "A": "需要更多关于大熊猫的研究来证实这一原则。",
+            "B": "它也适用于大熊猫保护。",
+            "C": "它对未来的大熊猫研究有启示。",
+            "D": "它能用来为大熊猫找到合适的地点。"
+          },
+          "evidence": [
+            9,
+            10
+          ],
+          "explanation": "大熊猫的栖息地需要适度宜居。文章将这项保护思路与强调恰到好处的金发姑娘原则联系起来。"
+        },
+        {
+          "no": 50,
+          "stem": "What can the new findings do according to Professor Sillero?",
+          "options": {
+            "A": "Help discover new ways for the conservation of pandas.",
+            "B": "Help remove pandas from the list of endangered species.",
+            "C": "Shed light on the conservation of most large meat-eating animals.",
+            "D": "Show the complexity of interactions between humans and animals."
+          },
+          "answer": "C",
+          "stem_zh": "西列罗教授认为，这些新发现能起到什么作用？",
+          "options_zh": {
+            "A": "帮助找到保护大熊猫的新方法。",
+            "B": "帮助把大熊猫从濒危物种名单上移除。",
+            "C": "为保护大多数大型食肉动物提供启示。",
+            "D": "说明人类与动物之间的互动有多复杂。"
+          },
+          "evidence": [
+            12,
+            13,
+            14
+          ],
+          "explanation": "西列罗认为，这项发现也可能启发大型食肉动物的保护，因为这些动物常生活在日益破碎化的栖息地中。"
+        }
+      ]
+    },
+    {
+      "id": "2025-06-1-careful2",
+      "set": 1,
+      "part": 2,
+      "title": "With those born with natural talents, it feels",
+      "title_zh": "有些人天赋出众，似乎不费多少力气就能脱颖而出",
+      "paragraphs": [
+        [
+          {
+            "en": "With those born with natural talents, it feels as if they excel without really trying.",
+            "zh": "对于那些天生具有才能的人来说，他们似乎不费力气就能表现出色。"
+          },
+          {
+            "en": "But what about those of us who don't have a natural talent?",
+            "zh": "但我们这些没有天赋的人该怎么办呢？"
+          },
+          {
+            "en": "We've been told all our lives that if you work hard, you too can succeed.",
+            "zh": "我们一生都被告知，如果你努力工作，你也能成功。"
+          },
+          {
+            "en": "But with the release of Angela Duckworth's Grit, we are given a new key to success.",
+            "zh": "但随着安吉拉·达克沃斯的《坚毅》一书的问世,我们获得了一把通往成功的新钥匙。"
+          }
+        ],
+        [
+          {
+            "en": "\"As much as talent counts, effort counts twice,\" says Duckworth in Grit.",
+            "zh": "达克沃斯在《坚毅》中说：\"尽管才能很重要,但努力的重要性是才能的两倍。\""
+          },
+          {
+            "en": "She introduces a new concept that talent may be overrated, and if you want real success, what you need is grit, the perfect combination of passion and persistence.",
+            "zh": "她提出了一个新概念,即才能可能被高估了,如果你想要真正的成功,你需要的是坚毅,即激情与坚持的完美结合。"
+          },
+          {
+            "en": "Even if you have natural talent, it's nothing without grit.",
+            "zh": "即使你有天赋,没有坚毅也毫无用处。"
+          },
+          {
+            "en": "Duckworth says grit is the difference between success and failure.",
+            "zh": "达克沃斯说,坚毅是成功与失败的区别所在。"
+          },
+          {
+            "en": "A person who has grit is more likely to succeed than a person who does not.",
+            "zh": "一个有坚毅品质的人比没有的人更有可能成功。"
+          }
+        ],
+        [
+          {
+            "en": "When we think about attaining success—whether it's landing that job or learning that new skill—our thoughts are immediately burdened by all the things we must first learn.",
+            "zh": "当我们思考如何获得成功时——无论是得到那份工作还是学会那项新技能——我们的思绪立刻被所有必须首先学习的东西所困扰。"
+          },
+          {
+            "en": "If you want that new job, you have to learn the job skills, then the interview skills, then the dress part—and you must be perfect at all of them.",
+            "zh": "如果你想要那份新工作,你必须学习工作技能,然后是面试技巧,再然后是着装部分——而且你必须在所有这些方面都做到完美。"
+          }
+        ],
+        [
+          {
+            "en": "Grit is different because it tells us that perfection isn't the goal.",
+            "zh": "坚毅与此不同,因为它告诉我们完美不是目标。"
+          },
+          {
+            "en": "Grit lifts the unreasonable expectations off our shoulders.",
+            "zh": "坚毅卸下了我们肩上不合理的期望。"
+          },
+          {
+            "en": "Grit tells us that the door is open wider than we first thought possible.",
+            "zh": "坚毅告诉我们,那扇门比我们最初认为的要开得更宽。"
+          }
+        ],
+        [
+          {
+            "en": "Grit allows us to redefine our goals.",
+            "zh": "坚毅让我们能够重新定义自己的目标。"
+          },
+          {
+            "en": "Think about it: what's something you've always wanted to do, but gave up because you \"don't have the skills for it\"?",
+            "zh": "想想看:有什么事情是你一直想做,但因为\"不具备相关技能\"而放弃的?"
+          },
+          {
+            "en": "What's something you love but aren't good at?",
+            "zh": "有什么事情是你热爱但并不擅长的?"
+          }
+        ],
+        [
+          {
+            "en": "The real workings of grit are to have sustainable passion and continue to try.",
+            "zh": "坚毅的真正作用在于拥有持久的激情并不断尝试。"
+          },
+          {
+            "en": "Effort means more than your natural ability.",
+            "zh": "努力比你的天生能力更重要。"
+          },
+          {
+            "en": "Even if you haven't mastered a skill, grit tells you that you can still succeed if you can transform your passion into action.",
+            "zh": "即使你还没有掌握某项技能,坚毅告诉你,如果你能将激情转化为行动,你仍然可以成功。"
+          }
+        ],
+        [
+          {
+            "en": "In a way, Duckworth is giving new hope to people who have shut the doors on their dreams.",
+            "zh": "从某种意义上说,达克沃斯正在给那些已经关闭梦想之门的人带来新的希望。"
+          },
+          {
+            "en": "She is saying it is possible that you can accomplish anything.",
+            "zh": "她在说,你有可能完成任何事情。"
+          },
+          {
+            "en": "If at first you fail, then try one more time with grit.",
+            "zh": "如果起初你失败了,那就带着坚毅再尝试一次。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What does the passage say about people born with natural talents?",
+          "options": {
+            "A": "They seem to outdo others without hard work.",
+            "B": "They appear to know all the secrets to success.",
+            "C": "They feel it only too logical to succeed.",
+            "D": "They are bound to excel effortlessly."
+          },
+          "answer": "A",
+          "stem_zh": "本文如何描述天赋出众的人？",
+          "options_zh": {
+            "A": "他们似乎不费多少力气就能胜过别人。",
+            "B": "他们似乎懂得成功的一切秘诀。",
+            "C": "他们觉得成功是极其理所当然的事。",
+            "D": "他们注定会毫不费力地脱颖而出。"
+          },
+          "evidence": [
+            1
+          ],
+          "explanation": "开头说，天赋出众的人似乎不怎么费力就能表现出色。"
+        },
+        {
+          "no": 52,
+          "stem": "What does Duckworth say about talent?",
+          "options": {
+            "A": "It is a new concept much too overrated.",
+            "B": "It proves necessary for big achievements.",
+            "C": "It plays a lesser role in one's success.",
+            "D": "It is a guarantee for real success in life."
+          },
+          "answer": "C",
+          "stem_zh": "达克沃思如何看待天赋？",
+          "options_zh": {
+            "A": "这是一个新概念，人们把它看得过重。",
+            "B": "事实表明，取得重大成就离不开它。",
+            "C": "在一个人的成功中，它的作用相对较小。",
+            "D": "它能保证一个人在人生中取得真正的成功。"
+          },
+          "evidence": [
+            5,
+            6
+          ],
+          "explanation": "达克沃斯认为努力比天赋更重要，真正的成功需要持久的热情和坚持。"
+        },
+        {
+          "no": 53,
+          "stem": "What does the passage say about people thinking of attaining success?",
+          "options": {
+            "A": "They are puzzled how to present their best to the employer.",
+            "B": "They are burdened by their expectation of perfection.",
+            "C": "They will try hard to land a job that fits their skills best.",
+            "D": "They will find themselves lacking in all the skills they need."
+          },
+          "answer": "B",
+          "stem_zh": "本文如何描述想要取得成功的人？",
+          "options_zh": {
+            "A": "他们困惑于怎样把自己最好的一面展现给雇主。",
+            "B": "他们被对完美的期待压得喘不过气。",
+            "C": "他们会努力找到最适合自己技能的工作。",
+            "D": "他们会发现自己欠缺所需的全部技能。"
+          },
+          "evidence": [
+            10,
+            11
+          ],
+          "explanation": "人们想到要成功时，往往先想到必须掌握的各种技能，并觉得每一项都得做到完美。"
+        },
+        {
+          "no": 54,
+          "stem": "How does the author think grit can be helpful to us?",
+          "options": {
+            "A": "It allows us to know what we are good at.",
+            "B": "It opens our eyes to new opportunities.",
+            "C": "It focuses our attention on what we do.",
+            "D": "It lets us reconsider the goals to achieve."
+          },
+          "answer": "D",
+          "stem_zh": "作者认为，坚毅能怎样帮助我们？",
+          "options_zh": {
+            "A": "让我们知道自己擅长什么。",
+            "B": "让我们看见新的机会。",
+            "C": "让我们把注意力集中在正在做的事上。",
+            "D": "让我们重新考虑要实现的目标。"
+          },
+          "evidence": [
+            15,
+            16,
+            17
+          ],
+          "explanation": "作者直接指出，坚毅能让我们重新设定目标，例如重新考虑曾因自己不擅长而放弃的事。"
+        },
+        {
+          "no": 55,
+          "stem": "What message does Duckworth try to convey in her book Grit?",
+          "options": {
+            "A": "We should perfect ourselves to ensure success.",
+            "B": "We should stay persistent even in face of failures.",
+            "C": "We can never master a skill without constant practice.",
+            "D": "We can never expect to reach our goals without passion."
+          },
+          "answer": "B",
+          "stem_zh": "达克沃思想在《坚毅》一书中传达什么观点？",
+          "options_zh": {
+            "A": "我们应该完善自己，以确保成功。",
+            "B": "即使遭遇失败，我们也要坚持下去。",
+            "C": "如果不持续练习，就永远无法掌握一项技能。",
+            "D": "如果缺少热情，就别指望能实现目标。"
+          },
+          "evidence": [
+            23
+          ],
+          "explanation": "结尾呼吁人们在第一次失败后，仍带着坚毅再试一次。"
+        }
+      ]
+    },
+    {
+      "id": "2025-06-2-careful1",
+      "set": 2,
+      "part": 1,
+      "title": "Behaviour and clothing choices, practices and effect and clothing on the individual",
+      "title_zh": "行为与着装选择：穿衣习惯及服装对个人的影响",
+      "paragraphs": [
+        [
+          {
+            "en": "We all take a little extra effort to look nice for special occasions.",
+            "zh": "我们都会为特殊场合打扮得更精心一些。"
+          },
+          {
+            "en": "But most of us have conflicting feelings about dressing up and feel guilty about taking the time to focus on clothes.",
+            "zh": "但我们大多数人对盛装打扮有矛盾的感受，并对花时间关注衣着感到内疚。"
+          },
+          {
+            "en": "Science now suggests the right dress may give ourselves the extra edge in our professional and personal lives.",
+            "zh": "科学研究现在表明,合适的着装可能会在我们的职业和个人生活中给予我们额外的优势。"
+          }
+        ],
+        [
+          {
+            "en": "We hear sayings like \"dress for the job you want; not the job you have\".",
+            "zh": "我们听到过这样的说法:\"穿你想要的工作所需的衣服,而不是你现有工作的衣服。\""
+          },
+          {
+            "en": "Most people don't really believe in them, but research into the impact of clothes on behavior now suggests that there may actually be a grain of truth in these sayings.",
+            "zh": "大多数人并不真正相信这些说法,但对衣服对行为影响的研究现在表明,这些说法中可能确实有一定的道理。"
+          }
+        ],
+        [
+          {
+            "en": "Science says that the clothes we wear affect our behavior, our mood and even the way we interact with others because of the symbolic meaning that we assign to different types of clothing.",
+            "zh": "科学表明,我们穿的衣服会影响我们的行为、情绪,甚至我们与他人互动的方式,这是因为我们赋予不同类型服装的象征意义。"
+          },
+          {
+            "en": "We consider some clothes to be powerful, some to be fun, and so on.",
+            "zh": "我们认为有些衣服显得有力量,有些显得有趣,等等。"
+          },
+          {
+            "en": "We even evaluate people whom we have just met based on their clothes.",
+            "zh": "我们甚至根据刚认识的人的衣着来评价他们。"
+          },
+          {
+            "en": "We also evaluate ourselves based on what we are wearing because of the way they make us feel.",
+            "zh": "我们也根据自己穿的衣服来评价自己,因为衣服给我们带来的感受。"
+          },
+          {
+            "en": "This means that the experience of wearing something affects our attitudes and our choice of behavior.",
+            "zh": "这意味着穿着某种衣服的体验会影响我们的态度和行为选择。"
+          }
+        ],
+        [
+          {
+            "en": "There's a reason tailored jackets are associated with being 'dressed for success'.",
+            "zh": "剪裁合身的西装外套与\"成功着装\"相关联是有原因的。"
+          },
+          {
+            "en": "It seems that wearing formal office wear puts us in the right frame of mind to conduct business.",
+            "zh": "似乎穿着正式的办公服装能让我们进入处理业务的正确心态。"
+          },
+          {
+            "en": "Wearing power clothing makes us feel more confident and even increases hormones needed for displaying dominance.",
+            "zh": "穿着权力服装使我们感到更自信,甚至会增加展示支配力所需的激素。"
+          },
+          {
+            "en": "This in turn helps us become better negotiators and abstract thinkers.",
+            "zh": "这反过来帮助我们成为更好的谈判者和抽象思考者。"
+          }
+        ],
+        [
+          {
+            "en": "While a good suit works wonders for our performance in the boardroom, wearing formal wear isn't a great idea when we want to socialize.",
+            "zh": "虽然一套好西装对我们在会议室的表现很有帮助,但当我们想要社交时,穿正装并不是个好主意。"
+          },
+          {
+            "en": "Studies have found that people tend to be less open and less able to relax when they wear formal clothes.",
+            "zh": "研究发现,人们穿正装时往往不那么开放,也不太能放松。"
+          },
+          {
+            "en": "On the other hand, a casual dress helps us become more friendly and creative.",
+            "zh": "另一方面,休闲装帮助我们变得更友好、更有创造力。"
+          },
+          {
+            "en": "These findings support the idea of wearing business casuals on a Friday; since colleagues are most likely to take out time to socialize on the last work day of the week.",
+            "zh": "这些发现支持了周五穿商务休闲装的做法,因为同事们最有可能在一周的最后一个工作日抽出时间进行社交。"
+          },
+          {
+            "en": "I mean, who wants to hang out with people in their suits?",
+            "zh": "我的意思是,谁想和穿着西装的人一起出去玩呢?"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What does science suggest the right dress may do?",
+          "options": {
+            "A": "Add to our advantage in work and life.",
+            "B": "Enable us to look a lot more attractive.",
+            "C": "Help us to enjoy a fuller personal life.",
+            "D": "Provide extra energy for what we do."
+          },
+          "answer": "A",
+          "stem_zh": "科学研究表明，得体的着装可能带来什么？",
+          "options_zh": {
+            "A": "让我们在工作和生活中更有优势。",
+            "B": "让我们看起来更有吸引力。",
+            "C": "帮助我们享受更充实的个人生活。",
+            "D": "为我们所做的事增添精力。"
+          },
+          "evidence": [
+            3
+          ],
+          "explanation": "合适的穿着能让人在职业和个人生活中多一分优势。"
+        },
+        {
+          "no": 47,
+          "stem": "Why does science say the clothes one wears may affect their interaction with others?",
+          "options": {
+            "A": "Clothes usually represent one's social and economic status.",
+            "B": "Clothes largely determine one's likability by people around.",
+            "C": "Different types of clothing markedly reflect different personalities.",
+            "D": "Different types of clothing convey different messages symbolically."
+          },
+          "answer": "D",
+          "stem_zh": "为什么科学研究认为，穿着可能影响一个人和他人的交往？",
+          "options_zh": {
+            "A": "服装通常体现一个人的社会和经济地位。",
+            "B": "穿着很大程度上决定身边的人是否喜欢自己。",
+            "C": "不同类型的服装明显反映出不同的性格。",
+            "D": "不同类型的服装以象征的方式传递不同的信息。"
+          },
+          "evidence": [
+            6,
+            7
+          ],
+          "explanation": "人们赋予不同服装不同的象征意义，这些意义会影响人与他人互动的方式。"
+        },
+        {
+          "no": 48,
+          "stem": "How do the clothes we wear sway our evaluation of ourselves?",
+          "options": {
+            "A": "By exerting an effect on our power of judgment.",
+            "B": "By impacting how we feel about ourselves.",
+            "C": "By affecting what we take as the basis for assessment.",
+            "D": "By influencing our interpretation of symbolic messages."
+          },
+          "answer": "B",
+          "stem_zh": "我们的穿着是怎样影响自我评价的？",
+          "options_zh": {
+            "A": "通过影响我们的判断力。",
+            "B": "通过影响我们对自己的感受。",
+            "C": "通过影响我们用来评价自己的依据。",
+            "D": "通过影响我们对各种象征性信息的理解。"
+          },
+          "evidence": [
+            9
+          ],
+          "explanation": "穿某些衣服会改变我们对自己的感受，进而影响我们如何评价自己。"
+        },
+        {
+          "no": 49,
+          "stem": "Why does the author say tailored jackets are associated with being 'dressed for success'?",
+          "options": {
+            "A": "They are necessary for formal business dealings.",
+            "B": "They may help people concentrate on their business.",
+            "C": "They are vital to keeping a dominant position in business transactions.",
+            "D": "They may enable people to have the right mentality for doing business."
+          },
+          "answer": "D",
+          "stem_zh": "作者为什么说剪裁合身的西装外套与“为成功而着装”有关？",
+          "options_zh": {
+            "A": "正式商务往来少不了这种外套。",
+            "B": "它可能帮助人们专心处理业务。",
+            "C": "在商务谈判中，保持主导地位离不开它。",
+            "D": "它可能让人进入适于处理商务事务的心理状态。"
+          },
+          "evidence": [
+            11,
+            12
+          ],
+          "explanation": "合身的西装外套属于正式办公着装，能帮助穿着者调整到适合处理商务事务的心态。"
+        },
+        {
+          "no": 50,
+          "stem": "What are people advised to do when they want to socialize?",
+          "options": {
+            "A": "Focus on clothing.",
+            "B": "Wear a good suit.",
+            "C": "Dress casually.",
+            "D": "Look unusual."
+          },
+          "answer": "C",
+          "stem_zh": "想参加社交活动时，人们被建议怎么做？",
+          "options_zh": {
+            "A": "把注意力放在穿着上。",
+            "B": "穿一套好西装。",
+            "C": "穿得随意些。",
+            "D": "让自己显得与众不同。"
+          },
+          "evidence": [
+            16,
+            17,
+            18
+          ],
+          "explanation": "休闲装更有利于放松和友好交流，文章据此支持同事们在适合社交的周五穿商务休闲装。"
+        }
+      ]
+    },
+    {
+      "id": "2025-06-2-careful2",
+      "set": 2,
+      "part": 2,
+      "title": "Are Opera And Classical Music Still Important Today?",
+      "title_zh": "歌剧和古典音乐在今天仍然重要吗？",
+      "paragraphs": [
+        [
+          {
+            "en": "With the rise of pop music, jazz, and electronic music, both opera and classical music started to fade away from the public eye.",
+            "zh": "随着流行音乐、爵士乐和电子音乐的兴起,歌剧和古典音乐都开始从公众视野中淡出。"
+          },
+          {
+            "en": "Some people are beginning to wonder whether opera and classical music are still relevant to the modern world of music.",
+            "zh": "一些人开始疑惑歌剧和古典音乐在现代音乐世界中是否仍然具有相关性。"
+          },
+          {
+            "en": "Granted, you will not typically see today's teenagers lending their ears to Bach anytime soon, but there are some major indicators that both opera and classical music are now still quite alive.",
+            "zh": "诚然,你通常不会看到今天的青少年很快就会去聆听Bach的作品,但有一些重要迹象表明歌剧和古典音乐现在仍然相当活跃。"
+          }
+        ],
+        [
+          {
+            "en": "The most major indicator of classical music's importance in society today is the fact that much of the popular music that is currently being produced uses similar beats, harmonies, and melodies(旋律) as those that were used in some of classical music's best works.",
+            "zh": "古典音乐在当今社会重要性的最主要标志是,目前制作的大量流行音乐使用了与古典音乐一些最佳作品中所使用的相似的节拍、和声和旋律。"
+          },
+          {
+            "en": "Even so, it can be difficult for those who do not study music theory to see this as an indicator, since it is subtle and just shows the impact symphonic(交响乐的) orchestras have had on society's taste in music.",
+            "zh": "即便如此,对于那些不研究音乐理论的人来说,可能很难将此视为一个标志,因为它是微妙的,只是显示了交响乐团对社会音乐品味产生的影响。"
+          }
+        ],
+        [
+          {
+            "en": "A better example for the relevance of opera and classical music can be seen in the invention of the rock opera.",
+            "zh": "歌剧和古典音乐相关性的一个更好例子可以从摇滚歌剧的发明中看到。"
+          },
+          {
+            "en": "Opera, in its simplest definition, is telling a story using music as its form.",
+            "zh": "歌剧,用最简单的定义来说,就是用音乐作为形式来讲述故事。"
+          },
+          {
+            "en": "The art of telling a story using music has not faded in the least bit.",
+            "zh": "用音乐讲述故事的艺术丝毫没有消退。"
+          },
+          {
+            "en": "In fact, sometimes actual orchestras are used for major parts of the opera itself.",
+            "zh": "事实上,有时真正的管弦乐队会被用于歌剧本身的主要部分。"
+          },
+          {
+            "en": "Some of the world's greatest hits have been parts of rock operas.",
+            "zh": "世界上一些最伟大的热门歌曲都是摇滚歌剧的组成部分。"
+          }
+        ],
+        [
+          {
+            "en": "Fans of classical music can also tell you that there are few types of music that are more expressive.",
+            "zh": "古典音乐的爱好者也会告诉你,很少有音乐类型比古典音乐更具表现力。"
+          },
+          {
+            "en": "So, it should come as no surprise to anyone that classical music pieces are still used as background music in modern movies.",
+            "zh": "因此,古典音乐作品仍被用作现代电影的背景音乐,这对任何人来说都不应感到意外。"
+          },
+          {
+            "en": "Symphonic orchestra compositions have also been created solely for the purpose of being included in major motion pictures.",
+            "zh": "交响乐团作品也被专门创作用于收录在重要电影作品中。"
+          },
+          {
+            "en": "These are often very well received amongst mainstream music fans.",
+            "zh": "这些作品通常在主流音乐爱好者中受到很好的评价。"
+          }
+        ],
+        [
+          {
+            "en": "Classical music and opera are the very foundation of what our modern music is based upon.",
+            "zh": "古典音乐和歌剧是我们现代音乐所基于的根基。"
+          },
+          {
+            "en": "Considering the huge impact they have had on our current society, it is without doubt that we can expect them to continue to remain important for centuries to come.",
+            "zh": "考虑到它们对我们当前社会产生的巨大影响,毫无疑问我们可以期待它们在未来几个世纪中继续保持重要地位。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What does the author think of classical music and opera in today's world?",
+          "options": {
+            "A": "They still make their presence felt.",
+            "B": "They have given way to electronic music.",
+            "C": "They will not fade away from the public eye.",
+            "D": "They are no longer relevant to teenagers' lives."
+          },
+          "answer": "A",
+          "stem_zh": "作者怎样看待当今的古典音乐和歌剧？",
+          "options_zh": {
+            "A": "它们仍然有可感知的影响。",
+            "B": "它们已经让位于电子音乐。",
+            "C": "它们不会从公众视野中淡出。",
+            "D": "它们与青少年的生活已没有关系。"
+          },
+          "evidence": [
+            3
+          ],
+          "explanation": "虽然今天的青少年很少主动听巴赫，作者仍指出有重要迹象表明古典音乐和歌剧在当今依然活跃。"
+        },
+        {
+          "no": 52,
+          "stem": "What do we learn about much of the popular music currently produced?",
+          "options": {
+            "A": "It can be difficult for many classical music fans to appreciate.",
+            "B": "It can be seen as an indicator of refinement on classical music.",
+            "C": "It caters to society's taste in music in a more subtle way than classical music.",
+            "D": "It contains elements similar to those in some masterpieces of classical music."
+          },
+          "answer": "D",
+          "stem_zh": "关于当下创作的许多流行音乐，我们了解到什么？",
+          "options_zh": {
+            "A": "许多古典音乐爱好者可能很难欣赏它们。",
+            "B": "它们可以被视为对古典音乐加以改进的一种体现。",
+            "C": "与古典音乐相比，它们更巧妙地迎合社会的音乐品味。",
+            "D": "它们含有与某些古典音乐杰作相似的元素。"
+          },
+          "evidence": [
+            4
+          ],
+          "explanation": "许多当下创作的流行音乐，在节拍、和声和旋律上与一些古典名作相似。"
+        },
+        {
+          "no": 53,
+          "stem": "Why does the author mention the invention of the rock opera?",
+          "options": {
+            "A": "To illustrate how to tell a story using music.",
+            "B": "To present the simplest definition of opera.",
+            "C": "To show the relevance of opera and classical music.",
+            "D": "To justify the necessity of using orchestras in opera."
+          },
+          "answer": "C",
+          "stem_zh": "作者为什么提到摇滚歌剧的诞生？",
+          "options_zh": {
+            "A": "说明如何用音乐讲故事。",
+            "B": "给出歌剧最简单的定义。",
+            "C": "说明歌剧和古典音乐在当今依然有意义。",
+            "D": "说明在歌剧中使用管弦乐队是必要的。"
+          },
+          "evidence": [
+            6
+          ],
+          "explanation": "作者明确把摇滚歌剧作为例子，说明歌剧与古典音乐在现代音乐中仍有影响。"
+        },
+        {
+          "no": 54,
+          "stem": "Why are classical music pieces still used as background music in modern movies?",
+          "options": {
+            "A": "There are few types of music for movie producers to choose from.",
+            "B": "They are considered to be the most expressive type of music.",
+            "C": "They are well received by movie fans from all over the world.",
+            "D": "They are essential for movies to become the world's greatest hits."
+          },
+          "answer": "B",
+          "stem_zh": "为什么现代电影仍然使用古典乐曲作背景音乐？",
+          "options_zh": {
+            "A": "制片人能选择的音乐类型不多。",
+            "B": "古典音乐被认为是最有表现力的音乐类型。",
+            "C": "古典乐曲深受世界各地影迷欢迎。",
+            "D": "电影要成为全球最热门的作品，离不开古典乐曲。"
+          },
+          "evidence": [
+            11,
+            12
+          ],
+          "explanation": "古典音乐具有很强的表现力，文章以此解释现代电影为何仍会选用古典乐曲作背景音乐。"
+        },
+        {
+          "no": 55,
+          "stem": "What do we learn about our modern music?",
+          "options": {
+            "A": "It could not have come into being without classical music and opera as its foundation.",
+            "B": "It cannot outcompete classical music and opera in its impact on our current society.",
+            "C": "It will not enjoy as much popularity as classical music and opera among music fans.",
+            "D": "It might not be able to rival classical music and opera in importance for centuries to come."
+          },
+          "answer": "A",
+          "stem_zh": "关于现代音乐，我们了解到什么？",
+          "options_zh": {
+            "A": "要是没有古典音乐和歌剧打基础，现代音乐就不会出现。",
+            "B": "以对当今社会的影响来看，现代音乐无法超越古典音乐和歌剧。",
+            "C": "现代音乐在音乐爱好者中不会像古典音乐和歌剧那样受欢迎。",
+            "D": "在未来几个世纪里，现代音乐的重要性可能仍难与古典音乐和歌剧相比。"
+          },
+          "evidence": [
+            15
+          ],
+          "explanation": "作者直接将古典音乐和歌剧称为现代音乐的基础。"
+        }
+      ]
+    },
+    {
+      "id": "2025-06-3-careful1",
+      "set": 3,
+      "part": 1,
+      "title": "What Really Makes Us Beautiful",
+      "title_zh": "什么才真正让我们美丽",
+      "paragraphs": [
+        [
+          {
+            "en": "Our society places a high value on physical beauty.",
+            "zh": "我们的社会高度重视外在美。"
+          },
+          {
+            "en": "Americans spend an average of over $722 each year on their appearance.",
+            "zh": "美国人平均每年在外表上花费超过722美元。"
+          },
+          {
+            "en": "One in ten Americans has tried to look like a star.",
+            "zh": "每十个美国人中就有一个试图让自己看起来像明星。"
+          }
+        ],
+        [
+          {
+            "en": "There's nothing wrong with trying to look our best, but excessive focus on physical appearance misses the soulful aspects of what it means to be beautiful.",
+            "zh": "努力让自己看起来最好并没有什么错,但过度关注外表会忽略美的真正含义中那些关乎灵魂的方面。"
+          },
+          {
+            "en": "Trying to look like the magazine pictures can take us on a long ride away from what beauty is really about.",
+            "zh": "试图看起来像杂志照片中的样子可能会让我们远离美的真正意义。"
+          },
+          {
+            "en": "Many of us spend far too much time, energy, and money trying to polish an image of what we think will bring attention, love, and connection.",
+            "zh": "我们中的许多人花费了太多时间、精力和金钱来打磨一个我们认为能带来关注、爱和联系的形象。"
+          },
+          {
+            "en": "In the process, we may fail to attend to ourselves in a way that would move us toward deeper intimacy, fulfillment, and meaning.",
+            "zh": "在这个过程中,我们可能无法以一种能让我们走向更深层次的亲密、满足和意义的方式来关注自己。"
+          }
+        ],
+        [
+          {
+            "en": "It may sound trite(老生常谈的), but beauty is only skin deep; it's not what brings love toward us.",
+            "zh": "这可能听起来老生常谈,但美只是肤浅的;它不是给我们带来爱的东西。"
+          },
+          {
+            "en": "Just read about the latest Hollywood starlets whose seeming love turns into resentment and bitter court battles.",
+            "zh": "只需读读好莱坞最新明星们的故事,她们看似的爱情变成了怨恨和激烈的法庭争斗。"
+          },
+          {
+            "en": "Outer beauty can be as much of a curse as a blessing.",
+            "zh": "外在美既可能是诅咒也可能是祝福。"
+          },
+          {
+            "en": "We may develop a habit of being so focused on maintaining a perfect appearance that we never cultivate the inner qualities necessary to sustain and deepen intimacy and connection.",
+            "zh": "我们可能养成一种习惯,过于专注于保持完美的外表,以至于从未培养维持和深化亲密关系和联系所必需的内在品质。"
+          }
+        ],
+        [
+          {
+            "en": "As I describe in my book, The Authentic Heart, it is the courage to be authentic that connects us in a deeper way.",
+            "zh": "正如我在《真实的心》一书中所描述的,正是真实的勇气以更深刻的方式将我们联系在一起。"
+          },
+          {
+            "en": "While our initial attraction may be based, in part, on physical chemistry, it is the meeting of our inner worlds that creates the lasting intimacy and spiritual connection for which we long.",
+            "zh": "虽然我们最初的吸引力可能部分基于身体上的化学反应,但正是我们内心世界的相遇创造了我们渴望的持久亲密和精神联系。"
+          },
+          {
+            "en": "If we redirect our attention toward cultivating inner qualities, we might find a magnetic attraction that moves us from something superficial to something that connects us to our depths.",
+            "zh": "如果我们将注意力转向培养内在品质,我们可能会发现一种磁性吸引力,使我们从肤浅的东西走向与我们内心深处相连的东西。"
+          }
+        ],
+        [
+          {
+            "en": "The path toward cultivating inner beauty is really simple.",
+            "zh": "培养内在美的道路其实很简单。"
+          },
+          {
+            "en": "But what is simple is not always easy.",
+            "zh": "但简单的事情并不总是容易的。"
+          },
+          {
+            "en": "Not everyone will see us and appreciate us as we take the courageous risk to allow ourselves to be seen as we really are.",
+            "zh": "当我们冒着勇敢的风险让自己以真实的样子被看见时,不是每个人都会看到我们并欣赏我们。"
+          },
+          {
+            "en": "But if they don't, it is their loss, not ours.",
+            "zh": "但如果他们不欣赏,那是他们的损失,而不是我们的。"
+          },
+          {
+            "en": "Eventually we'll find those compatible souls who appreciate us as we are.",
+            "zh": "最终我们会找到那些欣赏真实的我们的志同道合的灵魂。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What do we learn about American society from the first paragraph?",
+          "options": {
+            "A": "It sees lots of personal income wasted on beauty products.",
+            "B": "It considers one's physical appearance very important.",
+            "C": "It places a high value on the physical fitness of stars.",
+            "D": "It expects every individual to look their very best."
+          },
+          "answer": "B",
+          "stem_zh": "从第一段可以了解到美国社会的什么情况？",
+          "options_zh": {
+            "A": "许多个人收入被浪费在美容产品上。",
+            "B": "人们认为个人的外表非常重要。",
+            "C": "人们非常看重明星的体能和健康。",
+            "D": "人们期待每个人都以最好看的样子示人。"
+          },
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "首段指出社会看重外在美，并用美国人在外表上的花费及模仿明星外貌的情况加以说明。"
+        },
+        {
+          "no": 47,
+          "stem": "What happens when people strive to look better?",
+          "options": {
+            "A": "They have to get prepared for resentment and bitter court battles.",
+            "B": "They are better able to gain attention, love, and personal connection.",
+            "C": "They may neglect to cultivate the inner qualities that matter more.",
+            "D": "They feel much of their precious time, energy and resources is wasted."
+          },
+          "answer": "C",
+          "stem_zh": "当人们努力让自己更好看时，会发生什么？",
+          "options_zh": {
+            "A": "他们必须做好面对怨恨和激烈诉讼的准备。",
+            "B": "他们能更容易地得到关注和关爱，并与他人建立个人联系。",
+            "C": "他们可能忽视对更重要的内在品质的培养。",
+            "D": "他们觉得自己宝贵的时间、精力和资源有很大一部分被浪费了。"
+          },
+          "evidence": [
+            6,
+            7,
+            11
+          ],
+          "explanation": "过度花费精力打造外在形象，可能让人忽略维系和加深亲密关系所需的内在品质。"
+        },
+        {
+          "no": 48,
+          "stem": "What does the author say about outer beauty?",
+          "options": {
+            "A": "It may be inherited or cultivated.",
+            "B": "It may lead to bad as well as good habits.",
+            "C": "It may create connection or isolation.",
+            "D": "It may do as much harm as good."
+          },
+          "answer": "D",
+          "stem_zh": "作者怎样看待外在美？",
+          "options_zh": {
+            "A": "它可以是天生的，也可以在后天培养。",
+            "B": "它可能带来好习惯，也可能带来坏习惯。",
+            "C": "它既可能让人与人联结，也可能让人陷入孤立。",
+            "D": "它带来的坏处可能和好处一样多。"
+          },
+          "evidence": [
+            10
+          ],
+          "explanation": "原文把外在美比作既可能带来福祉、也可能带来祸患的事物。"
+        },
+        {
+          "no": 49,
+          "stem": "What brings about spiritual connection?",
+          "options": {
+            "A": "Meeting of minds.",
+            "B": "Attraction at first sight.",
+            "C": "Physical chemistry.",
+            "D": "Frequent interaction."
+          },
+          "answer": "A",
+          "stem_zh": "什么带来心灵的联结？",
+          "options_zh": {
+            "A": "心意相通。",
+            "B": "第一眼就被吸引。",
+            "C": "生理上的吸引。",
+            "D": "频繁的互动。"
+          },
+          "evidence": [
+            13
+          ],
+          "explanation": "作者认为，内心世界的相契能带来持久的亲密关系和心灵联结。"
+        },
+        {
+          "no": 50,
+          "stem": "What happens when we take the path toward cultivating inner beauty?",
+          "options": {
+            "A": "We may find a route toward other people's souls.",
+            "B": "We may be appreciated more by people around us.",
+            "C": "We will meet people who value us for who we are.",
+            "D": "We will be discouraged from revealing our true selves."
+          },
+          "answer": "C",
+          "stem_zh": "当我们走上培养内在美的道路时，会发生什么？",
+          "options_zh": {
+            "A": "我们可能找到通向他人心灵的途径。",
+            "B": "我们可能更受身边人的欣赏。",
+            "C": "我们会遇到珍视我们本来面目的人。",
+            "D": "我们会因此打消展现真实自我的念头。"
+          },
+          "evidence": [
+            17,
+            19
+          ],
+          "explanation": "坦诚展现真实的自己，最终会让我们遇到欣赏自己本来面目、志趣相投的人。"
+        }
+      ]
+    },
+    {
+      "id": "2025-06-3-careful2",
+      "set": 3,
+      "part": 2,
+      "title": "What Exactly Is Meatless Meat?",
+      "title_zh": "无肉的“肉”究竟是什么？",
+      "paragraphs": [
+        [
+          {
+            "en": "Plant-based meats are coming soon to a dinner table near you, but do they deserve a spot on your plate?",
+            "zh": "植物基肉类即将出现在你附近的餐桌上,但它们值得在你的盘子里占有一席之地吗?"
+          },
+          {
+            "en": "If you tried a vegetable burger years ago and dismissed it as rubbery and flavorless, it's a good time to give meatless meat another chance.",
+            "zh": "如果你几年前尝试过蔬菜汉堡并认为它像橡胶一样且毫无味道,现在是再给无肉肉类一次机会的好时机。"
+          },
+          {
+            "en": "Newer varieties imitate the look, flavor, and texture of meat.",
+            "zh": "较新的品种模仿了肉类的外观、风味和质地。"
+          },
+          {
+            "en": "Analysts don't expect the meat-free movement to slow anytime soon; a 2021 report predicts the market will skyrocket to $74 billion by 2030—a 957 percent surge.",
+            "zh": "分析师预计无肉运动不会很快放缓;2021年的一份报告预测,到2030年该市场将飙升至740亿美元——增长957%。"
+          }
+        ],
+        [
+          {
+            "en": "Plant-based meats are no longer just for vegetarians.",
+            "zh": "植物基肉类不再只是素食主义者的选择。"
+          },
+          {
+            "en": "Companies such as Impossible Foods and Beyond Meat—the current superstars of the alternative protein sector—are pursuing consumers who enjoy meat but want to reduce their meat consumption for animal rights, health, or environmental reasons.",
+            "zh": "Impossible Foods和Beyond Meat等公司——目前替代蛋白质领域的超级明星——正在追求那些喜欢肉类但出于动物权利、健康或环境原因想要减少肉类消费的消费者。"
+          },
+          {
+            "en": "So far, it's a winning strategy: More than nine out of ten consumers who buy Beyond Burger and Impossible Foods products also eat meat.",
+            "zh": "到目前为止,这是一个成功的策略:购买Beyond Burger和Impossible Foods产品的消费者中,超过十分之九的人也吃肉。"
+          }
+        ],
+        [
+          {
+            "en": "Many vegetarians don't actually care for food that resembles meat.",
+            "zh": "许多素食主义者实际上并不喜欢类似肉类的食物。"
+          },
+          {
+            "en": "When reporter Joan Solsman, a longtime vegetarian, tried a dish from Impossible Foods, she felt so sick that she couldn't finish it.",
+            "zh": "当记者Joan Solsman——一位长期素食主义者——尝试Impossible Foods的一道菜时,她感到非常恶心以至于无法吃完。"
+          },
+          {
+            "en": "\"Maybe the best sign that Impossible Foods has cracked the code to realistic fake meat is that I couldn't stand to take another bite,\" she wrote.",
+            "zh": "她写道:\"也许Impossible Foods已经破解了逼真假肉密码的最好标志就是我无法再咬一口。\""
+          }
+        ],
+        [
+          {
+            "en": "Meatless meats are generally a healthier choice than beef because they are cholesterol-free, plus they're a good source of vitamins, minerals, protein, and fiber.",
+            "zh": "无肉肉类通常比牛肉更健康,因为它们不含胆固醇,而且是维生素、矿物质、蛋白质和纤维的良好来源。"
+          },
+          {
+            "en": "If meatless meat can help you stick to a plant-based diet, that in itself can lead to better health.",
+            "zh": "如果无肉肉类可以帮助你坚持植物性饮食,那本身就能带来更好的健康。"
+          },
+          {
+            "en": "Not only has red meat been linked to cancer, but studies show that people who ditch meat have lower blood pressure, lower average blood sugar, and lower cholesterol levels.",
+            "zh": "红肉不仅与癌症有关,而且研究表明,不吃肉的人血压更低、平均血糖更低、胆固醇水平也更低。"
+          }
+        ],
+        [
+          {
+            "en": "However, just because it's plant-based doesn't mean it's health food.",
+            "zh": "然而,仅仅因为它是植物基的并不意味着它是健康食品。"
+          },
+          {
+            "en": "Most imitation meats are highly processed and contain high amounts of sodium(钠) compared to traditional beef.",
+            "zh": "与传统牛肉相比,大多数仿制肉类都经过高度加工,并含有大量钠。"
+          }
+        ],
+        [
+          {
+            "en": "These new generations of alternate meat get all the attention, but don't forget about whole grains and vegetables.",
+            "zh": "这些新一代替代肉类获得了所有关注,但不要忘记全谷物和蔬菜。"
+          },
+          {
+            "en": "Beans are an especially excellent protein substitute.",
+            "zh": "豆类是特别优秀的蛋白质替代品。"
+          },
+          {
+            "en": "They're nutritious, inexpensive, and far more sustainable than any of the processed meatless substitutes on the market today.",
+            "zh": "它们营养丰富、价格低廉,而且比当今市场上任何加工过的无肉替代品都更可持续。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What can we expect of plant-based meats?",
+          "options": {
+            "A": "An increasing interest in their analyses.",
+            "B": "An enormous effort in their promotion.",
+            "C": "A huge boost in their consumption.",
+            "D": "A noticeable surge in their varieties."
+          },
+          "answer": "C",
+          "stem_zh": "我们可以预期植物肉会发生什么变化？",
+          "options_zh": {
+            "A": "人们会对它的分析越来越感兴趣。",
+            "B": "人们会花很大力气推广它。",
+            "C": "它的消费量会大幅增加。",
+            "D": "它的品种会显著增多。"
+          },
+          "evidence": [
+            4
+          ],
+          "explanation": "文中援引报告预测植物肉市场将大幅扩张，由此可推知其消费量有望显著增加。"
+        },
+        {
+          "no": 52,
+          "stem": "What do we learn about consumers buying Beyond Burger and Impossible Foods products?",
+          "options": {
+            "A": "They are mostly non-vegetarians.",
+            "B": "They are mostly animal-rights advocates.",
+            "C": "Most of them refrain from eating meat for health reasons.",
+            "D": "Most of them eat meatless meat to protect the environment."
+          },
+          "answer": "A",
+          "stem_zh": "关于购买 Beyond Burger 和 Impossible Foods 产品的消费者，我们了解到什么？",
+          "options_zh": {
+            "A": "他们大多不是素食者。",
+            "B": "他们大多是动物权益倡导者。",
+            "C": "他们中大多数人出于健康原因避免吃肉。",
+            "D": "他们中大多数人为了保护环境而吃植物肉。"
+          },
+          "evidence": [
+            7
+          ],
+          "explanation": "购买这两家公司产品的消费者中，超过九成也吃肉，可见多数购买者并非素食者。"
+        },
+        {
+          "no": 53,
+          "stem": "What can we conclude about Impossible Foods' products from Joan Solsman's remark?",
+          "options": {
+            "A": "They more often appeal to meat-eaters.",
+            "B": "They very much resemble animal meat.",
+            "C": "Some have become its signature dishes.",
+            "D": "Most of them are sold as true fake meat."
+          },
+          "answer": "B",
+          "stem_zh": "从琼·索尔斯曼的话中，可以对 Impossible Foods 的产品得出什么结论？",
+          "options_zh": {
+            "A": "它们更常受到吃肉者的青睐。",
+            "B": "它们和动物肉非常相像。",
+            "C": "其中一些已成为该公司的招牌菜品。",
+            "D": "其中大多数作为真正的仿肉食品销售。"
+          },
+          "evidence": [
+            9,
+            10
+          ],
+          "explanation": "这位长期吃素的记者觉得仿肉逼真到难以下咽，她将这一反应视作产品成功模仿动物肉的迹象。"
+        },
+        {
+          "no": 54,
+          "stem": "Why can the habit of eating a plant-based diet lead to better health?",
+          "options": {
+            "A": "It frees people from any known link to cancer.",
+            "B": "It provides all the nutrients for staying healthy.",
+            "C": "It helps maintain normal blood pressure and blood sugar.",
+            "D": "It reduces various health risks posed by meat consumption."
+          },
+          "answer": "D",
+          "stem_zh": "为什么习惯吃以植物性食物为主的饮食有助于改善健康？",
+          "options_zh": {
+            "A": "它让人远离任何已知的致癌关联。",
+            "B": "它能提供维持健康所需的全部营养。",
+            "C": "它有助于维持正常的血压和血糖。",
+            "D": "它降低了吃肉带来的多种健康风险。"
+          },
+          "evidence": [
+            12,
+            13
+          ],
+          "explanation": "原文认为，改以植物性食物为主有助于减少与吃肉有关的健康风险，并举出红肉与癌症的关联及血压、血糖等指标。"
+        },
+        {
+          "no": 55,
+          "stem": "What does the author recommend we eat at the end of the passage?",
+          "options": {
+            "A": "Naturally produced foods.",
+            "B": "Processed protein substitutes.",
+            "C": "Red meats like traditional beef.",
+            "D": "New generations of alternate meat."
+          },
+          "answer": "A",
+          "stem_zh": "作者在文末建议我们吃什么？",
+          "options_zh": {
+            "A": "以自然方式生产的食物。",
+            "B": "经加工的蛋白质替代品。",
+            "C": "传统牛肉等红肉。",
+            "D": "新一代肉类替代品。"
+          },
+          "evidence": [
+            16,
+            17,
+            18
+          ],
+          "explanation": "作者在结尾提醒读者多关注全谷物、蔬菜和豆类，并以豆类为例说明这类食物可以提供蛋白质。"
+        }
+      ]
+    },
+    {
+      "id": "2024-12-1-careful1",
+      "set": 1,
+      "part": 1,
+      "title": "The Guardian view on guerrilla gardening: go forth and grow",
+      "title_zh": "《卫报》谈游击园艺：走出去，种起来",
+      "paragraphs": [
+        [
+          {
+            "en": "The weakening of the human connection to nature might be good for economic growth but is bad for people.",
+            "zh": "人类与自然联系的削弱可能有利于经济增长,但对人们却是有害的。"
+          },
+          {
+            "en": "A tipping point was reached in 2020 when human-made materials—such as steel, concrete and plastic—were found to weigh more than all life on Earth.",
+            "zh": "2020年达到了一个临界点,当时发现人造材料——如钢铁、混凝土和塑料——的重量超过了地球上所有生命的总重量。"
+          },
+          {
+            "en": "Continuing to grow concrete forests rather than real ones is shortsighted.",
+            "zh": "继续建造混凝土森林而非真正的森林是目光短浅的。"
+          }
+        ],
+        [
+          {
+            "en": "Simply being in the nearest wood has such health benefits that the Woodland Trust successfully lobbied for it to be prescribed by doctors.",
+            "zh": "仅仅身处最近的树林中就有如此多的健康益处,以至于Woodland Trust成功游说医生开具处方。"
+          },
+          {
+            "en": "Yet slipping from popular culture is the wonder and beauty of the natural world.",
+            "zh": "然而,自然世界的奇妙与美丽正在从流行文化中消失。"
+          },
+          {
+            "en": "For every three nature-related words in hit songs of the 1950s, researchers found, there was only slightly more than one 50 years later.",
+            "zh": "研究人员发现,20世纪50年代热门歌曲中每出现三个与自然相关的词汇,50年后就只有略多于一个了。"
+          },
+          {
+            "en": "It is not a moment too soon that teenagers will be able to take a natural history test, given that for decades children have been able to name more video game characters than wildlife species.",
+            "zh": "青少年将能够参加自然历史测试,这一时刻来得正是时候,因为几十年来儿童能说出的电子游戏角色名字比野生动物物种名称要多。"
+          }
+        ],
+        [
+          {
+            "en": "Part of remedying this social disease would be for parliament to pass a \"right to grow\" law, allowing anyone to turn underused public spaces into vegetable and fruit gardens.",
+            "zh": "纠正这种社会疾病的部分措施是议会通过一项'种植权'法律,允许任何人将未充分利用的公共空间变成蔬菜和水果园。"
+          },
+          {
+            "en": "The idea is for people to get back in touch with the soil—while producing food sustainably.",
+            "zh": "其理念是让人们重新接触土壤——同时可持续地生产食物。"
+          }
+        ],
+        [
+          {
+            "en": "Vegetable planting has a respectable tradition.",
+            "zh": "种植蔬菜有着值得尊重的传统。"
+          },
+          {
+            "en": "In April 1649, locals responded to high prices and food shortages by cultivating vegetables on common land in Southern England.",
+            "zh": "1649年4月,当地人通过在英格兰南部的公共土地上种植蔬菜来应对高物价和食物短缺。"
+          },
+          {
+            "en": "The practice of throwing seed bombs to turn vacant plots of land green took off in 1970s New York, and has been revived(使复活) by green-thumbed(有园艺才能的) social media influencers who defy local US regulations in a war on ugly spots in cities.",
+            "zh": "在20世纪70年代的纽约,投掷种子弹将空置地块变绿的做法开始流行,并被有园艺才能的社交媒体影响者所复兴,他们无视美国地方法规,向城市中的丑陋地带宣战。"
+          }
+        ],
+        [
+          {
+            "en": "Apart from the urgent task of providing more healthy nutrients to those who increasingly can't afford them, publicly accessible fruit and vegetable gardens connect what we eat to where it comes from—the means of production, if you will.",
+            "zh": "除了为那些越来越无力负担的人提供更多健康营养的紧迫任务外,可公开使用的水果和蔬菜园将我们所吃的食物与其来源——如果你愿意的话,即生产方式——联系起来。"
+          },
+          {
+            "en": "They can make unlovely spaces lovely, and marry use and beauty as well as help promote a sense of community.",
+            "zh": "它们可以使不美观的空间变得美观,将实用性与美感结合起来,并有助于促进社区意识。"
+          },
+          {
+            "en": "Plants are also, of course, our first defence against species loss and climate change.",
+            "zh": "当然,植物也是我们抵御物种丧失和气候变化的第一道防线。"
+          },
+          {
+            "en": "Such planting is a small step for humanity—in the right direction.",
+            "zh": "这种种植对人类来说是朝着正确方向迈出的一小步。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What does the author want to emphasise in the first paragraph?",
+          "options": {
+            "A": "The year 2020 was a big turning point in human history.",
+            "B": "Economic growth benefits people little in the long run.",
+            "C": "It is unwise to weaken the human connection to nature.",
+            "D": "It is harmful to mankind to use human-made materials."
+          },
+          "answer": "C",
+          "stem_zh": "作者在第一段想强调什么？",
+          "options_zh": {
+            "A": "2020 年是人类历史上的一个重大转折点。",
+            "B": "从长远来看，经济增长给人们带来的好处很少。",
+            "C": "削弱人与自然的联系是不明智的。",
+            "D": "使用人造材料对人类有害。"
+          },
+          "evidence": [
+            1,
+            3
+          ],
+          "explanation": "首段指出，人与自然的联系减弱会损害人的福祉，并批评一味建造混凝土森林的做法目光短浅。"
+        },
+        {
+          "no": 47,
+          "stem": "What did researchers find about popular culture?",
+          "options": {
+            "A": "It is increasingly detached from the natural world.",
+            "B": "It is filled with all kinds of video game characters.",
+            "C": "It is especially appealing to the taste of teenagers.",
+            "D": "It is still impacted by the hit songs of the 1950s."
+          },
+          "answer": "A",
+          "stem_zh": "研究人员对流行文化有什么发现？",
+          "options_zh": {
+            "A": "它与自然界越来越脱节。",
+            "B": "它充斥着各种各样的电子游戏角色。",
+            "C": "它特别符合青少年的口味。",
+            "D": "它仍受到 20 世纪 50 年代热门歌曲的影响。"
+          },
+          "evidence": [
+            5,
+            6
+          ],
+          "explanation": "文中指出自然题材正在淡出流行文化。研究者发现，五十年后热门歌曲中与自然有关的词比二十世纪五十年代少了许多。"
+        },
+        {
+          "no": 48,
+          "stem": "What does the author propose people do?",
+          "options": {
+            "A": "Take measures to ensure sustainable food development.",
+            "B": "Reconnect with nature through the right to grow.",
+            "C": "Stand by the parliament in fighting social diseases.",
+            "D": "Cover public spaces with fruit trees and vegetable plants."
+          },
+          "answer": "B",
+          "stem_zh": "作者建议人们怎么做？",
+          "options_zh": {
+            "A": "采取措施，确保食物生产可持续发展。",
+            "B": "通过行使种植的权利与自然重新建立联系。",
+            "C": "支持议会抵制社会弊病。",
+            "D": "在公共空间遍植果树和蔬菜。"
+          },
+          "evidence": [
+            8,
+            9
+          ],
+          "explanation": "作者建议通过种植权立法，让公众把闲置的公共空间用作果蔬园，从而重新与土壤和自然建立联系。"
+        },
+        {
+          "no": 49,
+          "stem": "What do we learn from the passage about vegetable planting?",
+          "options": {
+            "A": "It all started in 1649 in Southern England.",
+            "B": "It is protected by US government regulations.",
+            "C": "It has long been used to increase food supply and improve urban landscape.",
+            "D": "It has been popularised worldwide with the increasing influence of social media."
+          },
+          "answer": "C",
+          "stem_zh": "关于种植蔬菜，本文告诉我们什么？",
+          "options_zh": {
+            "A": "它起源于 1649 年的英格兰南部。",
+            "B": "它受到美国政府法规的保护。",
+            "C": "人们早就用它来增加食物供应、改善城市景观。",
+            "D": "随着社交媒体影响日益扩大，它在全世界普及开来。"
+          },
+          "evidence": [
+            11,
+            12
+          ],
+          "explanation": "文章举了两个例子：英格兰居民在公地种菜应对食物短缺，纽约居民用种子弹为城市空地增添绿意。"
+        },
+        {
+          "no": 50,
+          "stem": "What can publicly accessible fruit and vegetable gardens do apart from their practical functions?",
+          "options": {
+            "A": "Raise people's environmental awareness.",
+            "B": "Add to the great variety of plant species.",
+            "C": "Act as the first defence against natural disasters.",
+            "D": "Enhance people's community spirit."
+          },
+          "answer": "D",
+          "stem_zh": "向公众开放的果蔬园除了实际用途外，还能发挥什么作用？",
+          "options_zh": {
+            "A": "提高人们的环保意识。",
+            "B": "让植物种类更加丰富。",
+            "C": "成为抵御自然灾害的第一道防线。",
+            "D": "增强人们的社区归属感。"
+          },
+          "evidence": [
+            14
+          ],
+          "explanation": "原文指出，公共果蔬园除了美化空间、兼顾实用，还能增强社区归属感。"
+        }
+      ]
+    },
+    {
+      "id": "2024-12-1-careful2",
+      "set": 1,
+      "part": 2,
+      "title": "Trailblazing Women who Broke into Engineering in the 1970s Reflect on What’s Changed",
+      "title_zh": "20 世纪 70 年代闯入工程界的女性先驱回顾行业的变化",
+      "paragraphs": [
+        [
+          {
+            "en": "Engineering in the U.S. has long been a male-dominated profession.",
+            "zh": "长期以来,美国的工程学一直是一个男性主导的专业。"
+          },
+          {
+            "en": "Fifty years ago, it looked like that might change.",
+            "zh": "五十年前,这种情况看起来可能会改变。"
+          },
+          {
+            "en": "In 1970, the percentage of women majoring in engineering was less than 1%.",
+            "zh": "1970年,主修工程学的女性比例不到1%。"
+          },
+          {
+            "en": "In 1979, that number was 9%.",
+            "zh": "1979年,这一数字为9%。"
+          },
+          {
+            "en": "Many hoped women would continue to enter the field at the same rate.",
+            "zh": "许多人希望女性能够以同样的速度继续进入该领域。"
+          },
+          {
+            "en": "But that's not what happened.",
+            "zh": "但事实并非如此。"
+          },
+          {
+            "en": "Today, only 21% of engineering majors are women, a number largely unchanged since 2000.",
+            "zh": "如今,只有21%的工程学专业学生是女性,这一数字自2000年以来基本保持不变。"
+          }
+        ],
+        [
+          {
+            "en": "I am a historian who, along with my colleagues, surveyed 251 women engineers who graduated from college in the 1970s.",
+            "zh": "我是一名历史学家,与我的同事们一起对251名在20世纪70年代大学毕业的女性工程师进行了调查。"
+          },
+          {
+            "en": "These pioneers reflected on the challenges they faced—and had advice for women entering the field today.",
+            "zh": "这些先驱者反思了她们所面临的挑战,并为今天进入该领域的女性提供了建议。"
+          }
+        ],
+        [
+          {
+            "en": "One survey taker explained, \"The greatest challenge for me was continuing to believe in myself, when all the messages I was getting were that I would never be taken seriously or promoted or given raises at the same rate as men, who were clearly less qualified and not as smart as I was.\"",
+            "zh": "一位受访者解释说:\"对我来说最大的挑战是继续相信自己,而我收到的所有信息都是,我永远不会被认真对待,也不会像男性那样得到晋升或加薪,而那些男性明显不如我有资格,也没有我聪明。\""
+          },
+          {
+            "en": "A chemical engineer who worked in manufacturing agreed, \"You have to prove yourself just because you are female.",
+            "zh": "一位从事制造业的化学工程师也表示同意:\"仅仅因为你是女性,你就必须证明自己。"
+          },
+          {
+            "en": "And you have to work twice as hard!\"",
+            "zh": "而且你必须付出双倍的努力!\""
+          }
+        ],
+        [
+          {
+            "en": "A civil engineer said, \"We are 'women engineers.'",
+            "zh": "一位土木工程师说:\"我们是'女性工程师'。"
+          },
+          {
+            "en": "People don't refer to a man as a 'man engineer'—he's an engineer.",
+            "zh": "人们不会把男性称为'男性工程师',他就是工程师。"
+          },
+          {
+            "en": "We are constantly reminded that we don't truly belong.\"",
+            "zh": "我们不断被提醒,我们并不真正属于这里。\""
+          },
+          {
+            "en": "Another civil engineer stated, \"On many levels, you're never quite one of the groups.\"",
+            "zh": "另一位土木工程师表示:\"在许多层面上,你永远不完全是群体中的一员。\""
+          }
+        ],
+        [
+          {
+            "en": "Women also talked about family caregiving responsibilities.",
+            "zh": "女性还谈到了家庭照料责任。"
+          },
+          {
+            "en": "A retired vice president from a major chemical company stated, \"Young women engineers are on an equal footing until they have children, then they struggle to balance work and family—and compete with men who don't have the same household responsibilities.\"",
+            "zh": "一家大型化工公司的退休副总裁表示:\"年轻的女性工程师在生孩子之前处于平等地位,然后她们就要努力平衡工作和家庭,并与没有相同家庭责任的男性竞争。\""
+          }
+        ],
+        [
+          {
+            "en": "But over the years things have changed a lot.",
+            "zh": "但多年来情况已经发生了很大变化。"
+          },
+          {
+            "en": "Young women engineers are more accepted mostly because there are just more of them.",
+            "zh": "年轻的女性工程师更容易被接受,主要是因为她们的人数更多了。"
+          }
+        ],
+        [
+          {
+            "en": "Many women engineers hailed the benefits of their chosen career.",
+            "zh": "许多女性工程师赞扬了她们所选择职业的好处。"
+          },
+          {
+            "en": "A program manager in manufacturing stated that engineering is the best degree.",
+            "zh": "一位制造业项目经理表示,工程学是最好的学位。"
+          },
+          {
+            "en": "A mechanical engineer said, \"It will give you the flexibility to do almost anything.",
+            "zh": "一位机械工程师说:\"它会给你几乎可以做任何事情的灵活性。"
+          },
+          {
+            "en": "It is also satisfying to see the effects of what you have done.\"",
+            "zh": "看到你所做工作的成效也很令人满意。\""
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What does the passage say about the engineering profession in the United States?",
+          "options": {
+            "A": "It has seen a change in attitude towards women engineers since 1979.",
+            "B": "It witnessed a significant increase in women engineers in the 1970s.",
+            "C": "It has experienced the gradual weakening of male dominance.",
+            "D": "It boasted the largest number of engineering majors in 2000."
+          },
+          "answer": "B",
+          "stem_zh": "关于美国的工程行业，本文说了什么？",
+          "options_zh": {
+            "A": "自 1979 年以来，该行业对女性工程师的态度发生了变化。",
+            "B": "20 世纪 70 年代，该行业的女性工程师人数大幅增加。",
+            "C": "在这个行业中，男性的主导地位逐渐减弱。",
+            "D": "2000 年，该行业的工程专业学生人数最多。"
+          },
+          "evidence": [
+            3,
+            4
+          ],
+          "explanation": "原文用工程专业学生的比例说明当时的变化：女性占比从 1970 年的不到 1% 升到 1979 年的 9%。"
+        },
+        {
+          "no": 52,
+          "stem": "What does one survey taker say was her greatest challenge?",
+          "options": {
+            "A": "Not to feel superior to less qualified male engineers.",
+            "B": "Not to take seriously all the messages she was getting.",
+            "C": "Not to think highly of her qualifications when promoted or given a pay raise.",
+            "D": "Not to lose self-confidence though constantly discouraged or unfairly treated."
+          },
+          "answer": "D",
+          "stem_zh": "一名受访者说，她面临的最大挑战是什么？",
+          "options_zh": {
+            "A": "避免觉得自己比资历较浅的男性工程师优越。",
+            "B": "不要太在意自己收到的各种信息。",
+            "C": "升职或加薪时不要高估自己的资历。",
+            "D": "即使屡受打击或不公对待，也不要失去自信。"
+          },
+          "evidence": [
+            10
+          ],
+          "explanation": "受访者说，面对得不到重视、晋升和加薪机会不及男同事的处境，她最大的挑战是继续相信自己。"
+        },
+        {
+          "no": 53,
+          "stem": "How do women engineers frequently feel according to the two civil engineers?",
+          "options": {
+            "A": "Disqualified on many levels.",
+            "B": "Excluded from the group.",
+            "C": "Overworked by their organizations.",
+            "D": "Looked down upon by male colleagues."
+          },
+          "answer": "B",
+          "stem_zh": "据这两位土木工程师所说，女性工程师常有什么感受？",
+          "options_zh": {
+            "A": "觉得自己在许多方面都不够格。",
+            "B": "觉得自己被排斥在群体之外。",
+            "C": "觉得单位给她们安排了过多工作。",
+            "D": "觉得自己被男同事看不起。"
+          },
+          "evidence": [
+            13,
+            14,
+            15,
+            16
+          ],
+          "explanation": "一位土木工程师说，女性被特意冠以性别称呼，让她们觉得自己不属于这个行业。另一位也说，女性常觉得自己没有真正融入群体。"
+        },
+        {
+          "no": 54,
+          "stem": "What probably makes young women engineers more accepted nowadays?",
+          "options": {
+            "A": "Their success in gaining an equal footing.",
+            "B": "Their ability to balance work and family.",
+            "C": "The change in their responsibilities.",
+            "D": "The increase in their number."
+          },
+          "answer": "D",
+          "stem_zh": "如今，年轻的女性工程师可能因为什么而更容易被接纳？",
+          "options_zh": {
+            "A": "她们成功赢得了平等地位。",
+            "B": "她们能够兼顾工作和家庭。",
+            "C": "她们的职责发生了变化。",
+            "D": "她们的人数有所增加。"
+          },
+          "evidence": [
+            19,
+            20
+          ],
+          "explanation": "文章指出，年轻女性工程师比过去更容易被接纳，主要原因是她们的人数增加了。"
+        },
+        {
+          "no": 55,
+          "stem": "What can we conclude about many female engineers from the statement of a mechanical engineer?",
+          "options": {
+            "A": "They take great pride in their chosen career.",
+            "B": "They have reaped the benefits of being flexible.",
+            "C": "They enjoy doing engineering to the best degree.",
+            "D": "They have proved capable of doing almost anything."
+          },
+          "answer": "A",
+          "stem_zh": "从一位机械工程师的话中，可以对许多女性工程师得出什么结论？",
+          "options_zh": {
+            "A": "她们为自己选择的职业感到非常自豪。",
+            "B": "她们从灵活应变中获益。",
+            "C": "她们乐于把工程工作做到最好。",
+            "D": "她们已证明自己几乎什么都能做。"
+          },
+          "evidence": [
+            21,
+            23,
+            24
+          ],
+          "explanation": "机械工程师提到这份职业的选择面广，也说看到工作成果令人满足。这体现了她对所选职业的认同和自豪。"
+        }
+      ]
+    },
+    {
+      "id": "2024-12-2-careful1",
+      "set": 2,
+      "part": 1,
+      "title": "Why Financial Literacy Should Be Taught in Schools",
+      "title_zh": "为什么学校应该教授金融素养",
+      "paragraphs": [
+        [
+          {
+            "en": "As a university student, I've come to realise just how little I know about money.",
+            "zh": "作为一名大学生,我逐渐意识到自己对金钱知之甚少。"
+          },
+          {
+            "en": "I've come to the brutal realisation that Australia's youth are being done a great disservice by not receiving any consistent financial education.",
+            "zh": "我残酷地认识到,澳大利亚的年轻人因未能接受任何系统的金融教育而遭受了巨大的损失。"
+          }
+        ],
+        [
+          {
+            "en": "Diving headfirst into the crash course of starting university, I've quickly tried to get myself up to speed with the financial terms of the modern era to help manage my personal finances.",
+            "zh": "在开始大学生活的速成课程中一头扎进去后,我迅速努力让自己跟上现代金融术语的步伐,以帮助管理我的个人财务。"
+          },
+          {
+            "en": "I've read some financial education books, done some online learning, and have spoken to my nearest and dearest for their pearls of financial wisdom.",
+            "zh": "我读了一些金融教育书籍,进行了一些在线学习,并向我最亲近的人请教他们的金融智慧。"
+          }
+        ],
+        [
+          {
+            "en": "There are undoubtedly hundreds of great resources out there for those wishing to improve their financial literacy, but while I was researching, I still kept wishing that I didn't have to play catch-up with the money world.",
+            "zh": "对于那些希望提高金融素养的人来说,无疑有数百种优秀的资源,但在我研究的过程中,我仍然不断希望自己不必在金钱世界中急起直追。"
+          },
+          {
+            "en": "I felt that I was sailing the financial seas with no skills and no life jacket!",
+            "zh": "我感觉自己在金融的海洋中航行,既没有技能也没有救生衣!"
+          }
+        ],
+        [
+          {
+            "en": "However, after talking to my friends who felt the same, I quickly realised that it wasn't my ignorance but the lack of financial education in our schooling system that is leaving high schoolers seriously behind in the modern world of money.",
+            "zh": "然而,在与有同样感受的朋友交谈后,我很快意识到,不是我的无知,而是我们学校教育体系中缺乏金融教育,导致高中生在现代金钱世界中严重落后。"
+          }
+        ],
+        [
+          {
+            "en": "Let's compare a theoretical financial education subject to the standard compulsory English class.",
+            "zh": "让我们把一门理论上的金融教育课程与标准的必修英语课进行比较。"
+          },
+          {
+            "en": "On average, English may not be the most popular subject, but it's consistently on the schedule throughout high school, with all students graduating fluent in English.",
+            "zh": "平均而言,英语可能不是最受欢迎的科目,但它在整个高中阶段都持续出现在课程表上,所有学生毕业时都能流利使用英语。"
+          },
+          {
+            "en": "A financial education subject should do just the same.",
+            "zh": "金融教育课程也应该做到同样的事情。"
+          },
+          {
+            "en": "It shouldn't be just a one-day event but a course integrated throughout the whole of high school that would allow students to gradually expand their financial literacy, and would prevent the need for a 'catch up' phase once we're out on our own after graduation.",
+            "zh": "它不应该只是一次性活动,而应该是一门贯穿整个高中阶段的课程,让学生逐步扩展他们的金融素养,并防止我们毕业独立后需要经历一个'追赶'阶段。"
+          }
+        ],
+        [
+          {
+            "en": "In the same way that learning a language or new skills takes time, building financial skills requires practice and years to gradually accumulate bits and pieces of knowledge.",
+            "zh": "正如学习一门语言或新技能需要时间一样,培养金融技能需要实践和多年时间来逐步积累零散的知识。"
+          },
+          {
+            "en": "Giving young people the opportunity to become familiar with the world of money would provide them with a great advantage to enter adulthood with confidence and security so that they are able to manage their own money and look after themselves.",
+            "zh": "给年轻人提供熟悉金钱世界的机会,将为他们带来巨大优势,使他们能够自信而安全地进入成年期,从而能够管理自己的金钱并照顾好自己。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What has the author come to realise since entering university?",
+          "options": {
+            "A": "He needs a crash course on financial terms.",
+            "B": "He is very much lacking in financial literacy.",
+            "C": "It requires consistent education to be financially independent.",
+            "D": "It is unrealistic to give all Australian youth a financial education."
+          },
+          "answer": "B",
+          "stem_zh": "作者上大学后逐渐意识到了什么？",
+          "options_zh": {
+            "A": "他需要上一门金融术语速成课。",
+            "B": "他的金融素养非常欠缺。",
+            "C": "经济独立需要持续接受教育。",
+            "D": "给所有澳大利亚年轻人提供金融教育不切实际。"
+          },
+          "evidence": [
+            1,
+            2
+          ],
+          "explanation": "作者上大学后才意识到自己对金钱知之甚少，个人理财知识明显不足。"
+        },
+        {
+          "no": 47,
+          "stem": "How did the author feel in today's money world?",
+          "options": {
+            "A": "Badly equipped to survive.",
+            "B": "Ignorant of financial literature.",
+            "C": "Barely capable of moving ahead.",
+            "D": "Overwhelmed by the resources online."
+          },
+          "answer": "A",
+          "stem_zh": "在当今的金融世界里，作者有什么感受？",
+          "options_zh": {
+            "A": "觉得自己准备不足，难以应付。",
+            "B": "觉得自己不了解金融文献。",
+            "C": "觉得自己几乎无法向前迈进。",
+            "D": "觉得网上的资源多得令人无所适从。"
+          },
+          "evidence": [
+            5,
+            6
+          ],
+          "explanation": "作者用没有航海技能和救生衣却出海来比喻自己的处境，表达了应对个人财务时的准备不足。"
+        },
+        {
+          "no": 48,
+          "stem": "What did the author realise after talking to his friends?",
+          "options": {
+            "A": "They were as keen as he was on financial matters.",
+            "B": "The schooling system was to blame for his trouble.",
+            "C": "High schoolers knew nothing about the modern financial world.",
+            "D": "Financial courses were as unpopular as compulsory English classes."
+          },
+          "answer": "B",
+          "stem_zh": "和朋友们交谈后，作者意识到了什么？",
+          "options_zh": {
+            "A": "他们和他一样热衷于金融事务。",
+            "B": "他的困境应归咎于学校教育体系。",
+            "C": "高中生对现代金融世界一无所知。",
+            "D": "金融课和必修英语课一样不受欢迎。"
+          },
+          "evidence": [
+            7
+          ],
+          "explanation": "和朋友交谈后，作者发现大家有同样的困难，并把原因归结为学校教育体系缺少金融教育。"
+        },
+        {
+          "no": 49,
+          "stem": "What is the author's idea of a financial education course?",
+          "options": {
+            "A": "It should foresee students' needs after graduation.",
+            "B": "It should provide students with some basic knowledge.",
+            "C": "It should be taught the same way as English is taught.",
+            "D": "It should be integrated into high school education."
+          },
+          "answer": "D",
+          "stem_zh": "作者对金融教育课程有什么设想？",
+          "options_zh": {
+            "A": "它应预见学生毕业后的需要。",
+            "B": "它应为学生提供一些基础知识。",
+            "C": "它应采用和英语课相同的教学方式。",
+            "D": "它应纳入高中教育。"
+          },
+          "evidence": [
+            9,
+            10,
+            11
+          ],
+          "explanation": "作者以贯穿整个高中阶段的必修英语课为参照，主张把金融教育也纳入高中常规课程。"
+        },
+        {
+          "no": 50,
+          "stem": "What would financial literacy do to young people?",
+          "options": {
+            "A": "Allow them to enter adulthood with financial security.",
+            "B": "Enable them to look after themselves without worrying about money.",
+            "C": "Render them confident and secure in terms of money management.",
+            "D": "Help them become familiar with the world of money."
+          },
+          "answer": "C",
+          "stem_zh": "金融素养能给年轻人带来什么？",
+          "options_zh": {
+            "A": "让他们在经济有保障的情况下步入成年。",
+            "B": "让他们能够照顾自己，免为钱发愁。",
+            "C": "让他们在管理个人财务时更有信心和安全感。",
+            "D": "帮助他们熟悉金融世界。"
+          },
+          "evidence": [
+            13
+          ],
+          "explanation": "作者认为，及早熟悉金融知识，可以让年轻人独立管理个人财务时更有信心和安全感。"
+        }
+      ]
+    },
+    {
+      "id": "2024-12-2-careful2",
+      "set": 2,
+      "part": 2,
+      "title": "Chocolate May Be Extinct by 2050, According to Scientists",
+      "title_zh": "科学家称，到 2050 年巧克力可能会消失",
+      "paragraphs": [
+        [
+          {
+            "en": "Chocolates save us from many things, especially emotional distress.",
+            "zh": "巧克力拯救我们于许多事物之中,尤其是情感困扰。"
+          },
+          {
+            "en": "They comfort us in times of trouble, calming down a racing heart by channelling happy calories inside us.",
+            "zh": "它们在困难时期安慰我们,通过向我们体内输送快乐的卡路里来平复狂跳的心脏。"
+          },
+          {
+            "en": "We all have faith in chocolates to delight us in an instant!",
+            "zh": "我们都相信巧克力能瞬间给我们带来愉悦!"
+          }
+        ],
+        [
+          {
+            "en": "Recently, chocolate lovers were heartbroken as scientists claimed that they can become extinct by 2050!",
+            "zh": "最近,巧克力爱好者们心碎了,因为科学家声称巧克力可能在2050年灭绝!"
+          }
+        ],
+        [
+          {
+            "en": "But hey, we have some happy news for you.",
+            "zh": "但是,我们有一些好消息要告诉你。"
+          },
+          {
+            "en": "Scientists can still help save chocolates from dying out!",
+            "zh": "科学家仍然可以帮助拯救巧克力免于消亡!"
+          }
+        ],
+        [
+          {
+            "en": "If you are not aware as to why scientists made the statement about the death of this wonderful thing, let us tell you the facts.",
+            "zh": "如果你不知道科学家为什么对这一美妙事物的消亡做出声明,让我们告诉你事实。"
+          },
+          {
+            "en": "Chocolate trees, whose seeds are used to make chocolate, grow in the tropical plant world and require very specific weather conditions to prosper.",
+            "zh": "巧克力树的种子被用来制作巧克力,它们生长在热带植物世界中,需要非常特定的天气条件才能繁荣生长。"
+          }
+        ],
+        [
+          {
+            "en": "Now, fifty percent of the world's cocoa(可可) beans come from two countries in West Africa: Côte d'Ivoire and Ghana.",
+            "zh": "现在,世界上百分之五十的可可豆来自西非的两个国家:科特迪瓦和加纳。"
+          },
+          {
+            "en": "Scientists believe that both of these countries will experience a 3.8°F temperature increase by 2050 due to global warming, endangering the cacao(可可树) farms in the rainforests.",
+            "zh": "科学家认为,由于全球变暖,到2050年这两个国家都将经历3.8华氏度的温度上升,危及雨林中的可可树种植园。"
+          },
+          {
+            "en": "These farms will then have to be shifted to cooler mountainous areas, which are the natural habitat of wildlife.",
+            "zh": "这些种植园将不得不转移到更凉爽的山区,而那里是野生动物的天然栖息地。"
+          },
+          {
+            "en": "This will lead to some tough decisions: whether to grow chocolate or save wildlife.",
+            "zh": "这将导致一些艰难的决定:是种植巧克力还是拯救野生动物。"
+          }
+        ],
+        [
+          {
+            "en": "Unfortunately, the crisis of global warming has already had a serious negative impact on cacao farms' yields, leading to the prices of chocolates skyrocketing.",
+            "zh": "不幸的是,全球变暖危机已经对可可种植园的产量产生了严重的负面影响,导致巧克力价格飙升。"
+          }
+        ],
+        [
+          {
+            "en": "Scientists, however, are trying to find a long-term and eco-friendly solution to this problem!",
+            "zh": "然而,科学家正在努力寻找一个长期且环保的解决方案来应对这个问题!"
+          },
+          {
+            "en": "They are trying to modify the species with a gene-editing technology, which will transform the seedlings into a species that survives even in a drier and warmer climate.",
+            "zh": "他们正在尝试用基因编辑技术改造物种,这将把幼苗转变为即使在更干燥和更温暖的气候中也能存活的物种。"
+          }
+        ],
+        [
+          {
+            "en": "According to a report by The Business Insider, in the University of California's new bio-sciences building, tiny green cacao seedlings are lined up in refrigerated greenhouses for a new experiment by using a technology called CRISPR.",
+            "zh": "根据The Business Insider的一份报告,在加利福尼亚大学的新生物科学大楼里,微小的绿色可可幼苗在冷藏温室中排列成行,用于一项使用CRISPR技术的新实验。"
+          },
+          {
+            "en": "By manipulating the DNA of plants, this technology is already being used across the world to make plants tougher and cheaper.",
+            "zh": "通过操纵植物的DNA,这项技术已经在世界各地被用来使植物更强壮、更便宜。"
+          },
+          {
+            "en": "Similarly, in this unconventional experiment, scientists will make tiny, precise changes to the DNA of the seedlings to make the cocoa crops survive in warmer and drier climates.",
+            "zh": "同样,在这项非常规实验中,科学家将对幼苗的DNA进行微小而精确的改变,以使可可作物在更温暖和更干燥的气候中存活。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What do people believe chocolates can do?",
+          "options": {
+            "A": "Cheer them up instantly.",
+            "B": "Create happy calories.",
+            "C": "Conceal emotional distress.",
+            "D": "Relieve them of heart trouble."
+          },
+          "answer": "A",
+          "stem_zh": "人们认为巧克力能起到什么作用？",
+          "options_zh": {
+            "A": "马上让他们振作起来。",
+            "B": "产生让人开心的热量。",
+            "C": "掩饰情绪上的痛苦。",
+            "D": "缓解他们的心脏问题。"
+          },
+          "evidence": [
+            3
+          ],
+          "explanation": "原文直接说，人们相信巧克力能让自己立刻开心起来。"
+        },
+        {
+          "no": 52,
+          "stem": "What was scientists' recent assertion about chocolates?",
+          "options": {
+            "A": "They could become a rare treat in the near future.",
+            "B": "They could calm people down a bit in times of crisis.",
+            "C": "They could prevent people from getting heartbroken.",
+            "D": "They could become unavailable in less than 30 years."
+          },
+          "answer": "D",
+          "stem_zh": "科学家最近对巧克力作出了什么判断？",
+          "options_zh": {
+            "A": "不久以后，它可能成为难得一吃的美食。",
+            "B": "遇到危机时，它或许能让人稍微冷静下来。",
+            "C": "它可以让人免受心碎之苦。",
+            "D": "不到 30 年，人们可能就吃不到巧克力了。"
+          },
+          "evidence": [
+            4
+          ],
+          "explanation": "文中援引科学家的说法，指出到 2050 年巧克力可能消失，对应选项所说的不到三十年就可能吃不到。"
+        },
+        {
+          "no": 53,
+          "stem": "What would happen if the cacao farms were shifted to cooler mountainous areas?",
+          "options": {
+            "A": "The natural habitat of wildlife there would be ruined.",
+            "B": "The cacao farmers would have a tough time to adapt.",
+            "C": "The rainforests would be shrinking dramatically.",
+            "D": "The quality of cocoa beans would suffer greatly."
+          },
+          "answer": "A",
+          "stem_zh": "如果把可可种植园迁到较凉爽的山区，会发生什么？",
+          "options_zh": {
+            "A": "当地野生动植物的自然栖息地会遭到破坏。",
+            "B": "可可种植户会很难适应。",
+            "C": "雨林面积会急剧缩小。",
+            "D": "可可豆的品质会大幅下降。"
+          },
+          "evidence": [
+            11,
+            12
+          ],
+          "explanation": "较凉爽的山区是野生动物的天然栖息地。原文把迁移可可种植园描述为生产巧克力与保护野生动物之间的两难，暗示迁移会破坏当地栖息地。"
+        },
+        {
+          "no": 54,
+          "stem": "What do we learn about the cacao farms in the crisis of global warming?",
+          "options": {
+            "A": "They try to seek help from gene-editing scientists.",
+            "B": "They decide to move to cooler mountainous areas.",
+            "C": "They have suffered a lot due to a decrease in produce.",
+            "D": "They have benefited by raising prices of cocoa beans."
+          },
+          "answer": "C",
+          "stem_zh": "关于全球变暖危机中的可可种植园，本文告诉我们什么？",
+          "options_zh": {
+            "A": "它们试图寻求基因编辑科学家的帮助。",
+            "B": "它们决定迁往较凉爽的山区。",
+            "C": "它们因产量下降而遭受重大损失。",
+            "D": "它们通过提高可可豆价格获益。"
+          },
+          "evidence": [
+            13
+          ],
+          "explanation": "原文指出，全球变暖已经使可可种植园减产，并推高巧克力价格。"
+        },
+        {
+          "no": 55,
+          "stem": "What are scientists trying to do in the University of California's new bio-sciences building?",
+          "options": {
+            "A": "Build rows of refrigerated greenhouses for research on cacao seedlings.",
+            "B": "Gene-edit cacao seedlings for them to withstand a drier, warmer climate.",
+            "C": "Produce chocolates with the latest gene-editing technology.",
+            "D": "Transplant the genes of tougher plants to cacao seedlings."
+          },
+          "answer": "B",
+          "stem_zh": "科学家们正在加州大学的新生物科学楼里尝试什么？",
+          "options_zh": {
+            "A": "建造一排排低温温室，用于研究可可幼苗。",
+            "B": "对可可幼苗进行基因编辑，让它们能适应更干燥、更温暖的气候。",
+            "C": "利用最新的基因编辑技术生产巧克力。",
+            "D": "把更耐受恶劣环境的植物基因移植到可可幼苗中。"
+          },
+          "evidence": [
+            15,
+            16,
+            18
+          ],
+          "explanation": "文中介绍的实验旨在通过基因编辑，让可可幼苗在更干燥、更温暖的气候中存活。"
+        }
+      ]
+    },
+    {
+      "id": "2024-12-3-careful1",
+      "set": 3,
+      "part": 1,
+      "title": "Who’s to blame when a self-driving car has an accident?",
+      "title_zh": "自动驾驶汽车发生事故，谁该负责？",
+      "paragraphs": [
+        [
+          {
+            "en": "Research in human-vehicle interaction has shown even systems designed to automate driving are far from being error-proof.",
+            "zh": "人机交互研究表明,即使是为自动驾驶设计的系统也远非万无一失。"
+          },
+          {
+            "en": "Recent evidence points to drivers' limited understanding of what these systems can and cannot do as a contributing factor to system misuse.",
+            "zh": "最近的证据表明,驾驶员对这些系统能做什么和不能做什么的理解有限,是导致系统误用的一个因素。"
+          }
+        ],
+        [
+          {
+            "en": "A recent study tackles the issue of over-trusting drivers and the resulting system misuse from a legal viewpoint.",
+            "zh": "最近的一项研究从法律角度探讨了驾驶员过度信任以及由此导致的系统误用问题。"
+          },
+          {
+            "en": "It looks at what the manufacturers of self-driving cars should legally do to ensure that drivers understand how to use the vehicles appropriately.",
+            "zh": "该研究审视了自动驾驶汽车制造商在法律上应采取什么措施,以确保驾驶员理解如何正确使用车辆。"
+          }
+        ],
+        [
+          {
+            "en": "One solution suggested in the study involves requiring buyers to sign end-user license agreements (EULAs), similar to the terms and conditions that require agreement when using new software products.",
+            "zh": "研究中提出的一个解决方案是要求购买者签署最终用户许可协议,类似于使用新软件产品时需要同意的条款和条件。"
+          },
+          {
+            "en": "But this is far from ideal.",
+            "zh": "但这远非理想。"
+          },
+          {
+            "en": "The agreement may not provide enough information to the driver, leading to confusion about the nature of the requests for agreement and their implications.",
+            "zh": "该协议可能无法向驾驶员提供足够的信息,导致对同意请求的性质及其含义产生混淆。"
+          }
+        ],
+        [
+          {
+            "en": "Further, most end users don't read EULAs.",
+            "zh": "此外,大多数最终用户不会阅读最终用户许可协议。"
+          },
+          {
+            "en": "A 2017 study shows 91 percent of people agree to them without reading.",
+            "zh": "2017年的一项研究显示,91%的人在未阅读的情况下就同意了这些协议。"
+          },
+          {
+            "en": "Among young people, 97 percent agree without reviewing the terms.",
+            "zh": "在年轻人中,97%的人在未审查条款的情况下就表示同意。"
+          }
+        ],
+        [
+          {
+            "en": "The issue is that, unlike using a smartphone app, operating a car has serious safety risks, whether the driver is human or software.",
+            "zh": "问题在于,与使用智能手机应用程序不同,操作汽车具有严重的安全风险,无论驾驶员是人类还是软件。"
+          },
+          {
+            "en": "And human drivers need to consent to take responsibility for the outcomes of the software and hardware.",
+            "zh": "而且人类驾驶员需要同意对软件和硬件的结果承担责任。"
+          }
+        ],
+        [
+          {
+            "en": "\"Warning fatigue\" and distracted driving are also causes for concern.",
+            "zh": "\"警告疲劳\"和分心驾驶也是令人担忧的原因。"
+          },
+          {
+            "en": "For example, a driver, annoyed after receiving continuous warnings, could decide to just ignore the message.",
+            "zh": "例如,驾驶员在持续收到警告后感到恼火,可能决定直接忽略这些信息。"
+          },
+          {
+            "en": "Or, if the message is presented while the vehicle is in motion, it could represent a distraction.",
+            "zh": "或者,如果信息在车辆行驶时呈现,它可能会造成分心。"
+          }
+        ],
+        [
+          {
+            "en": "Given these limitations and concerns, even if this mode of obtaining consent is to move forward, it likely won't fully protect automakers from their legal liability should the system malfunction(发生故障) or an accident occur.",
+            "zh": "鉴于这些局限性和担忧,即使这种获得同意的模式得以推进,它也可能无法在系统发生故障或事故发生时完全保护汽车制造商免受法律责任。"
+          }
+        ],
+        [
+          {
+            "en": "Driver training for self-driving vehicles can help ensure that drivers fully understand system capabilities and limitations.",
+            "zh": "针对自动驾驶车辆的驾驶员培训可以帮助确保驾驶员充分理解系统的能力和局限性。"
+          },
+          {
+            "en": "This needs to occur beyond the vehicle purchase.",
+            "zh": "这需要在车辆购买之外进行。"
+          },
+          {
+            "en": "Recent evidence shows even relying on the information provided by the seller is not going to answer many questions.",
+            "zh": "最近的证据表明,即使依赖销售商提供的信息也无法回答许多问题。"
+          }
+        ],
+        [
+          {
+            "en": "All of this considered, the road forward for self-driving cars is not going to be a smooth ride after all.",
+            "zh": "考虑到所有这些因素,自动驾驶汽车的前进道路毕竟不会一帆风顺。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What do we learn from research in human-vehicle interaction?",
+          "options": {
+            "A": "Automatic driving systems are by no means immune to errors.",
+            "B": "Driverless vehicles are likely to be misused by some people.",
+            "C": "Self-driving car manufacturers are not aware of the legal matters involved.",
+            "D": "There is a long way to go before humans can interact with driverless vehicles."
+          },
+          "answer": "A",
+          "stem_zh": "从人车交互研究中可以得知什么？",
+          "options_zh": {
+            "A": "自动驾驶系统绝非不会出错。",
+            "B": "有些人可能会不当使用无人驾驶车辆。",
+            "C": "自动驾驶汽车制造商没有意识到其中涉及的法律问题。",
+            "D": "人类要能与无人驾驶车辆互动，还有很长的路要走。"
+          },
+          "evidence": [
+            1
+          ],
+          "explanation": "人车交互研究指出，即使专为自动驾驶设计的系统也可能出错。"
+        },
+        {
+          "no": 47,
+          "stem": "What is the problem with requiring buyers to sign end-user license agreements?",
+          "options": {
+            "A": "End users, young and old alike, find the terms complex to interpret.",
+            "B": "Most end users sign them without bothering to read the terms.",
+            "C": "Many people are often confused by the wording of the terms.",
+            "D": "Most end users do not understand the terms after reading them through."
+          },
+          "answer": "B",
+          "stem_zh": "要求买家签署最终用户许可协议有什么问题？",
+          "options_zh": {
+            "A": "无论年长还是年轻，最终用户都觉得条款难以理解。",
+            "B": "多数最终用户懒得读条款就签了字。",
+            "C": "许多人常常被条款的措辞弄糊涂。",
+            "D": "多数最终用户即使通读一遍，也不理解条款。"
+          },
+          "evidence": [
+            8,
+            9
+          ],
+          "explanation": "大多数最终用户不读许可协议就表示同意。一项研究发现，有 91% 的人这样做。"
+        },
+        {
+          "no": 48,
+          "stem": "What would drivers do when they suffer from \"warning fatigue\"?",
+          "options": {
+            "A": "Waste no time keeping the car moving.",
+            "B": "Rest a while to avoid fatigue driving.",
+            "C": "Take no action despite repeated warnings.",
+            "D": "Take note of the message though fatigued."
+          },
+          "answer": "C",
+          "stem_zh": "司机出现“警报疲劳”时会怎么做？",
+          "options_zh": {
+            "A": "立刻让汽车继续行驶。",
+            "B": "休息一会儿，避免疲劳驾驶。",
+            "C": "即使收到反复警报，也不采取行动。",
+            "D": "虽然感到疲劳，仍留意警报信息。"
+          },
+          "evidence": [
+            13,
+            14
+          ],
+          "explanation": "反复收到警告可能使司机厌烦，进而选择忽略提示，不采取行动。"
+        },
+        {
+          "no": 49,
+          "stem": "What does the author think of continuing to ask buyers to sign end-user license agreements?",
+          "options": {
+            "A": "It will probably not guarantee the safety of drivers in case of accidents.",
+            "B": "It likely won't ensure that the automatic driving system functions properly.",
+            "C": "It likely won't fully protect automakers against accusations of deliberate cheating.",
+            "D": "It will probably not provide manufacturers adequate protection from legal responsibilities."
+          },
+          "answer": "D",
+          "stem_zh": "作者如何看待继续要求买家签署最终用户许可协议？",
+          "options_zh": {
+            "A": "事故发生时，这可能无法保障司机的安全。",
+            "B": "这很可能无法保证自动驾驶系统正常运行。",
+            "C": "这很可能无法让汽车制造商完全免受蓄意欺骗的指控。",
+            "D": "这可能无法让制造商充分免于承担法律责任。"
+          },
+          "evidence": [
+            16
+          ],
+          "explanation": "作者认为，即使继续采用签协议的方式，系统故障或发生事故时，制造商仍可能承担法律责任。"
+        },
+        {
+          "no": 50,
+          "stem": "What should be done to help drivers fully understand system capabilities and limitations?",
+          "options": {
+            "A": "Training them to be experts in vehicle automation.",
+            "B": "Familiarizing them with the systems through training.",
+            "C": "Broadening their knowledge of accident-prevention mechanisms.",
+            "D": "Facilitating their access to the information provided by the seller."
+          },
+          "answer": "B",
+          "stem_zh": "应如何帮助司机充分了解系统能做什么、有哪些局限？",
+          "options_zh": {
+            "A": "把他们培训成车辆自动化专家。",
+            "B": "通过培训让他们熟悉这些系统。",
+            "C": "扩充他们对事故预防机制的了解。",
+            "D": "让他们更容易获取卖方提供的信息。"
+          },
+          "evidence": [
+            17,
+            18
+          ],
+          "explanation": "原文建议开展自动驾驶车辆的驾驶员培训，帮助司机充分了解系统能力和局限，并指出培训应延伸到购车环节之外。"
+        }
+      ]
+    },
+    {
+      "id": "2024-12-3-careful2",
+      "set": 3,
+      "part": 2,
+      "title": "Decades of Hype Turned Protein Into a Superfood",
+      "title_zh": "几十年的炒作让蛋白质成了“超级食物”",
+      "paragraphs": [
+        [
+          {
+            "en": "Do you ever blend up a protein drink for breakfast, or grab a protein bar following an afternoon workout?",
+            "zh": "你是否曾在早餐时调制蛋白质饮料,或在下午锻炼后拿一根蛋白棒?"
+          },
+          {
+            "en": "If so, you are likely among the millions of people in search of more protein-rich diets.",
+            "zh": "如果是这样,你很可能是数百万寻求更多富含蛋白质饮食的人之一。"
+          },
+          {
+            "en": "Protein-enriched products are found everywhere.",
+            "zh": "富含蛋白质的产品随处可见。"
+          },
+          {
+            "en": "But contrary to all the publicity that everyone needs more protein, most Americans get twice as much as they need.",
+            "zh": "但与所有宣传每个人都需要更多蛋白质的说法相反,大多数美国人摄入的蛋白质是他们所需量的两倍。"
+          }
+        ],
+        [
+          {
+            "en": "Many of us living in the most developed countries are buying into a myth of protein deficiency created by food companies and self-identified health experts.",
+            "zh": "我们中许多生活在最发达国家的人正在接受由食品公司和自封的健康专家制造的蛋白质缺乏神话。"
+          },
+          {
+            "en": "Global retail sales of protein supplement products reached an astonishing US$18.9 billion in 2020.",
+            "zh": "2020年全球蛋白质补充剂产品的零售额达到了惊人的189亿美元。"
+          }
+        ],
+        [
+          {
+            "en": "But are we really in need of more protein?",
+            "zh": "但我们真的需要更多蛋白质吗?"
+          },
+          {
+            "en": "Physicians in the U.S. have never actually examined a patient with protein deficiency because simply by eating an adequate number of daily calories we are also most likely getting enough protein.",
+            "zh": "美国的医生实际上从未检查过蛋白质缺乏症患者,因为只要摄入足够的每日卡路里,我们很可能也在获得足够的蛋白质。"
+          }
+        ],
+        [
+          {
+            "en": "In fact, Americans currently consume almost twice the National Academy of Medicine's recommended daily intake of protein although the most desirable protein intake may vary depending on age and activity level.",
+            "zh": "事实上,美国人目前摄入的蛋白质几乎是美国国家医学院推荐每日摄入量的两倍,尽管最理想的蛋白质摄入量可能因年龄和活动水平而异。"
+          },
+          {
+            "en": "For example, if you're a dedicated athlete you might need to consume higher quantities of protein.",
+            "zh": "例如,如果你是一名专业运动员,你可能需要摄入更多蛋白质。"
+          },
+          {
+            "en": "Generally, though, a 140-pound person should not exceed 120 grams of protein per day, particularly because a high protein diet can strain kidney and liver function and increase risks of developing heart disease and cancer.",
+            "zh": "但通常情况下,一个140磅重的人每天摄入的蛋白质不应超过120克,特别是因为高蛋白饮食会给肾脏和肝脏功能带来压力,并增加患心脏病和癌症的风险。"
+          }
+        ],
+        [
+          {
+            "en": "While fats and sugar have taken the beating in turns since over a century ago, protein has managed to remain our red-hot favorite.",
+            "zh": "尽管自一个多世纪前以来脂肪和糖分轮流遭受抨击,但蛋白质一直是我们最受欢迎的营养素。"
+          },
+          {
+            "en": "In the 1970s through the 1990s, protein products remained visible but moved back somewhat with the dietary spotlight firmly fixed on low-calorie, low-fat, sugar-free snack foods and beverages following the publication of studies linking sugar and saturated(饱和的) fat consumption to heart disease.",
+            "zh": "在20世纪70年代到90年代,蛋白质产品依然可见,但随着研究发表将糖和饱和脂肪摄入与心脏病联系起来,饮食焦点牢牢锁定在低卡路里、低脂肪、无糖的零食和饮料上,蛋白质有所退居其次。"
+          },
+          {
+            "en": "Later research in 2003, however, suggested high-protein diets could aid in weight loss, and protein quickly regained its former nutrient-superstar status.",
+            "zh": "然而,2003年后来的研究表明高蛋白饮食可以帮助减肥,蛋白质迅速恢复了其以前的营养超级明星地位。"
+          }
+        ],
+        [
+          {
+            "en": "Now most people living in high-income nations are consuming enough protein.",
+            "zh": "现在大多数生活在高收入国家的人摄入了足够的蛋白质。"
+          },
+          {
+            "en": "When we replace meals with a protein bar or drink, we also risk missing out on the rich sources of antioxidants(抗氧化剂), vitamins and many other benefits of real food.",
+            "zh": "当我们用蛋白棒或饮料代替正餐时,我们也有可能错过真正食物中丰富的抗氧化剂、维生素和许多其他益处。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What do we learn about publicity over protein in America?",
+          "options": {
+            "A": "It has helped to create the myth of protein deficiency.",
+            "B": "It has helped Americans in search of protein-rich diets.",
+            "C": "It has raised a lot of health concerns among the public.",
+            "D": "It has been funded by food companies and health experts."
+          },
+          "answer": "A",
+          "stem_zh": "关于美国对蛋白质的宣传，本文告诉我们什么？",
+          "options_zh": {
+            "A": "它助长了人们关于蛋白质摄入不足的误解。",
+            "B": "它帮助美国人寻找富含蛋白质的饮食。",
+            "C": "它引发了公众对许多健康问题的担忧。",
+            "D": "它由食品企业和健康专家出资。"
+          },
+          "evidence": [
+            4,
+            5
+          ],
+          "explanation": "原文说，大多数美国人的摄入量已经达到所需量的约两倍，但企业和自称健康专家的人仍宣传需要更多蛋白质，助长了摄入不足的误解。"
+        },
+        {
+          "no": 52,
+          "stem": "Why have physicians in the U.S. never actually examined a patient with protein deficiency?",
+          "options": {
+            "A": "Americans can purchase many kinds of protein-rich foods everywhere.",
+            "B": "Americans can absorb the number of calories recommended by food experts.",
+            "C": "Americans can get sufficient protein just by eating adequate foods daily.",
+            "D": "Americans can rely on food supplements to prevent protein deficiency."
+          },
+          "answer": "C",
+          "stem_zh": "为什么美国的医生实际上从未接诊过蛋白质缺乏的患者？",
+          "options_zh": {
+            "A": "美国人到处都能买到各种富含蛋白质的食物。",
+            "B": "美国人能够摄取食物专家建议的热量。",
+            "C": "美国人只要每天吃够食物，就能摄入足够的蛋白质。",
+            "D": "美国人可以靠食品补充剂预防蛋白质缺乏。"
+          },
+          "evidence": [
+            8
+          ],
+          "explanation": "按文中的解释，一般只要每天摄入足够的热量，通常也会摄入足够的蛋白质。"
+        },
+        {
+          "no": 53,
+          "stem": "What should people take into consideration in deciding on the most preferable protein intake?",
+          "options": {
+            "A": "How healthy they are and what food they eat.",
+            "B": "How old they are and what activities they do.",
+            "C": "How much protein they consume and what their body weight is.",
+            "D": "How serious their protein deficiency is and what remedies they use."
+          },
+          "answer": "B",
+          "stem_zh": "人们在确定最适合自己的蛋白质摄入量时，应考虑什么？",
+          "options_zh": {
+            "A": "自己的健康状况和食物种类。",
+            "B": "自己的年龄和从事的活动。",
+            "C": "自己摄入多少蛋白质，以及自己的体重。",
+            "D": "自身蛋白质缺乏的严重程度，以及采用的补救办法。"
+          },
+          "evidence": [
+            9,
+            10
+          ],
+          "explanation": "适宜的蛋白质摄入量因年龄和活动水平而异。原文举例说，运动员可能需要摄入更多。"
+        },
+        {
+          "no": 54,
+          "stem": "What foods have been largely out of favor for more than a century?",
+          "options": {
+            "A": "Sugar-free snacks.",
+            "B": "Protein-rich foods.",
+            "C": "Both red and white meats.",
+            "D": "Sugary and fatty foods."
+          },
+          "answer": "D",
+          "stem_zh": "有哪些食物在一个多世纪以来大多不受欢迎？",
+          "options_zh": {
+            "A": "无糖零食。",
+            "B": "富含蛋白质的食物。",
+            "C": "红肉和白肉。",
+            "D": "含糖和高脂食物。"
+          },
+          "evidence": [
+            12,
+            13
+          ],
+          "explanation": "文章说，一百多年来脂肪和糖轮流受到批评，并以低脂、无糖食品一度成为焦点为例。"
+        },
+        {
+          "no": 55,
+          "stem": "What does the author imply people in developed countries should do to keep healthy?",
+          "options": {
+            "A": "Enjoy natural food.",
+            "B": "Eat vegetarian diets.",
+            "C": "Consume enough protein daily.",
+            "D": "Replace meals with protein bars."
+          },
+          "answer": "A",
+          "stem_zh": "作者暗示发达国家的人应该怎么做才能保持健康？",
+          "options_zh": {
+            "A": "吃天然食物。",
+            "B": "采用素食饮食。",
+            "C": "每天摄取足够的蛋白质。",
+            "D": "用蛋白棒代替正餐。"
+          },
+          "evidence": [
+            15,
+            16
+          ],
+          "explanation": "原文说，多数高收入国家居民已经摄入足够的蛋白质。与用蛋白棒或饮品代替正餐相比，常规食物还能提供抗氧化剂、维生素等营养。"
+        }
+      ]
+    },
+    {
+      "id": "2024-06-1-careful1",
+      "set": 1,
+      "part": 1,
+      "title": "Overcoming the Need to Please—Stop trying so hard to get others to like you, and start liking yourself",
+      "title_zh": "摆脱讨好他人的需要：别再拼命讨人喜欢，开始喜欢自己",
+      "paragraphs": [
+        [
+          {
+            "en": "Lao Zi once said, \"Care about what other people think and you will always be their prisoner.\"",
+            "zh": "老子曾说过：\"在意他人的看法,你就永远是他们的囚徒。\""
+          },
+          {
+            "en": "People-pleasing, or seeking self-worth through others' approval, is unproductive and an exhausting way to go through life.",
+            "zh": "讨好他人,或通过他人的认可来寻求自我价值,是低效的,也是一种令人精疲力竭的生活方式。"
+          },
+          {
+            "en": "Why do we allow what others think of us to have so much power over how we feel about ourselves?",
+            "zh": "为什么我们要让他人对我们的看法对我们的自我感觉拥有如此大的影响力?"
+          },
+          {
+            "en": "If it's true that you can't please all people all of the time, wouldn't it make sense to stop trying?",
+            "zh": "如果你不可能在所有时候取悦所有人是真的,那么停止尝试难道不是更合理吗?"
+          },
+          {
+            "en": "Unfortunately, sense often isn't driving our behavior.",
+            "zh": "不幸的是,理性往往并不能驱动我们的行为。"
+          }
+        ],
+        [
+          {
+            "en": "For social beings who desire love and belonging, wanting to be liked, and caring about the effect we have on others, is healthy and allows us to make connections.",
+            "zh": "对于渴望爱与归属感的社会性生物来说,想要被喜欢,以及在意我们对他人产生的影响,是健康的,并使我们能够建立联系。"
+          },
+          {
+            "en": "However, where we get into trouble is when our self-worth is dependent upon whether we win someone's approval or not.",
+            "zh": "然而,当我们的自我价值取决于我们是否赢得某人的认可时,我们就陷入了困境。"
+          }
+        ],
+        [
+          {
+            "en": "This need to be liked can be traced back to when we were children and were completely dependent on others to take care of us: Small children are not just learning how to walk and communicate, they are also trying to learn how the world works.",
+            "zh": "这种需要被喜欢的需求可以追溯到我们还是孩子的时候,那时我们完全依赖他人来照顾我们:年幼的孩子不仅在学习如何走路和交流,他们也在试图学习这个世界是如何运作的。"
+          },
+          {
+            "en": "We learn about who we are and what is expected of us based on interactions with others, so, to a four-year-old, if Mommy or Daddy doesn't like him or her, there is the danger that they will abandon them.",
+            "zh": "我们通过与他人的互动来了解自己是谁以及别人对我们的期望,所以,对一个四岁的孩子来说,如果妈妈或爸爸不喜欢他或她,就存在他们会抛弃自己的危险。"
+          },
+          {
+            "en": "We need to understand that when we desperately want someone to approve of us, it's being driven by that little kid part of us that is still terrified of abandonment.",
+            "zh": "我们需要明白,当我们迫切希望某人认可我们时,驱动这种渴望的是我们内心那个仍然害怕被抛弃的孩子的部分。"
+          }
+        ],
+        [
+          {
+            "en": "As you become more capable of providing yourself with the approval you seek, your need for external validation will start to vanish, leaving you stronger, more confident, and yes, happier in your life.",
+            "zh": "当你变得更有能力为自己提供你所寻求的认可时,你对外部认可的需求将开始消失,让你在生活中变得更强大、更自信,是的,也更快乐。"
+          }
+        ],
+        [
+          {
+            "en": "Imagine how much time we lose each moment we restrain our authentic selves in an effort to be liked.",
+            "zh": "想象一下,我们为了被喜欢而克制真实的自己,每时每刻浪费了多少时间。"
+          },
+          {
+            "en": "If we base our worth on the opinions of others, we cheat ourselves of the power to shape our experiences and embrace life not only for others but also for ourselves, because ultimately, there is no difference.",
+            "zh": "如果我们将自己的价值建立在他人的看法之上,我们就剥夺了自己塑造经历和拥抱生活的力量,不仅为了他人,也为了我们自己,因为归根结底,两者并无区别。"
+          },
+          {
+            "en": "So embrace the cliché(老话) and love yourself as it's highly doubtful that you'll regret it.",
+            "zh": "所以拥抱这句老话,爱你自己,因为你极不可能会为此后悔。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What can we conclude from Lao Zi's quotation?",
+          "options": {
+            "A": "We should see through other people's attempt to make a prisoner of us.",
+            "B": "We can never really please other people even if we try as hard as we can.",
+            "C": "We can never be truly free if taking to heart others' opinion of us.",
+            "D": "We should care about other people's view as much as they care about our own."
+          },
+          "answer": "C",
+          "stem_zh": "从老子的这句话可以得出什么结论？",
+          "options_zh": {
+            "A": "我们应该看穿别人想要束缚我们的企图。",
+            "B": "即使尽最大努力，我们也无法真正讨好别人。",
+            "C": "如果把别人的评价放在心上，我们就永远无法真正自由。",
+            "D": "别人有多在意我们的看法，我们也应该同样在意他们的看法。"
+          },
+          "evidence": [
+            1
+          ],
+          "explanation": "老子的引语把一味在意别人评价的人比作囚徒，意思是把别人的看法看得过重会束缚自己。"
+        },
+        {
+          "no": 47,
+          "stem": "What will happen if we base our self-worth on other people's approval?",
+          "options": {
+            "A": "Our desire to be loved will be fulfilled.",
+            "B": "Our life will be unfruitful and exhausting.",
+            "C": "Our identity as social beings will be affected.",
+            "D": "Our sense of self will be sharpened and enhanced."
+          },
+          "answer": "B",
+          "stem_zh": "如果把自我价值建立在别人的认可上，会发生什么？",
+          "options_zh": {
+            "A": "我们渴望被爱的愿望会得到满足。",
+            "B": "我们的生活会毫无收获，让人筋疲力尽。",
+            "C": "我们作为社会人的身份认同会受到影响。",
+            "D": "我们的自我意识会变得更敏锐、更强烈。"
+          },
+          "evidence": [
+            2
+          ],
+          "explanation": "原文把依靠他人认可来获得自我价值视作讨好他人，并指出这种生活方式既徒劳又让人疲惫。"
+        },
+        {
+          "no": 48,
+          "stem": "What may account for our need to be liked or approved of?",
+          "options": {
+            "A": "Our desperate longing for interactions with others.",
+            "B": "Our understanding of the workings of the world.",
+            "C": "Our knowledge about the pain of abandonment.",
+            "D": "Our early childhood fear of being deserted."
+          },
+          "answer": "D",
+          "stem_zh": "我们为什么渴望被喜欢或认可？",
+          "options_zh": {
+            "A": "我们极其渴望与他人交往。",
+            "B": "我们了解这个世界是如何运转的。",
+            "C": "我们知道被抛弃有多痛苦。",
+            "D": "我们在童年早期害怕被抛弃。"
+          },
+          "evidence": [
+            8,
+            9,
+            10
+          ],
+          "explanation": "年幼的孩子依赖照料者，容易把不被喜欢理解成可能被抛弃。作者认为，童年时的这种恐惧会驱使人在长大后寻求认可。"
+        },
+        {
+          "no": 49,
+          "stem": "What can we do when we become better able to provide ourselves with the desired approval?",
+          "options": {
+            "A": "Enjoy a happier life.",
+            "B": "Exercise self-restraint.",
+            "C": "Receive more external validation.",
+            "D": "Strengthen our power of imagination."
+          },
+          "answer": "A",
+          "stem_zh": "当我们更能给自己所渴望的认可时，我们就能做到什么？",
+          "options_zh": {
+            "A": "过上更快乐的生活。",
+            "B": "克制自己。",
+            "C": "获得更多外界的肯定。",
+            "D": "增强自己的想象力。"
+          },
+          "evidence": [
+            11
+          ],
+          "explanation": "原文指出，更能认可自己后，人对外界肯定的依赖会减少，生活也会更自信、更快乐。"
+        },
+        {
+          "no": 50,
+          "stem": "What does the author advise us to do in the last paragraph?",
+          "options": {
+            "A": "Embrace life for ourselves and for others.",
+            "B": "Base our worth on others' opinions.",
+            "C": "See our experiences as assets.",
+            "D": "Love ourselves as we are."
+          },
+          "answer": "D",
+          "stem_zh": "作者在最后一段建议我们怎么做？",
+          "options_zh": {
+            "A": "为了自己和他人积极拥抱生活。",
+            "B": "以他人的评价衡量自己的价值。",
+            "C": "把我们的经历视为财富。",
+            "D": "爱真实的自己。"
+          },
+          "evidence": [
+            12,
+            14
+          ],
+          "explanation": "结尾先谈到为了讨好别人而压抑真实自我的代价，最后直接劝读者爱自己。"
+        }
+      ]
+    },
+    {
+      "id": "2024-06-1-careful2",
+      "set": 1,
+      "part": 2,
+      "title": "Some people have said aging is more a",
+      "title_zh": "有人说，衰老更像是逐渐变得健忘，而非迈向智慧的旅程",
+      "paragraphs": [
+        [
+          {
+            "en": "Some people have said aging is more a slide into forgetfulness than a journey towards wisdom.",
+            "zh": "有人说衰老更像是滑向健忘，而非通往智慧的旅程。"
+          },
+          {
+            "en": "However, a growing body of research suggests that late-in-life learning is possible.",
+            "zh": "然而，越来越多的研究表明，晚年学习是可能的。"
+          },
+          {
+            "en": "In reality, education does an aging brain good.",
+            "zh": "实际上，教育对衰老的大脑有益。"
+          }
+        ],
+        [
+          {
+            "en": "Throughout life, people's brains constantly renovate themselves.",
+            "zh": "人的大脑在一生中不断自我更新。"
+          },
+          {
+            "en": "In the late 1960s, British brain scientist Geoffrey Raisman spied growth in damaged brain regions of rats through an electron microscope; their brains were forging new connections.",
+            "zh": "20世纪60年代末，英国脑科学家Geoffrey Raisman通过电子显微镜观察到大鼠受损脑区的生长；它们的大脑正在建立新的连接。"
+          },
+          {
+            "en": "This meant brains may change every time a person learns something new.",
+            "zh": "这意味着每当一个人学习新事物时，大脑都可能发生变化。"
+          }
+        ],
+        [
+          {
+            "en": "Of course, that doesn't mean the brain isn't affected by the effects of time.",
+            "zh": "当然，这并不意味着大脑不受时间影响。"
+          },
+          {
+            "en": "Just as height usually declines over the years, so does brain volume: Humans lose about 4 percent every decade starting in their 40s.",
+            "zh": "正如身高通常会随着岁月流逝而下降，脑容量也是如此：人类从40多岁开始每十年减少约4%。"
+          },
+          {
+            "en": "But that reduction doesn't necessarily make people think slower; as long as we are alive and functioning, we can alter our brains with new information and experiences.",
+            "zh": "但这种减少并不一定会使人思考变慢；只要我们活着并保持功能正常，我们就能用新信息和新经历改变大脑。"
+          }
+        ],
+        [
+          {
+            "en": "In fact, scientists now suspect accumulating novel experiences, facts, and skills can keep people's minds more flexible.",
+            "zh": "事实上，科学家现在认为积累新颖的经历、事实和技能可以使人的思维更加灵活。"
+          },
+          {
+            "en": "New pathways can strengthen our ever-changing mental structure, even as the brain shrinks.",
+            "zh": "即使在大脑萎缩的情况下，新的神经通路也能强化我们不断变化的心理结构。"
+          },
+          {
+            "en": "Conventional fixes like word puzzles and brain-training apps can contribute to mental durability.",
+            "zh": "像字谜和脑力训练应用程序这样的传统方法可以增强心理耐久性。"
+          },
+          {
+            "en": "Even something as simple as taking a different route to the grocery store or going somewhere new on vacation can keep the brain healthy.",
+            "zh": "甚至像去杂货店走不同的路线或度假时去新地方这样简单的事情也能保持大脑健康。"
+          }
+        ],
+        [
+          {
+            "en": "A desire for new life challenges can further boost brainpower.",
+            "zh": "对新生活挑战的渴望可以进一步增强脑力。"
+          },
+          {
+            "en": "Research about aging adults who take on new enterprises shows improved function and memory as well as a reduced risk of mental disease.",
+            "zh": "关于接受新事业的老年人的研究显示，他们的功能和记忆力得到改善，患精神疾病的风险也有所降低。"
+          },
+          {
+            "en": "Openness—a characteristic defined by curiosity and a desire for knowledge—may also help folks pass brain tests.",
+            "zh": "开放性——一种以好奇心和求知欲为特征的特质——也可能帮助人们通过大脑测试。"
+          }
+        ],
+        [
+          {
+            "en": "Some folks are born with this take-in-the-world attitude, but those who aren't as genetically gifted aren't necessarily out of luck.",
+            "zh": "有些人天生就有这种接纳世界的态度，但那些在基因上不那么幸运的人也不一定就没有希望。"
+          },
+          {
+            "en": "While genes can encourage an interest in doing new things, a 2012 study in the journal Psychology and Aging found completing reasoning tasks like puzzles and number games can enhance that desire for novel experiences, which can, in turn, refresh the brain.",
+            "zh": "虽然基因可以激发对做新事物的兴趣，但2012年发表在《心理学与衰老》杂志上的一项研究发现，完成像谜题和数字游戏这样的推理任务可以增强对新颖经历的渴望，而这反过来又能刷新大脑。"
+          }
+        ],
+        [
+          {
+            "en": "That's why brain scientist Richard Kennedy says \"It's not that old dogs can't learn new tricks.",
+            "zh": "这就是为什么脑科学家理查德·肯尼迪说：“问题不在于老狗学不会新把戏。"
+          },
+          {
+            "en": "It's that maybe old dogs don't realize why they should.\"",
+            "zh": "也许是老狗没意识到自己为什么要学。”"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What do some people think of aging adults?",
+          "options": {
+            "A": "Their wisdom grows as time goes by.",
+            "B": "Their memory gradually deteriorates.",
+            "C": "They can benefit from late-in-life learning.",
+            "D": "They are likely to have mental health issues."
+          },
+          "answer": "B",
+          "stem_zh": "有些人如何看待逐渐老去的人？",
+          "options_zh": {
+            "A": "他们的智慧会随时间增长。",
+            "B": "他们的记忆力会逐渐衰退。",
+            "C": "他们能从晚年的学习中获益。",
+            "D": "他们容易出现心理健康问题。"
+          },
+          "evidence": [
+            1
+          ],
+          "explanation": "开头引述了有些人的看法：随着年龄增长，人会变得越来越健忘。"
+        },
+        {
+          "no": 52,
+          "stem": "What can we conclude from Geoffrey Raisman's finding?",
+          "options": {
+            "A": "Brain damage seriously hinders one's learning.",
+            "B": "Brain power weakens slower than we imagine.",
+            "C": "Brains can refresh and improve with learning.",
+            "D": "Brains forge connections under new conditions."
+          },
+          "answer": "C",
+          "stem_zh": "从杰弗里·雷斯曼的发现中可以得出什么结论？",
+          "options_zh": {
+            "A": "脑损伤会严重妨碍学习。",
+            "B": "脑力衰退的速度比我们想象的慢。",
+            "C": "大脑可以通过学习得到更新和改善。",
+            "D": "大脑能在新条件下建立新的连接。"
+          },
+          "evidence": [
+            5,
+            6
+          ],
+          "explanation": "雷斯曼观察到受损的鼠脑能够建立新连接。文章据此推断，学习新事物也可能促使大脑更新。"
+        },
+        {
+          "no": 53,
+          "stem": "What is one thing that helps maintain the health of our brain even as it shrinks?",
+          "options": {
+            "A": "Doing daily routines by conventional means.",
+            "B": "Avoiding worrying about our mental durability.",
+            "C": "Imitating old dogs' way of learning new tricks.",
+            "D": "Approaching everyday tasks in novel ways."
+          },
+          "answer": "D",
+          "stem_zh": "即使大脑在萎缩，哪一种做法仍有助于维持大脑健康？",
+          "options_zh": {
+            "A": "用惯常的方式处理日常事务。",
+            "B": "避免担心自己的脑力能维持多久。",
+            "C": "模仿老狗学新把戏的方式。",
+            "D": "用新方法处理日常事务。"
+          },
+          "evidence": [
+            11,
+            13
+          ],
+          "explanation": "即使脑容量缩小，新的神经通路依然有帮助。文章举例说，去杂货店时换条路线这类日常变化也能帮助保持大脑健康。"
+        },
+        {
+          "no": 54,
+          "stem": "What does the author say can contribute to the improvement of brain function?",
+          "options": {
+            "A": "Being curious and desiring knowledge.",
+            "B": "Being eager to pass brain tests at an old age.",
+            "C": "Rising to life's challenges and avoiding risks.",
+            "D": "Boosting immunity to serious mental diseases."
+          },
+          "answer": "A",
+          "stem_zh": "作者认为，什么有助于改善大脑功能？",
+          "options_zh": {
+            "A": "保持好奇和求知欲。",
+            "B": "年纪大了仍渴望通过脑力测试。",
+            "C": "迎接生活中的挑战并避开风险。",
+            "D": "增强对严重精神疾病的抵抗力。"
+          },
+          "evidence": [
+            16
+          ],
+          "explanation": "文章把好奇心和求知欲视为开放性的表现，并指出这种特质有助于人们在脑力测试中表现得更好。"
+        },
+        {
+          "no": 55,
+          "stem": "What is the finding of the 2012 study in the journal Psychology and Aging?",
+          "options": {
+            "A": "Wishing to solve puzzles enhances one's reasoning power.",
+            "B": "Playing number games unexpectedly stimulates one's memory.",
+            "C": "Desiring new experiences can help to renovate the brain.",
+            "D": "Learning new tricks should not be confined to old dogs only."
+          },
+          "answer": "C",
+          "stem_zh": "《心理学与衰老》期刊刊载的那项 2012 年研究有什么发现？",
+          "options_zh": {
+            "A": "想解谜题的愿望能增强推理能力。",
+            "B": "玩数字游戏会出人意料地刺激记忆力。",
+            "C": "渴望新的体验有助于让大脑焕发活力。",
+            "D": "学习新把戏的对象不应只限于老狗。"
+          },
+          "evidence": [
+            18
+          ],
+          "explanation": "研究发现，解谜和数字游戏等推理任务可以增强人对新体验的渴望，而这种渴望又能让大脑保持活力。"
+        }
+      ]
+    },
+    {
+      "id": "2024-06-2-careful1",
+      "set": 2,
+      "part": 1,
+      "title": "The Key To Success: How To Improve Your Willpower",
+      "title_zh": "成功的关键：如何增强你的意志力",
+      "paragraphs": [
+        [
+          {
+            "en": "People often wonder why some entrepreneurs have greater success than others.",
+            "zh": "人们常常想知道为什么有些企业家比其他人更成功。"
+          },
+          {
+            "en": "Is it habits, connections, luck, work ethic or any other behavior?",
+            "zh": "是习惯、人脉、运气、工作态度还是其他任何行为？"
+          },
+          {
+            "en": "I believe the key to success is willpower.",
+            "zh": "我相信成功的关键是意志力。"
+          }
+        ],
+        [
+          {
+            "en": "Willpower is the ability to control yourself.",
+            "zh": "意志力是控制自己的能力。"
+          },
+          {
+            "en": "It is a strong determination that allows you to do something difficult.",
+            "zh": "它是一种强大的决心，让你能够做困难的事情。"
+          },
+          {
+            "en": "It is a behavior we are born with more than one we learn; however, it is possible to not only learn it, but also strengthen it with constant exercise.",
+            "zh": "它是一种我们与生俱来的行为，而不是后天学习的；然而,不仅可以学习它，还可以通过持续的锻炼来增强它。"
+          },
+          {
+            "en": "Willpower is just like a muscle; to keep it strong you need to constantly exercise it.",
+            "zh": "意志力就像肌肉一样；要保持它的强大，你需要不断地锻炼它。"
+          }
+        ],
+        [
+          {
+            "en": "People with a great amount of willpower have the discipline to develop positive, successful habits.",
+            "zh": "拥有大量意志力的人有纪律去培养积极的、成功的习惯。"
+          },
+          {
+            "en": "Even with an incredible amount of talent, without the discipline and motivation to create positive habits, it can be difficult to achieve success.",
+            "zh": "即使拥有非凡的才能，如果没有纪律和动力来养成积极的习惯，也很难取得成功。"
+          }
+        ],
+        [
+          {
+            "en": "Willpower and habits go hand in hand.",
+            "zh": "意志力和习惯密不可分。"
+          },
+          {
+            "en": "It is critical to create good habits and take the actions necessary to stick to those habits day in and day out for greater success.",
+            "zh": "培养良好的习惯并采取必要的行动日复一日地坚持这些习惯对于取得更大成功至关重要。"
+          },
+          {
+            "en": "Almost half of our daily actions are part of our habits and not decisions, so once the correct habits are in place, you will automatically perform those tasks on a day-to-day basis.",
+            "zh": "我们日常行为中几乎一半是习惯的一部分而不是决定，所以一旦正确的习惯到位，你就会在日常基础上自动执行这些任务。"
+          }
+        ],
+        [
+          {
+            "en": "The best way to create and stick to a habit is to have strong motivation.",
+            "zh": "养成并坚持一个习惯的最好方法是拥有强大的动力。"
+          },
+          {
+            "en": "It's easier to change your habits to lose weight if you have a health issue and you want to be around longer for your kids, or if your business is something you're passionate about.",
+            "zh": "如果你有健康问题并且想为了孩子活得更久，或者你的事业是你热爱的东西，那么改变习惯来减肥就会更容易。"
+          },
+          {
+            "en": "Having a valuable outcome associated with a habit will help you stick to that habit permanently.",
+            "zh": "将有价值的结果与习惯联系起来将帮助你永久地坚持这个习惯。"
+          }
+        ],
+        [
+          {
+            "en": "The art of self-control is one that most successful individuals have mastered.",
+            "zh": "自我控制的艺术是大多数成功人士已经掌握的。"
+          },
+          {
+            "en": "Self-control enables you to avoid behaviors that don't contribute to your success and adopt those that do.",
+            "zh": "自我控制使你能够避免那些无助于你成功的行为，并采纳那些有助于成功的行为。"
+          }
+        ],
+        [
+          {
+            "en": "Because there is a delayed satisfaction associated with self-control, it can be easy to get off track.",
+            "zh": "因为自我控制伴随着延迟满足，所以很容易偏离轨道。"
+          },
+          {
+            "en": "However, if you work on sticking to those small positive habits one day at a time, it becomes easier to stay strong and achieve that delayed reward.",
+            "zh": "然而，如果你每天坚持那些小的积极习惯，就会更容易保持坚强并获得那种延迟的回报。"
+          },
+          {
+            "en": "Once a reward is achieved, it is much easier to continue sticking to your habits.",
+            "zh": "一旦获得回报，继续坚持你的习惯就会容易得多。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What does the author say we need to do to strengthen our willpower?",
+          "options": {
+            "A": "Keep it under control.",
+            "B": "Apply it continuously.",
+            "C": "Learn from entrepreneurs.",
+            "D": "Aim at success determinedly."
+          },
+          "answer": "B",
+          "stem_zh": "作者认为，要增强意志力，我们需要做什么？",
+          "options_zh": {
+            "A": "把意志力控制好。",
+            "B": "持续运用意志力。",
+            "C": "向创业者学习。",
+            "D": "下定决心追求成功。"
+          },
+          "evidence": [
+            6,
+            7
+          ],
+          "explanation": "作者把意志力比作肌肉，认为持续运用和锻炼意志力可以使它变强。"
+        },
+        {
+          "no": 47,
+          "stem": "How are almost half of our daily actions performed according to the passage?",
+          "options": {
+            "A": "Out of habit.",
+            "B": "With determination.",
+            "C": "Like muscle building.",
+            "D": "By self-discipline."
+          },
+          "answer": "A",
+          "stem_zh": "根据本文，我们日常近一半的行为是怎样完成的？",
+          "options_zh": {
+            "A": "出于习惯。",
+            "B": "靠下定决心。",
+            "C": "像锻炼肌肉一样。",
+            "D": "靠自律。"
+          },
+          "evidence": [
+            12
+          ],
+          "explanation": "文中指出，日常近一半的行为由习惯驱动，习惯一旦形成，相应的行为便会自然发生。"
+        },
+        {
+          "no": 48,
+          "stem": "What will help people stick to doing something constructive automatically?",
+          "options": {
+            "A": "Practising it on a day-to-day basis.",
+            "B": "Associating it with improving health.",
+            "C": "Possessing a reasonable amount of talent.",
+            "D": "Foreseeing the desired outcome it will yield."
+          },
+          "answer": "D",
+          "stem_zh": "什么能帮助人们自然而然地坚持做有益的事？",
+          "options_zh": {
+            "A": "每天都练习做这件事。",
+            "B": "把它和改善健康联系起来。",
+            "C": "具备一定的天赋。",
+            "D": "预见它将带来的理想结果。"
+          },
+          "evidence": [
+            13,
+            15
+          ],
+          "explanation": "把好习惯同自己看重的结果联系起来，可以形成更强的动力，帮助人长久坚持。"
+        },
+        {
+          "no": 49,
+          "stem": "How does the art of self-control help us succeed?",
+          "options": {
+            "A": "By allowing us to remain clear-headed permanently.",
+            "B": "By enabling us to alter our behaviors constantly.",
+            "C": "By enabling us to take positive actions",
+            "D": "By allowing us to avoid taking risks."
+          },
+          "answer": "C",
+          "stem_zh": "自我控制的艺术如何帮助我们取得成功？",
+          "options_zh": {
+            "A": "使我们能始终保持头脑清醒。",
+            "B": "使我们能不断改变自己的行为。",
+            "C": "使我们能采取积极行动。",
+            "D": "使我们能避免冒险。"
+          },
+          "evidence": [
+            17
+          ],
+          "explanation": "自我控制能帮助人采取有助于成功的行为，并避免那些对目标无益的行为。"
+        },
+        {
+          "no": 50,
+          "stem": "Why can it be difficult for us to maintain self-control?",
+          "options": {
+            "A": "Most of us are not in the habit of exercising self-control.",
+            "B": "We may not get immediate rewards from self-control.",
+            "C": "Self-control tends to be associated with pains.",
+            "D": "Self-control only brings about small benefits."
+          },
+          "answer": "B",
+          "stem_zh": "为什么我们可能很难一直保持自我控制？",
+          "options_zh": {
+            "A": "我们大多数人没有自我克制的习惯。",
+            "B": "自我控制可能不会立刻带来回报。",
+            "C": "自我控制往往伴随着痛苦。",
+            "D": "自我控制只会带来小小的好处。"
+          },
+          "evidence": [
+            18,
+            19
+          ],
+          "explanation": "自我控制带来的满足和回报往往要等一段时间才出现，因此人容易半途偏离目标。"
+        }
+      ]
+    },
+    {
+      "id": "2024-06-2-careful2",
+      "set": 2,
+      "part": 2,
+      "title": "Who pays for science?",
+      "title_zh": "谁为科学研究出资？",
+      "paragraphs": [
+        [
+          {
+            "en": "Today, most scientific research is funded by government grants, companies doing research and development, and non-profit foundations.",
+            "zh": "今天,大多数科学研究由政府拨款、从事研发的公司以及非营利基金会资助。"
+          },
+          {
+            "en": "As a society, we reap the rewards from this science, but we also help pay for it.",
+            "zh": "作为一个社会,我们从这些科学研究中获益,但我们也帮助支付其费用。"
+          },
+          {
+            "en": "You indirectly support science through taxes you pay, products and services you purchase, and donations you make.",
+            "zh": "你通过缴纳的税款、购买的产品和服务以及所做的捐赠间接支持科学研究。"
+          }
+        ],
+        [
+          {
+            "en": "Funding for science has changed with the times.",
+            "zh": "科学研究的资助随着时代而改变。"
+          },
+          {
+            "en": "Historically, science has been largely supported through private patronage(资助), church sponsorship, or simply paying for the research yourself.",
+            "zh": "历史上,科学研究主要通过私人资助、教会赞助或研究者自掏腰包来支持。"
+          },
+          {
+            "en": "Today, researchers are likely to be funded by a mix of grants from various government agencies, institutions, and foundations.",
+            "zh": "今天,研究人员很可能从各个政府机构、机构和基金会获得的各种拨款中得到资助。"
+          },
+          {
+            "en": "Other research is funded by private companies.",
+            "zh": "其他研究则由私人公司资助。"
+          },
+          {
+            "en": "Such corporate sponsorship is widespread in some fields.",
+            "zh": "这种企业赞助在某些领域非常普遍。"
+          },
+          {
+            "en": "Almost 75% of U.S. clinical trials in medicine are paid for by private companies.",
+            "zh": "美国近75%的医学临床试验由私人公司支付费用。"
+          },
+          {
+            "en": "And, of course, some researchers today still fund small-scale studies out of their own pockets.",
+            "zh": "当然,今天一些研究人员仍然自掏腰包资助小规模研究。"
+          },
+          {
+            "en": "Most of us can't afford to do nuclear research as a private hobby, but birdwatchers, rock collectors, and others can do real research on a limited budget.",
+            "zh": "我们大多数人无法承担将核研究作为私人爱好,但观鸟者、岩石收集者和其他人可以用有限的预算进行真正的研究。"
+          }
+        ],
+        [
+          {
+            "en": "In a perfect world, money wouldn't matter—all scientific studies would be completely objective.",
+            "zh": "在一个完美的世界里,金钱并不重要——所有科学研究都将是完全客观的。"
+          },
+          {
+            "en": "But in the real world, funding may introduce biases.",
+            "zh": "但在现实世界中,资助可能会引入偏见。"
+          },
+          {
+            "en": "Drug research sponsored by the pharmaceutical(制药的) industry is more likely to end up favoring the drug under consideration than studies sponsored by government grants or charitable organizations.",
+            "zh": "由制药行业赞助的药物研究比由政府拨款或慈善组织赞助的研究更有可能最终倾向于所考察的药物。"
+          },
+          {
+            "en": "Similarly, nutrition research sponsored by the food industry is more likely to end up favoring the food under consideration than independently funded research.",
+            "zh": "同样,由食品行业赞助的营养研究比独立资助的研究更有可能最终倾向于所考察的食品。"
+          }
+        ],
+        [
+          {
+            "en": "So what should we make of all this?",
+            "zh": "那么我们应该如何看待这一切?"
+          },
+          {
+            "en": "Should we ignore any research funded by companies or special interest groups?",
+            "zh": "我们应该忽略任何由公司或特殊利益团体资助的研究吗?"
+          },
+          {
+            "en": "Certainly not.",
+            "zh": "当然不应该。"
+          },
+          {
+            "en": "These groups provide invaluable funding for scientific research.",
+            "zh": "这些团体为科学研究提供了宝贵的资助。"
+          },
+          {
+            "en": "Furthermore, science has many safeguards in place to catch instances of bias that affect research outcomes.",
+            "zh": "此外,科学有许多保障措施来捕捉影响研究结果的偏见实例。"
+          },
+          {
+            "en": "Ultimately, misleading results will be corrected as science proceeds; however, this process takes time.",
+            "zh": "最终,随着科学的进展,误导性的结果将被纠正;然而,这个过程需要时间。"
+          }
+        ],
+        [
+          {
+            "en": "Meanwhile, it pays to examine studies funded by industry or special interest groups with extra care.",
+            "zh": "同时,对由行业或特殊利益团体资助的研究进行额外仔细的审查是值得的。"
+          },
+          {
+            "en": "Are the results consistent with other independently funded studies?",
+            "zh": "这些结果是否与其他独立资助的研究一致?"
+          },
+          {
+            "en": "What do other scientists have to say about this research?",
+            "zh": "其他科学家对这项研究有何看法?"
+          },
+          {
+            "en": "A little examination can go a long way towards identifying bias associated with the funding source.",
+            "zh": "稍加审查就能在很大程度上识别与资助来源相关的偏见。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What does the passage mainly discuss regarding scientific research?",
+          "options": {
+            "A": "Its foundation.",
+            "B": "Its rewards.",
+            "C": "Its prospect.",
+            "D": "Its funding."
+          },
+          "answer": "D",
+          "stem_zh": "本文主要讨论了科学研究的哪个方面？",
+          "options_zh": {
+            "A": "它的基础。",
+            "B": "它的回报。",
+            "C": "它的前景。",
+            "D": "它的经费来源。"
+          },
+          "evidence": [
+            1,
+            4,
+            13,
+            22
+          ],
+          "explanation": "文章介绍科研经费的来源及其变化，随后讨论资助方可能带来的偏差，以及如何审慎看待相关研究。"
+        },
+        {
+          "no": 52,
+          "stem": "What do we learn from the passage about researchers like birdwatchers and rock collectors?",
+          "options": {
+            "A": "They have little access to government funding.",
+            "B": "They can do research with limited resources.",
+            "C": "They can do amateur work in their own fields.",
+            "D": "They have no means for large-scale research."
+          },
+          "answer": "B",
+          "stem_zh": "关于观鸟者和岩石收藏者这类研究者，本文告诉我们什么？",
+          "options_zh": {
+            "A": "他们很难获得政府经费。",
+            "B": "他们能用有限的资源做研究。",
+            "C": "他们能在自己的领域开展业余研究。",
+            "D": "他们没有条件开展大规模研究。"
+          },
+          "evidence": [
+            10,
+            11
+          ],
+          "explanation": "文章以观鸟者和岩石收藏者为例，说明预算有限也能开展真正的研究。"
+        },
+        {
+          "no": 53,
+          "stem": "What would scientific studies look like in a perfect world according to the author?",
+          "options": {
+            "A": "They would be totally unbiased.",
+            "B": "They would be independently funded.",
+            "C": "They would be responsibly conducted.",
+            "D": "They would be strictly supervised"
+          },
+          "answer": "A",
+          "stem_zh": "作者认为，在理想世界中，科学研究会是什么样的？",
+          "options_zh": {
+            "A": "完全没有偏见。",
+            "B": "经费来源独立。",
+            "C": "研究以负责任的方式开展。",
+            "D": "研究受到严格监督。"
+          },
+          "evidence": [
+            12
+          ],
+          "explanation": "作者说，在理想世界里，资金来源不会影响研究，所有科学研究都能完全保持客观。"
+        },
+        {
+          "no": 54,
+          "stem": "What does the author say about companies and special interest groups?",
+          "options": {
+            "A": "They try hard to pull down the safeguards for research.",
+            "B": "They make extra efforts to research their own products.",
+            "C": "They provide valuable resources for scientific research.",
+            "D": "They reap the most benefits from scientific research."
+          },
+          "answer": "C",
+          "stem_zh": "作者如何评价企业和特殊利益团体？",
+          "options_zh": {
+            "A": "它们竭力破坏科研的保障机制。",
+            "B": "它们额外投入精力研究自己的产品。",
+            "C": "它们为科学研究提供宝贵资源。",
+            "D": "它们从科学研究中获益最多。"
+          },
+          "evidence": [
+            17,
+            18,
+            19
+          ],
+          "explanation": "作者认为仍应关注企业和特殊利益团体资助的研究，因为它们为科研提供了宝贵的经费。"
+        },
+        {
+          "no": 55,
+          "stem": "What does the author think of research funded by industry or special interest groups?",
+          "options": {
+            "A": "Its recommendations should be examined for feasibility.",
+            "B": "Its misleading results should be corrected in time.",
+            "C": "Its validity should be checked with additional care.",
+            "D": "Its hidden biases should be identified independently."
+          },
+          "answer": "C",
+          "stem_zh": "作者如何看待由产业界或特殊利益团体资助的研究？",
+          "options_zh": {
+            "A": "应审查其建议是否可行。",
+            "B": "应及时纠正其误导性的结果。",
+            "C": "应格外仔细地核查其有效性。",
+            "D": "应由独立方识别其中隐含的偏见。"
+          },
+          "evidence": [
+            22,
+            23,
+            24
+          ],
+          "explanation": "作者主张格外仔细地核查这类研究，例如比较独立资助研究的结果，或参考其他科学家的看法。"
+        }
+      ]
+    },
+    {
+      "id": "2024-06-3-careful1",
+      "set": 3,
+      "part": 1,
+      "title": "Book review: 'Dress Codes' will change the way you think about fashion",
+      "title_zh": "书评：《着装规范》会改变你对时尚的看法",
+      "paragraphs": [
+        [
+          {
+            "en": "It may sound surprising, but you don't have to be interested in fashion, or even in history, to enjoy Dress Codes: How the Laws of Fashion Made History.",
+            "zh": "这听起来可能令人惊讶,但你不必对时尚感兴趣,甚至不必对历史感兴趣,也能享受《着装法则:时尚法律如何创造历史》这本书。"
+          },
+          {
+            "en": "I happen to be interested in both, and ended up enjoying the book for completely different reasons.",
+            "zh": "我恰好对两者都感兴趣,最终却因为完全不同的原因而喜欢上了这本书。"
+          }
+        ],
+        [
+          {
+            "en": "Richard Thompson Ford is a law professor, and you probably won't forget that for even one page.",
+            "zh": "Richard Thompson Ford是一位法学教授,你可能不会有哪怕一页忘记这一点。"
+          },
+          {
+            "en": "His carefully reasoned arguments, packed with examples, sound almost like reading a court opinion, only maybe wordier.",
+            "zh": "他精心论证的观点充满实例,读起来几乎像在阅读法院意见书,只是可能更冗长。"
+          },
+          {
+            "en": "You will probably never think of fashion as a trifle again.",
+            "zh": "你可能再也不会把时尚当作小事了。"
+          }
+        ],
+        [
+          {
+            "en": "Ford's thesis is that the best way to understand what particular fashions meant in any given era is to look at the restrictions placed on them.",
+            "zh": "Ford的论点是,理解任何特定时代特定时尚意义的最佳方式是看对它们施加的限制。"
+          },
+          {
+            "en": "Through this lens, he shows us that the first laws passed in the 1200s to ensure that only the nobility were allowed to wear certain fabrics, colors and ornaments reflected the rise of the middle class, who were now able to imitate some of these fashions.",
+            "zh": "通过这个视角,他向我们展示了13世纪通过的第一批法律确保只有贵族才能穿戴某些面料、颜色和装饰品,这反映了中产阶级的崛起,他们现在能够模仿其中一些时尚。"
+          },
+          {
+            "en": "The status of the upper classes was threatened; fashion was a tool to preserve it.",
+            "zh": "上层阶级的地位受到威胁,时尚成为维护这种地位的工具。"
+          }
+        ],
+        [
+          {
+            "en": "Ford takes the reader through the evolution of fashion while examining the underlying motivations of status, sex, power, and personality, which, he assumes, influenced all innovations in fashion in the past and which continue to influence us today.",
+            "zh": "Ford带领读者经历时尚的演变,同时考察地位、性别、权力和个性等潜在动机,他认为这些动机影响了过去时尚的所有创新,并继续影响着今天的我们。"
+          }
+        ],
+        [
+          {
+            "en": "His writing is more than a little dense—dense with research, clauses, and precise adjectives and nouns.",
+            "zh": "他的写作不止一点密集——充满研究、从句以及精确的形容词和名词。"
+          },
+          {
+            "en": "But there's also humor and enough interesting episodes to make the writing appealing.",
+            "zh": "但其中也有幽默和足够多的有趣情节使文字引人入胜。"
+          },
+          {
+            "en": "No one is spared his sharp analysis: not the easy targets of 19th century women's crippling(伤害身体的) fashions nor the modern uniforms of Silicon Valley T-shirts",
+            "zh": "没有人能逃脱他犀利的分析:无论是19世纪女性伤害身体的时尚这一容易的目标,还是硅谷T恤的现代制服。"
+          }
+        ],
+        [
+          {
+            "en": "But the greatest strength of this book (on fashion!) is its intellectual profoundness.",
+            "zh": "但这本书(关于时尚!)最大的优点是其智识的深刻性。"
+          },
+          {
+            "en": "Ford asks us to question unconscious beliefs, to realize that we almost never do so, to understand that the simplest choices are charged with meaning, and yet that meaning can and does change all the time.",
+            "zh": "Ford要求我们质疑无意识的信念,认识到我们几乎从不这样做,理解最简单的选择都充满意义,然而这种意义可以而且确实一直在变化。"
+          }
+        ],
+        [
+          {
+            "en": "Consider the fact that a 1918 catalog insisted that boys and girls be dressed in the appropriate color.",
+            "zh": "想想这样一个事实:1918年的一份商品目录坚持男孩和女孩应该穿着合适的颜色。"
+          },
+          {
+            "en": "We believe our thinking today is evolved; Ford shows us it's not.",
+            "zh": "我们相信今天的思维是进化了的,Ford向我们展示事实并非如此。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 46,
+          "stem": "What does the author think of the book Dress Codes: How the Laws of Fashion Made History?",
+          "options": {
+            "A": "It is read by people for entirely different reasons.",
+            "B": "It is meant for those interested in fashion history.",
+            "C": "It makes enjoyable as well as informative reading.",
+            "D": "It converts fashion into something for deliberation."
+          },
+          "answer": "C",
+          "stem_zh": "作者如何评价《着装规范：时尚规则如何塑造历史》一书？",
+          "options_zh": {
+            "A": "人们出于截然不同的原因阅读这本书。",
+            "B": "这本书是为对时尚史感兴趣的人写的。",
+            "C": "这本书既有趣，又能让人学到知识。",
+            "D": "它让时尚成为值得思考的议题。"
+          },
+          "evidence": [
+            1,
+            2,
+            10,
+            11
+          ],
+          "explanation": "书评指出，即使对时尚或历史没有兴趣，读者也能享受这本书。书里既有扎实的研究，也有幽默和有趣的故事。"
+        },
+        {
+          "no": 47,
+          "stem": "How can people best understand a particular fashion in an era, according to Ford?",
+          "options": {
+            "A": "By examining the restraints imposed on it.",
+            "B": "By looking at what the nobility were wearing.",
+            "C": "By glancing at its fabrics, colors and ornaments.",
+            "D": "By doing a survey of the upper and middle classes"
+          },
+          "answer": "A",
+          "stem_zh": "福特认为，人们怎样才能最好地理解某个时代的一种时尚？",
+          "options_zh": {
+            "A": "研究它受到的限制。",
+            "B": "看看贵族当时穿什么。",
+            "C": "粗略看看它的面料、色彩和装饰。",
+            "D": "调查当时的上层和中产阶层。"
+          },
+          "evidence": [
+            6
+          ],
+          "explanation": "福特认为，要理解某个时代的一种时尚，最好的办法是考察当时对它有哪些限制。"
+        },
+        {
+          "no": 48,
+          "stem": "What was the aim of the first laws passed regarding fashion in the 1200s?",
+          "options": {
+            "A": "To facilitate the rise of the middle class.",
+            "B": "To loosen restrictions on dress codes.",
+            "C": "To help initiate some novel fashions",
+            "D": "To preserve the status of the nobles."
+          },
+          "answer": "D",
+          "stem_zh": "13 世纪最早通过的服饰法律有什么目的？",
+          "options_zh": {
+            "A": "推动中产阶层崛起。",
+            "B": "放宽对着装的限制。",
+            "C": "推动某些新时尚的兴起。",
+            "D": "维护贵族的地位。"
+          },
+          "evidence": [
+            7,
+            8
+          ],
+          "explanation": "中产阶级开始模仿贵族的穿着，令上层阶级感到地位受威胁。当时的服饰法律用穿戴限制来维护贵族地位。"
+        },
+        {
+          "no": 49,
+          "stem": "What does the author think of Ford's writing?",
+          "options": {
+            "A": "It uses comparison and contrast in describing fashions of different eras.",
+            "B": "It makes heavy reading but is not lacking in humor or appeal.",
+            "C": "It is filled with interesting episodes to spare readers intolerable boredom.",
+            "D": "It is characteristic of academics in presenting arguments."
+          },
+          "answer": "B",
+          "stem_zh": "作者如何评价福特的写作？",
+          "options_zh": {
+            "A": "他用对比手法描述不同时代的时尚。",
+            "B": "他的文章读来费力，但不乏幽默和吸引力。",
+            "C": "他穿插了很多有趣的故事，免得读者感到难以忍受的枯燥。",
+            "D": "他的论证方式有典型的学术风格。"
+          },
+          "evidence": [
+            10,
+            11
+          ],
+          "explanation": "作者说，福特的文字因研究材料和细密的措辞而显得稠密，但幽默和趣闻仍让它富有吸引力。"
+        },
+        {
+          "no": 50,
+          "stem": "What does the author say is the greatest strength of Ford's book?",
+          "options": {
+            "A": "Plentiful information.",
+            "B": "Meaningful choices.",
+            "C": "Evolved thinking.",
+            "D": "Intellectual depth"
+          },
+          "answer": "D",
+          "stem_zh": "作者认为，福特这本书最大的长处是什么？",
+          "options_zh": {
+            "A": "信息丰富。",
+            "B": "取舍有意义。",
+            "C": "思想有所发展。",
+            "D": "思想有深度。"
+          },
+          "evidence": [
+            13,
+            14
+          ],
+          "explanation": "书评称思想深度是本书最大的长处，并举出福特如何引导读者反思平时不加质疑的观念。"
+        }
+      ]
+    },
+    {
+      "id": "2024-06-3-careful2",
+      "set": 3,
+      "part": 2,
+      "title": "The Art Of Persuasion",
+      "title_zh": "说服的艺术",
+      "paragraphs": [
+        [
+          {
+            "en": "The art of persuasion means convincing others to agree with your point of view or to follow your course of action.",
+            "zh": "说服的艺术意味着让他人同意你的观点或遵循你的行动方案。"
+          },
+          {
+            "en": "For some of us, persuasion is an instinctive quality and the power of influencing comes naturally.",
+            "zh": "对我们中的一些人来说,说服是一种本能的品质,影响他人的能力与生俱来。"
+          },
+          {
+            "en": "For the rest of us, persuasion skills can be learned and developed over time.",
+            "zh": "对我们其余的人来说,说服技巧可以随着时间的推移而学习和培养。"
+          }
+        ],
+        [
+          {
+            "en": "Employers place a great value on employees with persuasion skills because they can impact several aspects of job performance.",
+            "zh": "雇主非常重视具备说服技巧的员工,因为他们能够影响工作表现的多个方面。"
+          },
+          {
+            "en": "Besides, teamwork and leadership rely heavily on the power of persuasion to get things done.",
+            "zh": "此外,团队合作和领导力在很大程度上依赖说服的力量来完成工作。"
+          },
+          {
+            "en": "Without persuasion skills, employees may not be as committed to or convinced of the importance of an organization's vision and long-term mission.",
+            "zh": "如果没有说服技巧,员工可能不会那么认同或相信组织愿景和长期使命的重要性。"
+          },
+          {
+            "en": "Effective use of persuasion skills will not only help get your coworkers excited about your ideas, it'll also help you motivate them to achieve a common goal.",
+            "zh": "有效运用说服技巧不仅有助于让你的同事对你的想法感到兴奋,还能帮助你激励他们实现共同目标。"
+          }
+        ],
+        [
+          {
+            "en": "In order to learn the art of persuasion at the workplace, you need to understand how to handle conflicts and reach agreements.",
+            "zh": "为了在职场学习说服的艺术,你需要理解如何处理冲突和达成协议。"
+          },
+          {
+            "en": "Good communication is the first step in effective persuasion, but logic and reasoning are just as important.",
+            "zh": "良好的沟通是有效说服的第一步,但逻辑和推理同样重要。"
+          },
+          {
+            "en": "Before you can get somebody on-board with your goal, you should help them understand why they should pursue it.",
+            "zh": "在你能让某人支持你的目标之前,你应该帮助他们理解为什么他们应该追求这个目标。"
+          },
+          {
+            "en": "Using visual aids to back up your ideas can help communicate your ideas better and make compelling arguments so your listeners will come to a logical choice and become fully committed to your ideas and plans.",
+            "zh": "使用视觉辅助工具来支持你的想法可以帮助更好地传达你的想法并提出令人信服的论据,这样你的听众就会做出合乎逻辑的选择,并完全致力于你的想法和计划。"
+          }
+        ],
+        [
+          {
+            "en": "Successful persuasion skills are based on your ability to have positive interactions and maintain meaningful relationships with people.",
+            "zh": "成功的说服技巧基于你与人们进行积极互动和维持有意义关系的能力。"
+          },
+          {
+            "en": "In order to sustain those relationships, you must be able to work in their best interests as well.",
+            "zh": "为了维持这些关系,你也必须能够为他们的最大利益工作。"
+          },
+          {
+            "en": "Your coworkers are more likely to agree with you when they succeed alongside you.",
+            "zh": "当你的同事与你一起成功时,他们更有可能同意你的观点。"
+          },
+          {
+            "en": "The more they achieve and the greater progress they make, the more they trust your judgement and strength.",
+            "zh": "他们取得的成就越多,取得的进步越大,他们就越信任你的判断和力量。"
+          }
+        ],
+        [
+          {
+            "en": "We persuade and get persuaded every day—we're either convincing or being convinced.",
+            "zh": "我们每天都在说服他人和被他人说服——我们要么在说服,要么在被说服。"
+          },
+          {
+            "en": "A vast majority of people prefer collaboration and teamwork over traditional organizational structures; no one likes to be told what to do or to be pushed around.",
+            "zh": "绝大多数人更喜欢协作和团队合作而不是传统的组织结构;没有人喜欢被告知该做什么或被人指使。"
+          },
+          {
+            "en": "Therefore, organizations and leaders should adopt powerful persuasion skills to bring about necessary changes.",
+            "zh": "因此,组织和领导者应该采用强有力的说服技巧来带来必要的变革。"
+          }
+        ]
+      ],
+      "questions": [
+        {
+          "no": 51,
+          "stem": "What does the author say about the ability to be persuasive in the first paragraph?",
+          "options": {
+            "A": "People may either be born with it or be able to cultivate it.",
+            "B": "It proves crucial in making others follow one's course of action.",
+            "C": "It refers to the natural and instinctive power of influencing one's coworkers.",
+            "D": "People may view it as both a means to convince others and an art of communication."
+          },
+          "answer": "A",
+          "stem_zh": "作者在第一段怎样谈到说服他人的能力？",
+          "options_zh": {
+            "A": "人可能天生具备这种能力，也可能在后天培养它。",
+            "B": "要让别人按自己的做法行动，这种能力至关重要。",
+            "C": "它指的是一种能自然而然影响同事的本领。",
+            "D": "人们可能既把它视为说服别人的手段，也把它看作沟通的艺术。"
+          },
+          "evidence": [
+            2,
+            3
+          ],
+          "explanation": "首段指出，有些人天生善于说服别人，其他人也能通过后天学习和练习培养这种能力。"
+        },
+        {
+          "no": 52,
+          "stem": "Why are persuasion skills greatly valued in the workplace?",
+          "options": {
+            "A": "They enable employees to be convinced of their long-term gains.",
+            "B": "They enable employees to trust their leaders unconditionally.",
+            "C": "They help motivate coworkers to strive for a common goal.",
+            "D": "They help an organization to broaden its vision effectively."
+          },
+          "answer": "C",
+          "stem_zh": "为什么职场很看重说服技巧？",
+          "options_zh": {
+            "A": "它能让员工相信自己会获得长远利益。",
+            "B": "它能让员工无条件信任领导。",
+            "C": "它有助于激励同事为共同目标而努力。",
+            "D": "它能帮助组织有效拓宽视野。"
+          },
+          "evidence": [
+            5,
+            7
+          ],
+          "explanation": "说服能力有助于团队合作。具体来说，它能让同事对想法产生兴趣，并激励他们为共同目标努力。"
+        },
+        {
+          "no": 53,
+          "stem": "What should people do to learn the art of persuasion at the workplace?",
+          "options": {
+            "A": "Acquire effective communication skills.",
+            "B": "Avoid getting involved in conflicts with others.",
+            "C": "Understand the reason for pursuing their goals.",
+            "D": "Commit themselves fully to their ideas and plans."
+          },
+          "answer": "A",
+          "stem_zh": "人们应该怎么做，才能在职场学会说服的艺术？",
+          "options_zh": {
+            "A": "掌握有效的沟通技巧。",
+            "B": "避免卷入与他人的冲突。",
+            "C": "弄清自己为什么追求这些目标。",
+            "D": "全身心投入自己的构想和计划。"
+          },
+          "evidence": [
+            8,
+            9
+          ],
+          "explanation": "作者把处理分歧和达成共识作为职场说服的基础，并指出良好的沟通是有效说服的第一步。"
+        },
+        {
+          "no": 54,
+          "stem": "When are you more likely to succeed in persuading your coworkers?",
+          "options": {
+            "A": "When they are convinced you work in their interests while sacrificing your own",
+            "B": "When they become aware of the potential strength of the judgements you make",
+            "C": "When they become aware of the meaningful relationships you keep with them.",
+            "D": "When they are convinced they will make achievements together with you."
+          },
+          "answer": "D",
+          "stem_zh": "在什么情况下，你更有可能说服同事？",
+          "options_zh": {
+            "A": "当他们确信你牺牲自身利益来为他们谋利益时。",
+            "B": "当他们意识到你的判断可能具有说服力时。",
+            "C": "当他们意识到你与他们维系的关系很有意义时。",
+            "D": "当他们确信和你一起可以做出成绩时。"
+          },
+          "evidence": [
+            13,
+            14,
+            15
+          ],
+          "explanation": "当同事看到与你合作也能让自己取得成绩时，就更可能信任你的判断、接受你的建议。"
+        },
+        {
+          "no": 55,
+          "stem": "Why are organizations and leaders advised to adopt powerful persuasion skills to bring about necessary changes?",
+          "options": {
+            "A": "To convince employees of the value of collaboration",
+            "B": "To allow for the preferences of most people of today",
+            "C": "To improve on traditional organizational structures",
+            "D": "To adapt to employees' ever-changing working styles"
+          },
+          "answer": "B",
+          "stem_zh": "为什么建议组织和领导者善用说服技巧来推动必要的变革？",
+          "options_zh": {
+            "A": "让员工相信协作的价值。",
+            "B": "照顾当今大多数人的偏好。",
+            "C": "改进传统的组织结构。",
+            "D": "适应员工不断变化的工作方式。"
+          },
+          "evidence": [
+            17,
+            18
+          ],
+          "explanation": "多数人偏好协作，不喜欢被人发号施令。作者因此建议领导者运用说服技巧，以符合这种偏好并推动变革。"
+        }
+      ]
     }
   ],
   "dictionary": {
@@ -6096,6 +10313,90 @@
     "salmonella": "n. 沙门氏菌",
     "trade-off": "n. 权衡；取舍",
     "vulnerability": "n. 脆弱性；易受影响的程度",
+    "abandonment": "n. 抛弃；遗弃",
+    "adulthood": "n. 成年期",
+    "ancestry": "n. 祖源；祖先",
+    "antioxidant": "n. 抗氧化剂",
+    "authentic": "adj. 真实的；真诚的",
+    "bias": "n. 偏见；偏差",
+    "brainpower": "n. 脑力；智力",
+    "cacao": "n. 可可树；可可原料",
+    "caregiving": "n. 照顾需要帮助的人；照护",
+    "catch-up": "n. 追赶；补上落下的进度",
+    "cholesterol": "n. 胆固醇",
+    "cholesterol-free": "adj. 不含胆固醇的",
+    "cocoa": "n. 可可；可可粉",
+    "collaboration": "n. 协作；合作",
+    "compulsory": "adj. 必修的；强制的",
+    "coworker": "n. 同事",
+    "crispr": "n. CRISPR，文中指一种基因编辑技术",
+    "culinary": "adj. 烹饪的",
+    "day-to-day": "adj. 日常的；每天的",
+    "deficiency": "n. 缺乏；不足",
+    "disservice": "n. 损害；帮倒忙的行为",
+    "diversity": "n. 多样性",
+    "dna": "n. 脱氧核糖核酸",
+    "durability": "n. 耐久性；持久性",
+    "endangered": "adj. 濒危的",
+    "entrepreneur": "n. 创业者；企业家",
+    "eula": "n. 最终用户许可协议（end-user license agreement）",
+    "expressive": "adj. 有表现力的；富于表情的",
+    "footing": "n. 立足点；地位（on an equal footing 指处于平等地位）",
+    "fragmentation": "n. 破碎化；分割",
+    "funding": "n. 经费；资金支持",
+    "gene-editing": "n. 基因编辑",
+    "goldilocks": "n. 金发姑娘（Goldilocks principle 指恰到好处的原则）",
+    "green-thumbed": "adj. 擅长园艺的",
+    "grit": "n. 坚毅；毅力",
+    "habitat": "n. 栖息地；生境",
+    "hereditary": "adj. 遗传的；世袭的",
+    "inborn": "adj. 天生的；先天的",
+    "indicator": "n. 指标；迹象",
+    "instinctive": "adj. 本能的；直觉的",
+    "intake": "n. 摄入量；摄取",
+    "intimacy": "n. 亲密；亲密关系",
+    "late-in-life": "adj. 晚年的；人生后期的",
+    "liability": "n. 法律责任；债务",
+    "literacy": "n. 读写能力；某领域的素养",
+    "male-dominated": "adj. 男性占主导的",
+    "malfunction": "v./n. 发生故障；故障",
+    "meatless": "adj. 无肉的；不含肉的",
+    "melody": "n. 旋律；曲调",
+    "michelin": "n. 米其林（文中指发布餐厅评级指南的机构）",
+    "misuse": "n./v. 误用；滥用",
+    "motivation": "n. 动力；动机",
+    "multi-factorial": "adj. 多因素的；由多种因素共同决定的",
+    "nobility": "n. 贵族阶层；高尚",
+    "non-genetic": "adj. 非遗传的",
+    "non-profit": "adj. 非营利的",
+    "people-pleasing": "n. 讨好他人；一味取悦他人",
+    "persistence": "n. 坚持；持续存在",
+    "persuasion": "n. 说服；说服力",
+    "pharmaceutical": "adj. 制药的；药物的",
+    "plant-based": "adj. 以植物为基础的；植物性的",
+    "processed": "adj. 经加工的",
+    "protein-rich": "adj. 富含蛋白质的",
+    "rainforest": "n. 雨林",
+    "safeguard": "n./v. 保障措施；保护",
+    "seedling": "n. 幼苗",
+    "self-control": "n. 自我控制；自制力",
+    "self-driving": "adj. 自动驾驶的",
+    "self-worth": "n. 自我价值感",
+    "socialize": "v. 社交；与人交往",
+    "sodium": "n. 钠",
+    "sponsorship": "n. 赞助；资助",
+    "sustainable": "adj. 可持续的；可长久维持的",
+    "symbolic": "adj. 象征性的；有象征意义的",
+    "symphonic": "adj. 交响乐的",
+    "tailored": "adj. 剪裁合身的；按需要定制的",
+    "teamwork": "n. 团队合作",
+    "trait": "n. 特征；性状",
+    "validation": "n. 认可；证实（external validation 指来自外界的认可）",
+    "vegan": "adj. 纯素的；n. 纯素食者",
+    "vegetarian": "n. 素食者；adj. 素食的",
+    "wildlife": "n. 野生动植物",
+    "willpower": "n. 意志力；毅力",
+    "workplace": "n. 工作场所；职场",
     "a": "art. 一个；某个；每一",
     "able": "adj. 能够的；有能力的",
     "about": "prep./adv. 关于；大约",
@@ -6229,6 +10530,58 @@
     "would": "modal v. 将会；愿意；过去常常",
     "way": "n. 方法；道路；方向",
     "you": "pron. 你；你们",
-    "your": "det. 你的；你们的"
+    "your": "det. 你的；你们的",
+    "almost": "adv. 几乎；差不多",
+    "become": "v. 成为；变得",
+    "cannot": "modal v. 不能；无法（can not 的合写形式）",
+    "come": "v. 来；到达；进入某种状态",
+    "don't": "表示否定的助动词（do not 的缩写）",
+    "dress": "n. 连衣裙；着装；v. 穿衣；打扮",
+    "driver": "n. 驾驶员；驱动因素",
+    "enough": "det./pron./adv. 足够的；足够地",
+    "example": "n. 例子；实例；榜样",
+    "feel": "v. 感觉；认为；n. 感受",
+    "get": "v. 得到；到达；变得",
+    "great": "adj. 很大的；伟大的；极好的",
+    "high": "adj./adv. 高的；高度地；在高处",
+    "i": "pron. 我（主格）",
+    "information": "n. 信息；资料",
+    "job": "n. 工作；职位；任务",
+    "just": "adv. 只；刚刚；恰好；adj. 公正的",
+    "life": "n. 生命；生活；一生",
+    "look": "v. 看；看起来；n. 外表；神情",
+    "love": "n./v. 爱；喜爱",
+    "make": "v. 制作；使得；促成",
+    "meat": "n. 肉；肉类食品",
+    "men": "n. 男子；男人（man 的复数）",
+    "modern": "adj. 现代的；当代的",
+    "money": "n. 钱；金钱",
+    "my": "det. 我的",
+    "need": "v./n. 需要；需求",
+    "never": "adv. 从不；从未",
+    "now": "adv. 现在；此刻",
+    "ourselves": "pron. 我们自己",
+    "right": "adj./adv. 正确的；合适的；n. 权利；右边",
+    "same": "adj./pron./adv. 相同的；同一事物；一样地",
+    "science": "n. 科学；科学研究",
+    "see": "v. 看见；理解；看待",
+    "she": "pron. 她（主格）",
+    "should": "modal v. 应该；应当；按理会",
+    "something": "pron. 某物；某事",
+    "still": "adv. 仍然；还；adj. 静止的",
+    "then": "adv. 那时；然后；那么",
+    "through": "prep./adv. 穿过；通过；自始至终",
+    "today": "n./adv. 今天；当今",
+    "too": "adv. 也；太；过于",
+    "understand": "v. 理解；明白；了解",
+    "up": "adv./prep. 向上；往高处；沿着",
+    "vegetable": "n. 蔬菜；adj. 植物的；蔬菜的",
+    "want": "v. 想要；希望；n. 缺乏",
+    "wear": "v. 穿；戴；磨损；n. 磨损",
+    "well": "adv. 好；充分地；adj. 健康的；n. 井",
+    "without": "prep. 没有；缺少；在不做某事的情况下",
+    "women": "n. 女人；女性（woman 的复数）",
+    "world": "n. 世界；世间；某一生活或活动领域",
+    "yourself": "pron. 你自己"
   }
 }
