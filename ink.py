@@ -6,9 +6,15 @@ from ctypes import wintypes
 from dataclasses import replace
 
 from ink_geometry import EraserSweep, cut_path
+import ui
 
 
 PEN_COLORS = {"red": "#bd2639", "black": "#151821"}
+DARK_PEN_COLORS = {"red": "#ff5a67", "black": "#e5e5ea"}
+
+
+def pen_display_color(name):
+    return (DARK_PEN_COLORS if ui.DARK_MODE else PEN_COLORS)[name]
 PEN_WIDTHS = {"small": 1.25, "medium": 2.5, "large": 5}
 ERASER_DIAMETERS = {"small": 18, "medium": 42, "large": 96}
 TRANSPARENT_COLOR = "#ff00ff"
@@ -74,9 +80,6 @@ class InkOverlay:
         self.canvas = tk.Canvas(text, borderwidth=0, highlightthickness=0, takefocus=False,
                                 background=TRANSPARENT_COLOR)
         make_transparent(self.canvas)
-        # Tk Text has an internal border equal to its padding. Keep the overlay
-        # aligned with the full widget, since pointer coordinates and bbox use it.
-        self.canvas.place(x=0, y=0, relwidth=1, relheight=1, bordermode="outside")
         self.ring = self.canvas.create_oval(0, 0, 0, 0, outline="#417d6b",
                                             fill="", tags="pointer",
                                             state="hidden", width=max(1, round(self.scale)))
@@ -84,7 +87,6 @@ class InkOverlay:
         self.tint = tk.Canvas(text, borderwidth=0, highlightthickness=0, takefocus=False,
                               background=TRANSPARENT_COLOR)
         make_transparent(self.tint, opacity=24)
-        self.tint.place(x=0, y=0, relwidth=1, relheight=1, bordermode="outside")
         self.ring_fill = self.tint.create_oval(0, 0, 0, 0, fill="#4e907b", outline="", state="hidden")
         self.child_bindtag = f"InkPointer:{self.canvas}"
         self.bind_pointer(text)
@@ -121,6 +123,7 @@ class InkOverlay:
         self.pan_y = None
         self.primary_pan = False
         self.tool = tool
+        self.update_canvas_visibility()
         self.whole = whole
         self.radius = ERASER_DIAMETERS[eraser_size] * self.scale / 2
         cursor = "none" if tool else "xterm"
@@ -136,7 +139,23 @@ class InkOverlay:
             return
         self.strokes = strokes
         self.strokes_dirty = True
-        self.schedule_redraw()
+        self.update_canvas_visibility()
+
+    def show_layer(self, canvas, visible):
+        if visible == bool(canvas.winfo_manager()):
+            return
+        if visible:
+            # Match the complete Text viewport, including its internal padding.
+            canvas.place(x=0, y=0, relwidth=1, relheight=1, bordermode="outside")
+            canvas.tk.call("raise", canvas._w)
+        else:
+            canvas.place_forget()
+
+    def update_canvas_visibility(self):
+        visible = bool(self.tool or self.strokes)
+        self.show_layer(self.canvas, visible)
+        if visible:
+            self.schedule_redraw()
 
     def layout(self, starts):
         # Keys follow the source content when the text widget is rebuilt or wrapped.
@@ -163,6 +182,9 @@ class InkOverlay:
         tool = self.tool if point is not None and self.inside(point) else None
         if tool != self.pointer_tool:
             self.pointer_tool = tool
+            self.show_layer(self.tint, tool == "eraser")
+            if tool == "eraser":
+                self.canvas.tk.call("raise", self.canvas._w)
             eraser_state = "normal" if tool == "eraser" else "hidden"
             self.canvas.itemconfigure(self.ring, state=eraser_state)
             self.tint.itemconfigure(self.ring_fill, state=eraser_state)
@@ -176,7 +198,7 @@ class InkOverlay:
         else:
             color, width = self.draft_style if self.gesture == "pen" else self.pen_settings()
             item, radius = self.tip, max(1.25 * self.scale, self.stroke_width(width) / 2)
-            self.canvas.itemconfigure(item, fill=PEN_COLORS[color])
+            self.canvas.itemconfigure(item, fill=pen_display_color(color))
         self.canvas.coords(item, x - radius, y - radius, x + radius, y + radius)
 
     def hover(self, event):
@@ -358,7 +380,7 @@ class InkOverlay:
         return "break"
 
     def schedule_redraw(self):
-        if self.redraw_id is None:
+        if self.redraw_id is None and self.canvas.winfo_manager():
             self.redraw_id = self.text.after_idle(self.redraw)
 
     def viewport_changed(self):
@@ -369,8 +391,11 @@ class InkOverlay:
 
     def redraw(self):
         self.redraw_id = None
+        if not self.canvas.winfo_manager():
+            return
         if self.rebuild:
-            self.tint.tk.call("raise", self.tint._w)
+            if self.pointer_tool == "eraser":
+                self.tint.tk.call("raise", self.tint._w)
             self.canvas.tk.call("raise", self.canvas._w)
             self.canvas.delete("ink")
             self.rendered.clear()
@@ -410,7 +435,7 @@ class InkOverlay:
 
     def render_draft(self):
         color, width = self.draft_style
-        color, width = PEN_COLORS[color], self.stroke_width(width)
+        color, width = pen_display_color(color), self.stroke_width(width)
         for source in self.draft[self.draft_drawn:]:
             point = self.project(source)
             if point is None or (self.draft_chunk and math.dist(self.draft_chunk[-1], point) > self.link_distance):
@@ -468,7 +493,7 @@ class InkOverlay:
 
     def render(self, points, color, width, tags):
         path = []
-        color, width = PEN_COLORS[color], self.stroke_width(width)
+        color, width = pen_display_color(color), self.stroke_width(width)
         for source in points:
             point = self.project(source)
             # A formerly continuous line may have moved across a new wrap boundary.

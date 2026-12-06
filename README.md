@@ -1,8 +1,8 @@
 # CET-4 仔细阅读 · Windows
 
-双击 Windows x64 版 `CET4Reader.exe` 启动。当前源码版本为 2.6，题库包含 2026 年 6 月第 1 至 3 套、2025 年 12 月第 1 至 2 套，共 10 篇仔细阅读、50 题。[已发布版本](https://github.com/xcjimi9-blip/cet4-reader/releases)
+双击 Windows x64 版 `CET4Reader.exe` 启动。当前源码版本为 2.8，题库包含 2026 年 6 月第 1 至 3 套、2025 年 12 月第 1 至 2 套，共 10 篇仔细阅读、50 题。[已发布版本](https://github.com/xcjimi9-blip/cet4-reader/releases)
 
-- 训练按篇进行，可逐题查看答案和解析。设置中可选不计时、只在交卷后显示总用时、做题时显示计时器。阅读两栏可选 Georgia、Times New Roman、Arial 和小、中、大三档字号。
+- 训练按篇进行，可逐题查看答案和解析。设置即改即存，可选不计时、只在交卷后显示总用时、做题时显示计时器；阅读两栏可选 Georgia、Times New Roman、Arial，并可无级调整原文、题干选项和行内译文字号。界面自动跟随 Windows 浅色/深色外观切换。
 - 标题、正文、题干和 A–D 选项均可选中后右键翻译。单词优先查本地词库，完整句子优先显示题库译文，其他选区由随程序打包的 Argos 英译中模型处理。译文逐句显示在对应位置下方，同一时间保留一组选区的译文。按 `Esc` 或切篇可收起译文。训练中查到释义的单词自动加入单词本。开启「即时查词」后，双击单词可弹出释义并标记已收录的重点词。
 - 两栏均可选中文字后右键添加荧光标记。右键单击已标记的文字可取消。训练标记随文章保存，考试标记只在当次考试和阅卷页面保留。
 - 点「批注」打开浮动工具条，可用工具条左端的抓手移动它。红笔、黑笔均有细、中、粗三档，圆点预览随笔宽和颜色变化。按住中键或空格加左键可拖动当前栏，滚轮也可用。点「退出批注」、按 `Esc` 或切篇会退出批注模式。
@@ -23,6 +23,6 @@ uv pip sync --python .venv/Scripts/python.exe requirements-build.txt
 .venv/Scripts/python.exe build_windows.py <模型包路径>
 ```
 
-构建产物位于 `dist/v2.6/CET4Reader.exe`。构建脚本同时准备源码运行所需的 `models/`。从源码调试时可运行 `.venv/Scripts/python.exe app.py --data-dir <测试记录目录>`，界面回归测试可运行 `.venv/Scripts/python.exe -m unittest discover -s tests -v`。
+构建产物位于 `dist/v2.8/CET4Reader.exe`。构建脚本同时准备源码运行所需的 `models/`。从源码调试时可运行 `.venv/Scripts/python.exe app.py --data-dir <测试记录目录>`，界面回归测试可运行 `.venv/Scripts/python.exe -m unittest discover -s tests -v`。
 
 `make_bank.py` 使用原导出 ZIP 和译文 ZIP 重建 `bank.json`。逐题解析和依据句在该脚本里维护。公开分发前请参见 [第三方材料与分发说明](THIRD_PARTY.md)。

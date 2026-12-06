@@ -11,11 +11,13 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from app import ROOT, Reader, run
-from core import EXAM_NOTICE_SECONDS, EXAM_SECONDS, WORD, Preferences, find_word, load_bank
+from app import ICON_PATH, ROOT, Reader, run
+from core import EXAM_NOTICE_SECONDS, EXAM_SECONDS, VERSION, WORD, Preferences, find_word, load_bank
+from ink import pen_display_color
 from records_view import PAGE_SIZE, RecordsView
 from study_text import INLINE
-from ui import Button, px
+import ui
+from ui import AlertDialog, Button, SegmentedControl, Slider, Switch, ensure_app_icon, px
 
 
 def inline_texts(pane):
@@ -128,9 +130,9 @@ class ReaderUI(unittest.TestCase):
             try:
                 reader.attempt.started = time.monotonic() - EXAM_SECONDS
                 self.root.after_cancel(reader.clock_timer)
-                with patch("app.messagebox.showerror") as error, self.assertLogs("app", level="ERROR"):
+                with patch("app.show_alert") as error, self.assertLogs("app", level="ERROR"):
                     reader.tick()
-                self.assertIn("占用", error.call_args.args[1])
+                self.assertIn("占用", error.call_args.args[2])
                 self.assertFalse(reader.clock_pill.winfo_manager())
                 self.assertNotIn("总用时", reader.score_label.cget("text"))
                 self.assertTrue(reader.attempt.aids_open)
@@ -138,9 +140,10 @@ class ReaderUI(unittest.TestCase):
                 self.assertEqual(reader.submit_button.title, "重试保存")
                 self.assertEqual(reader.records.mistakes(), [])
                 self.assertEqual(reader.records.best_results(), {})
-                with patch("app.messagebox.askyesno", return_value=False) as confirmation:
+                with patch("app.ask_confirm", return_value=False) as confirmation:
                     reader.navigate("home")
-                    self.assertIn("错题记录", confirmation.call_args.args[0])
+                    self.assertIn("错题记录", confirmation.call_args.args[1])
+                    self.assertEqual(confirmation.call_args.kwargs["confirm_text"], "离开并放弃")
                 self.assertIsNotNone(reader.attempt)
             finally:
                 writer.rollback()
@@ -164,7 +167,7 @@ class ReaderUI(unittest.TestCase):
         self.reader.change_markers(left, ranges, "add")
         original = left.tag_ranges("marker")
         with patch.object(self.reader.records, "save_highlights", side_effect=sqlite3.OperationalError), \
-                patch("app.messagebox.showerror") as error, self.assertLogs("app", level="ERROR"):
+                patch("app.show_alert") as error, self.assertLogs("app", level="ERROR"):
             self.reader.change_markers(left, ranges, "remove")
         error.assert_called_once()
         self.assertEqual(left.tag_ranges("marker"), original)
@@ -198,14 +201,30 @@ class ReaderUI(unittest.TestCase):
         reader.settings_button.invoke()
         self.root.update()
         controls = list(descendants(reader.host))
-        for name in ("不计时", "Arial", "大"):
-            next(w for w in controls if isinstance(w, tk.Radiobutton) and w.cget("text") == name).invoke()
-        next(w for w in controls if isinstance(w, Button) and w.title == "保存设置").invoke()
-        self.assertEqual(reader.records.preferences(), Preferences("off", "Arial", "large"))
+        self.assertFalse(any(isinstance(w, (tk.Radiobutton, tk.Scale)) for w in controls))
+        self.assertFalse(any(isinstance(w, Button) and w.title == "保存设置" for w in controls))
+        reader.timer_control.invoke("off")
+        reader.family_control.invoke("Arial")
+        sliders = [w for w in controls if isinstance(w, Slider)]
+        self.assertEqual([slider.get() for slider in sliders], [13.5, 12, 11])
+        for slider, points in zip(sliders, (22.5, 21, 19.5)):
+            slider.set(points)
+        sliders[0].focus_force()
+        self.root.update()
+        sliders[0].event_generate("<Left>")
+        self.root.update()
+        self.assertEqual(sliders[0].get(), 22)
+        sliders[0].event_generate("<Right>")
+        self.root.update()
+        self.assertEqual(sliders[0].get(), 22.5)
+        self.assertTrue(any(isinstance(w, tk.Label) and w.cget("text") == "19.5 pt" for w in controls))
+        self.assertTrue(any(isinstance(w, tk.Label) and w.cget("text") == "已自动保存" for w in controls))
+        self.assertTrue(any(isinstance(w, tk.Label) and f"版本 {VERSION}" in w.cget("text") for w in controls))
+        self.assertEqual(reader.records.preferences(), Preferences("off", "Arial", font_sizes=(22.5, 21, 19.5)))
         reader.start("training", self.articles[:1])
         self.root.update()
-        self.assertEqual(self.root.tk.splitlist(reader.article.cget("font")), ("Arial", str(-px(reader.article, 20))))
-        self.assertEqual(self.root.tk.splitlist(reader.question_view.cget("font")), ("Arial", "14"))
+        self.assertEqual(self.root.tk.splitlist(reader.article.cget("font")), ("Arial", str(-px(reader.article, 30))))
+        self.assertEqual(self.root.tk.splitlist(reader.question_view.cget("font")), ("Arial", "21"))
         self.assertFalse(reader.clock_pill.winfo_manager())
         reader.submit()
         self.assertIn("未计时", reader.score_label.cget("text"))
@@ -233,10 +252,10 @@ class ReaderUI(unittest.TestCase):
         original = pane.get("1.0", "end")
         pane.tag_add("sel", first.start, second.end)
         x, y, _, _ = pane.bbox(first.start)
-        with patch.object(pane.marker_menu, "tk_popup"):
-            reader.selection_menu(SimpleNamespace(widget=pane, x=x, y=y, x_root=x, y_root=y))
-        self.assertEqual(pane.marker_menu.entrycget(0, "label"), "翻译")
-        pane.marker_menu.invoke(0)
+        reader.selection_menu(SimpleNamespace(widget=pane, x=x, y=y, x_root=x, y_root=y))
+        menu = reader.context_menu
+        self.assertEqual(menu.items[0].cget("text"), "翻译")
+        menu.items[0].invoke()
         self.assertEqual(inline_texts(pane), [first.chinese])
         self.assertIsNotNone(reader.translation_job)
         self.root.after_cancel(reader.translation_job)
@@ -271,6 +290,245 @@ class ReaderUI(unittest.TestCase):
         reader.receive_translations()
         self.assertEqual(inline_texts(pane), [])
         self.assertIsNone(reader.translation_pane)
+
+    def test_blank_click_closes_pending_translation_but_answer_and_selection_do_not(self):
+        self.train()
+        reader, article = self.reader, self.reader.article
+        segment = article.segments[2]
+        article.see(segment.start)
+        self.root.update()
+        article.tag_add("sel", segment.start, f"{segment.start}+5c")
+        with patch.object(reader.translations, "submit") as submit, patch.dict(reader.bank, dictionary={}):
+            reader.request_translation(article)
+        token, _, saved = submit.call_args.args
+        self.assertIs(reader.translation_pane, article)
+        pane = reader.question_view
+        option = next(segment for segment in pane.segments if segment.key.endswith(":A"))
+        x, y, _, height = pane.bbox(option.start)
+        self.drag(pane, (x + 1, y + height // 2))
+        self.assertTrue(reader.attempt.answers)
+        self.assertIs(reader.translation_pane, article)
+        x2, _, _, _ = pane.bbox(f"{option.start}+6c")
+        self.drag(pane, (x + 1, y + height // 2), (x2, y + height // 2))
+        self.assertTrue(pane.selected())
+        self.assertIs(reader.translation_pane, article)
+        self.drag(article, (2, 2))
+        self.assertIsNone(reader.translation_pane)
+        reader.translations.results.put((token, "晚到的译文", saved))
+        self.root.after_cancel(reader.translation_timer)
+        reader.receive_translations()
+        self.assertFalse(article.tag_ranges(INLINE))
+
+    def test_keyboard_context_menu_focus_activation_and_mode_rules(self):
+        reader = self.reader
+        reader.start("exam", self.articles)
+        self.root.update()
+        pane = reader.article
+        segment = pane.segments[1]
+        pane.tag_add("sel", segment.start, segment.end)
+        pane.focus_force()
+        self.root.update()
+        pane.event_generate("<Shift-F10>")
+        self.root.update()
+        menu = reader.context_menu
+        self.assertEqual([item.cget("text") for item in menu.items], ["荧光标记"])
+        menu.items[0].event_generate("<Return>")
+        self.root.update()
+        self.assertFalse(menu.winfo_exists())
+        self.assertTrue(pane.tag_ranges("marker"))
+        reader.submit()
+        pane.tag_add("sel", segment.start, segment.end)
+        pane.event_generate("<Shift-F10>")
+        self.root.update()
+        menu = reader.context_menu
+        self.assertEqual(self.root.focus_get(), menu.items[0])
+        self.assertEqual(menu.items[0].cget("text"), "翻译")
+        menu.items[0].event_generate("<Down>")
+        self.root.update()
+        self.assertEqual(self.root.focus_get(), menu.items[1])
+        menu.items[1].event_generate("<Escape>")
+        self.root.update()
+        self.assertFalse(menu.winfo_exists())
+        self.assertEqual(self.root.focus_get(), pane)
+
+    def test_right_drag_marks_text_in_both_panes_and_right_click_still_opens_menu(self):
+        self.train()
+        reader = self.reader
+        panes = ((reader.article, "article", reader.article.segments[1]),
+                 (reader.question_view, "questions", reader.question_view.segments[0]))
+        for pane, side, segment in panes:
+            x, y, _, height = pane.bbox(segment.start)
+            x2, y2, _, height2 = pane.bbox(f"{segment.start}+9c")
+            first, last = (x, y + height // 2), (x2, y2 + height2 // 2)
+            start, end = (first, last) if side == "article" else (last, first)
+            self.event(pane, "<ButtonPress-3>", start)
+            self.event(pane, "<B3-Motion>", end, state=0x400)
+            self.assertTrue(pane.selected())
+            self.event(pane, "<ButtonRelease-3>", end)
+            self.assertFalse(reader.context_menu is not None and reader.context_menu.winfo_exists())
+            self.assertEqual(reader.records.highlights(reader.current_article()["id"], side)[segment.key], [[0, 9]])
+            self.assertFalse(pane.tag_ranges("sel"))
+            self.event(pane, "<ButtonPress-3>", first)
+            self.event(pane, "<ButtonRelease-3>", first)
+            menu = reader.context_menu
+            self.assertEqual([item.cget("text") for item in menu.items], ["取消荧光标记"])
+            menu.items[0].invoke()
+            self.assertFalse(pane.tag_ranges("marker"))
+        self.assertFalse(reader.attempt.answers)
+
+    def test_narrow_maximum_fonts_preserve_scroll_and_return_to_the_question(self):
+        reader = self.reader
+        reader.preferences = Preferences(font_sizes=(22.5, 21, 19.5))
+        self.train()
+        width, height = self.root.minsize()
+        self.root.geometry(f"{width}x{height}")
+        self.root.update()
+        resized = tk.BooleanVar(value=False)
+        self.root.after(100, resized.set, True)
+        self.root.wait_variable(resized)
+        self.root.update()
+        self.assertTrue(reader.narrow)
+        article, questions = reader.article, reader.question_view
+        with patch("study_text.animations_enabled", return_value=False):
+            article.yview_moveto(0.23)
+            self.root.update()
+            article_position = article.scroll_position()
+            reader.show_reading_pane("questions")
+            questions.yview_moveto(0.35)
+            self.root.update()
+            question_position = questions.scroll_position()
+            reader.show_reading_pane("article")
+            self.root.update()
+            self.assertEqual(article.scroll_position(), article_position)
+            self.pen()
+            self.drag(article, (px(article, 40), px(article, 150)), (px(article, 100), px(article, 155)))
+            self.assertEqual(reader.ink_strokes[-1].pane, "article")
+            reader.set_pen(False)
+            reader.show_reading_pane("questions")
+            self.root.update()
+            self.assertEqual(questions.scroll_position(), question_position)
+            reader.submit()
+            question = reader.current_article()["questions"][1]
+            questions.yview(questions.ink_starts[f"{question['no']}:explanation"])
+            self.root.update()
+            question_position = questions.scroll_position()
+            reader.highlight(question["evidence"], question["no"])
+            self.root.update()
+            self.assertTrue(article.winfo_viewable())
+            self.assertEqual(reader.evidence_label.cget("text"), f"第 {question['no']} 题依据")
+            self.assertTrue(article.tag_ranges("evidence"))
+            self.assertEqual(reader.ink_strokes[-1].pane, "article")
+            self.assertIsNone(article.scroll_animation.job)
+            reader.return_to_question.invoke()
+            self.root.update()
+            self.assertTrue(questions.winfo_viewable())
+            self.assertEqual(questions.scroll_position(), question_position)
+            self.assertTrue(reader.question_jumps[reader.current_question].current)
+
+    def test_split_divider_tracks_live_and_reflows_both_panes(self):
+        self.train()
+        panes = self.reader.panes
+        divider = panes.divider
+        original, _ = panes.sash_coord(0)
+        x = divider.winfo_rootx() + 2
+        panes.grab(SimpleNamespace(x_root=x))
+        panes.drag(SimpleNamespace(x_root=x + px(panes, 40)))
+        self.root.update()
+        self.assertEqual(panes.sash_coord(0)[0], original + px(panes, 40))
+        self.assertGreater(divider.winfo_x(), original)
+        panes.release(SimpleNamespace(x=2, x_root=x + px(panes, 40)))
+        self.root.update()
+        self.assertEqual(panes.sash_coord(0)[0], original + px(panes, 40))
+
+    def test_question_and_option_keyboard_focus_and_answer_status(self):
+        self.train()
+        reader = self.reader
+        key = next(iter(reader.question_jumps))
+        button = reader.question_jumps[key]
+        button.focus_force()
+        self.root.update()
+        button.event_generate("<Down>")
+        self.root.update()
+        row = next(iter(reader.question_view.options.rows.values()))
+        self.assertEqual(self.root.focus_get(), row.badge)
+        self.assertIn("选项 A，未选中", row.badge.accessible_name)
+        row.badge.event_generate("<space>")
+        self.root.update()
+        self.assertEqual(reader.attempt.answers[key], "A")
+        self.assertIn("选项 A，已选中", row.badge.accessible_name)
+        self.assertIn("已作答，当前题", button.accessible_name)
+        self.assertIn(str(key[1]), [button.itemcget(i, "text") for i in button.find_all() if button.type(i) == "text"])
+
+    def test_review_question_numbers_and_option_letters_stay_clean(self):
+        self.train()
+        reader = self.reader
+        article = reader.current_article()
+        correct, wrong, unanswered = article["questions"][:3]
+        keys = [(article["id"], question["no"]) for question in (correct, wrong, unanswered)]
+        reader.record_answer(keys[0], correct["answer"])
+        reader.record_answer(keys[1], next(letter for letter in "ABCD" if letter != wrong["answer"]))
+
+        def texts(button):
+            return [button.itemcget(item, "text") for item in button.find_all() if button.type(item) == "text"]
+
+        self.assertEqual(texts(reader.question_jumps[keys[1]]), [str(wrong["no"])])
+        self.assertTrue(reader.question_jumps[keys[1]].find_withtag("question-indicator"))
+        reader.submit()
+        self.root.update()
+        for key, status in zip(keys, ("答对", "答错", "未作答")):
+            button = reader.question_jumps[key]
+            self.assertEqual(texts(button), [str(key[1])])
+            self.assertTrue(button.find_withtag("question-indicator"))
+            self.assertIn(status, button.accessible_name)
+        # Option badges retain A/B/C/D after submission while row canvas shows check/cross.
+        badge_letters = [
+            row.badge.itemcget(item, "text")
+            for row in list(reader.question_view.options.rows.values())[:4]
+            for item in row.badge.find_all() if row.badge.type(item) == "text"
+        ]
+        self.assertEqual(badge_letters, ["A", "B", "C", "D"])
+        canvas = reader.question_view.options.canvas
+        result_marks = {canvas.itemcget(i, "text") for i in canvas.find_withtag("option-result")}
+        self.assertEqual(result_marks, {"✓", "✕"})
+        reader.toggle_wrong()
+        self.assertNotIn(keys[0], reader.question_jumps)
+        self.assertTrue(all(key in reader.question_jumps for key in keys[1:]))
+
+    def test_scrolling_and_dock_motion_can_be_interrupted(self):
+        self.train()
+        reader, pane = self.reader, self.reader.article
+        with patch("study_text.animations_enabled", return_value=True), patch("ui.animations_enabled", return_value=True):
+            pane.yview_moveto(0.35)
+            self.root.update()
+            pane.wheel(SimpleNamespace(delta=-120))
+            self.assertIsNotNone(pane.scroll_animation.job)
+            position = pane.yview()[0]
+            pane.wheel(SimpleNamespace(delta=120))
+            self.assertLess(pane.scroll_target, position)
+            pane.event_generate("<ButtonPress-1>", x=3, y=3)
+            self.assertIsNone(pane.scroll_animation.job)
+            pane.event_generate("<ButtonRelease-1>", x=3, y=3)
+            pane.jump(pane.segments[-1].start)
+            thumb = next(widget for widget in pane.master.winfo_children() if type(widget).__name__ == "Scrollbar")
+            thumb.press(SimpleNamespace(y=thumb.thumb()[0] + 1))
+            self.assertIsNone(pane.scroll_animation.job)
+
+            reader.set_pen(True)
+            step_done = tk.BooleanVar(value=False)
+            self.root.after(40, step_done.set, True)
+            self.root.wait_variable(step_done)
+            opacity, rise = reader.dock_opacity, reader.dock_rise
+            self.assertGreater(opacity, 0)
+            self.assertLess(opacity, 255)
+            reader.set_pen(False)
+            self.assertLessEqual(abs(reader.dock_opacity - opacity), 2)
+            self.assertEqual(reader.dock_rise, rise)
+            reader.set_pen(True)
+            self.assertLessEqual(abs(reader.dock_opacity - opacity), 2)
+        with patch("ui.animations_enabled", return_value=False):
+            reader.set_pen(False)
+            self.assertIsNone(reader.dock_animation.job)
+            self.assertFalse(reader.pen_bar.winfo_manager())
 
     def test_exam_notice_appears_once_for_three_seconds_and_keeps_exam_aids_locked(self):
         reader = self.reader
@@ -322,7 +580,8 @@ class ReaderUI(unittest.TestCase):
         self.assertIs(reader.records.word_focus(word), False)
         reader.lookup_window.star.invoke()
         self.assertIs(reader.records.word_focus(word), True)
-        reader.escape_pen(None)
+        self.assertIsNotNone(reader.lookup_window)
+        self.drag(pane, (2, 2))
         self.assertIsNone(reader.lookup_window)
 
     def test_word_search_filters_all_pages_and_self_test_hides_both_previews(self):
@@ -498,6 +757,100 @@ class ReaderUI(unittest.TestCase):
             self.assertTrue(view.deselect())
             self.root.update()
             self.assertTrue(view.empty.winfo_ismapped())
+
+    def test_zero_latency_option_click_commits_instantly_and_rolls_back_on_double_click(self):
+        self.train()
+        reader = self.reader
+        self.assertIsInstance(reader.quick_button, Switch)
+        reader.quick_button.invoke()
+        self.assertTrue(reader.preferences.quick_lookup)
+        pane = reader.question_view
+        segment = next(part for part in pane.segments if part.key.endswith(":B"))
+        match = next(m for m in WORD.finditer(segment.english)
+                     if find_word(reader.bank["dictionary"], m.group())[1])
+        pos = pane.index(f"{segment.start}+{match.start()}c")
+        pane.see(pos)
+        self.root.update()
+        x, y, width, height = pane.bbox(pos)
+        point = (x + width // 2, y + height // 2)
+        q_key = (reader.current_article()["id"], reader.current_article()["questions"][0]["no"])
+        # Single click commits immediately with zero 520ms disambiguation lag.
+        for ev, when in (("<ButtonPress-1>", 2000), ("<ButtonRelease-1>", 2050)):
+            pane.event_generate(ev, x=point[0], y=point[1], time=when)
+            self.root.update()
+        self.assertEqual(reader.attempt.answers.get(q_key), "B")
+        # Double click within window reverts B back to previous state and opens lookup.
+        for ev, when in (("<ButtonPress-1>", 2150), ("<ButtonRelease-1>", 2200)):
+            pane.event_generate(ev, x=point[0], y=point[1], time=when)
+            self.root.update()
+        self.assertNotIn(q_key, reader.attempt.answers)
+        self.assertIsNotNone(reader.lookup_window)
+
+    def test_apple_ui_v28_polish_dock_buttons_search_dialog_and_dark_mode(self):
+        ensure_app_icon(ICON_PATH)
+        self.assertTrue(ICON_PATH.exists())
+        self.assertEqual(self.root.title(), "CET-4 仔细阅读")
+
+        # Home page has exactly one primary button and soft tinted buttons for remaining papers.
+        surface = self.reader.host.winfo_children()[0].winfo_children()[0]
+        canvas = next(child for child in surface.winfo_children() if type(child) is tk.Canvas)
+        cards = canvas.winfo_children()[0].winfo_children()
+        exam_buttons = [card.body.winfo_children()[0].winfo_children()[1] for card in cards]
+        self.assertEqual([b.kind for b in exam_buttons].count("primary"), 1)
+        self.assertEqual([b.kind for b in exam_buttons].count("tinted"), len(exam_buttons) - 1)
+
+        # Ink dock defaults to bottom center, and explanation locate button matches EXPLANATION bg.
+        self.train()
+        self.pen()
+        self.assertGreater(self.reader.pen_bar.winfo_y(), self.reader.pane_frame.winfo_height() // 2)
+        self.reader.set_pen(False)
+        q_key = (self.reader.current_article()["id"], self.reader.current_article()["questions"][0]["no"])
+        self.reader.reveal(q_key)
+        self.root.update()
+        embedded = [self.root.nametowidget(w) for w in self.reader.question_view.window_names()]
+        locate_btn = next(w for w in embedded if isinstance(w, Button) and w.title == "定位原文")
+        self.assertEqual(locate_btn.cget("bg"), ui.EXPLANATION)
+        self.assertEqual(locate_btn.kind, "tinted")
+
+        # Modal AlertDialog works with keyboard/button actions.
+        dialog = AlertDialog(self.root, "提交作答", "现在交卷？", confirm_text="交卷", cancel_text="取消")
+        self.root.update()
+        self.assertEqual(dialog.confirm_button.title, "交卷")
+        dialog.confirm_button.invoke()
+        self.assertTrue(dialog.result)
+
+        # Vocabulary split view hides row chevrons on desktop and toggles search placeholder + clear button.
+        self.reader.attempt.submit()
+        self.reader.records.remember("apple", "apple", "苹果", "An apple a day.", "来源")
+        self.reader.navigate("vocabulary")
+        self.root.update()
+        rec_surface = self.reader.host.winfo_children()[0].winfo_children()[0]
+        view = next(child for child in rec_surface.winfo_children() if isinstance(child, RecordsView))
+        self.assertFalse(view.stacked)
+        self.assertFalse(view.buttons["apple"].chevron)
+        self.assertTrue(view.placeholder.winfo_manager())
+        self.assertFalse(view.clear_search_btn.winfo_manager())
+        view.search_value.set("app")
+        self.root.update()
+        self.assertFalse(view.placeholder.winfo_manager())
+        self.assertTrue(view.clear_search_btn.winfo_manager())
+        view.clear_search_click()
+        self.assertEqual(view.search_value.get(), "")
+        self.assertTrue(view.placeholder.winfo_manager())
+
+        # Dark mode palette and readable ink adaptation.
+        previous_dark = ui.DARK_MODE
+        try:
+            ui.set_theme(True)
+            self.assertEqual(ui.BG, "#1c1c1e")
+            self.assertEqual(ui.WHITE, "#2c2c2e")
+            self.assertEqual(pen_display_color("black"), "#e5e5ea")
+            self.reader.start("training", self.articles[:1])
+            self.root.update()
+            self.assertEqual(self.reader.article.cget("bg"), "#2c2c2e")
+            self.assertEqual(self.reader.article.cget("fg"), "#f5f5f7")
+        finally:
+            ui.set_theme(previous_dark)
 
 
 if __name__ == "__main__":

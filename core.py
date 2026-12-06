@@ -8,12 +8,17 @@ from pathlib import Path
 
 
 LETTERS = "ABCD"
-VERSION = "2.6"
+VERSION = "2.8"
 EXAM_SECONDS = 25 * 60
 EXAM_NOTICE_SECONDS = 5 * 60
 TIMERS = {"off": "不计时", "summary": "交卷后显示总用时", "live": "做题时显示"}
 FONT_FAMILIES = ("Georgia", "Times New Roman", "Arial")
-FONT_SIZES = {"small": ("小", -2), "medium": ("中", 0), "large": ("大", 2)}
+LEGACY_FONT_SIZES = {"small": (12.5, 10, 9), "medium": (13.5, 12, 11), "large": (15, 14, 13)}
+FONT_RANGES = (
+    ("article_points", "原文", 12.5, 22.5),
+    ("question_points", "题干与选项", 10, 21),
+    ("translation_points", "行内译文", 9, 19.5),
+)
 WORD = re.compile(r"[A-Za-z]+(?:[’'-][A-Za-z]+)*")
 HOME = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "CET4Reader"
 
@@ -57,10 +62,21 @@ class Preferences:
     family: str = FONT_FAMILIES[0]
     size: str = "medium"
     quick_lookup: bool = False
+    font_sizes: tuple[float, float, float] | None = None
 
     @property
-    def font_delta(self):
-        return FONT_SIZES[self.size][1]
+    def reading_sizes(self):
+        return self.font_sizes if self.font_sizes is not None else LEGACY_FONT_SIZES[self.size]
+
+
+def reading_points(value, minimum, maximum, default):
+    try:
+        points = float(value)
+    except (ValueError, TypeError):
+        return default
+    if minimum <= points <= maximum:
+        return round(points * 2) / 2
+    return default
 
 
 @dataclass
@@ -203,19 +219,33 @@ class Records:
     def preferences(self):
         values = dict(self.db.execute("SELECT name, value FROM reader_preferences"))
         defaults = Preferences()
+        size = values.get("size")
+        if size not in LEGACY_FONT_SIZES:
+            size = defaults.size
+        font_sizes = None
+        if any(key in values for key, _, _, _ in FONT_RANGES):
+            font_sizes = tuple(
+                reading_points(values.get(key), minimum, maximum, default)
+                for (key, _, minimum, maximum), default in zip(FONT_RANGES, LEGACY_FONT_SIZES[size])
+            )
         return Preferences(
             values.get("timer") if values.get("timer") in TIMERS else defaults.timer,
             values.get("family") if values.get("family") in FONT_FAMILIES else defaults.family,
-            values.get("size") if values.get("size") in FONT_SIZES else defaults.size,
+            size,
             values.get("quick_lookup") == "1",
+            font_sizes,
         )
 
     def save_preferences(self, preferences):
         with self.db:
+            sizes = [(key, str(points)) for (key, _, _, _), points in zip(FONT_RANGES, preferences.reading_sizes)]
             self.db.executemany("INSERT INTO reader_preferences VALUES (?, ?) "
                                 "ON CONFLICT(name) DO UPDATE SET value=excluded.value",
                                 (("timer", preferences.timer), ("family", preferences.family),
-                                 ("size", preferences.size), ("quick_lookup", str(int(preferences.quick_lookup)))))
+                                 ("size", preferences.size), ("quick_lookup", str(int(preferences.quick_lookup))),
+                                 *(sizes if preferences.font_sizes is not None else ())))
+            if preferences.font_sizes is None:
+                self.db.executemany("DELETE FROM reader_preferences WHERE name = ?", ((key,) for key, _ in sizes))
 
     def record_submission(self, attempt):
         results = attempt.results()

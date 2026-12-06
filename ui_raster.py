@@ -14,6 +14,19 @@ def display(canvas, image):
     canvas.create_image(0, 0, image=canvas.rendered_photo, anchor="nw")
 
 
+def corner_photos(canvas, image, size):
+    width, height = image.size
+    return tuple(
+        ImageTk.PhotoImage(image.crop((x, y, x + size, y + size)), master=canvas)
+        for x, y in ((0, 0), (width - size, 0), (0, height - size), (width - size, height - size))
+    )
+
+
+def place_corners(canvas, photos, x1, y1, x2, y2):
+    for photo, x, y, anchor in zip(photos, (x1, x2, x1, x2), (y1, y1, y2, y2), ("nw", "ne", "sw", "se")):
+        canvas.create_image(x, y, image=photo, anchor=anchor)
+
+
 @lru_cache(maxsize=48)
 def corners(radius):
     size = radius * SUPERSAMPLE
@@ -65,9 +78,10 @@ class Raster:
     def coords(self, values):
         return tuple(round(value * SUPERSAMPLE) for value in values)
 
-    def rounded(self, x1, y1, x2, y2, radius, *, fill=None, outline=None):
+    def rounded(self, x1, y1, x2, y2, radius, *, fill=None, outline=None, width=1):
         self.draw.rounded_rectangle(self.coords((x1, y1, x2, y2)), radius=round(radius * SUPERSAMPLE),
-                                    fill=fill or None, outline=outline or None, width=SUPERSAMPLE)
+                                    fill=fill or None, outline=outline or None,
+                                    width=max(1, round(width * SUPERSAMPLE)))
 
     def create_oval(self, *bounds, fill=None, outline=None, width=1):
         self.draw.ellipse(self.coords(bounds), fill=fill or None, outline=outline or None,
@@ -83,9 +97,9 @@ class Raster:
                 self.draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=fill)
 
     def photo(self, canvas):
-        return ImageTk.PhotoImage(self.image.resize(self.size, Image.Resampling.LANCZOS), master=canvas)
+        return ImageTk.PhotoImage(self.render(), master=canvas)
 
-    def place(self, canvas, *, key=None, matte=None):
+    def render(self, *, key=None, matte=None):
         image = self.image.resize(self.size, Image.Resampling.LANCZOS)
         if key is not None:
             # Windows color-keyed windows only remove exact matches. Blend
@@ -94,4 +108,7 @@ class Raster:
             blended = Image.alpha_composite(Image.new("RGBA", self.size, matte), image)
             image = Image.new("RGB", self.size, key)
             image.paste(blended, mask=visible)
-        display(canvas, image)
+        return image
+
+    def place(self, canvas, *, key=None, matte=None):
+        display(canvas, self.render(key=key, matte=matte))

@@ -1,8 +1,8 @@
 """Master-detail presentation for mistakes and vocabulary."""
 import tkinter as tk
 
-from ui import (ACCENT, BG, CHINESE, ENGLISH, GOOD, INK, MUTED, SIDEBAR, SLOT, WASH,
-                WHITE, Button, Card, Scrollbar, Tooltip, draw_icon, px, rounded)
+import ui
+from ui import Button, Card, Scrollbar, Switch, Tooltip, draw_icon, px, raster_icon, rounded
 
 
 PAGE_SIZE = 24
@@ -11,7 +11,7 @@ PAGE_SIZE = 24
 class RecordsView(tk.Frame):
     def __init__(self, parent, *, rows, label, empty_title, empty_hint, selected, select,
                  focused=None, set_focus=None, quiz=False, set_quiz=None):
-        super().__init__(parent, bg=BG)
+        super().__init__(parent, bg=ui.BG)
         self.rows = rows
         self.keys = list(rows)
         self.buttons = {}
@@ -33,7 +33,7 @@ class RecordsView(tk.Frame):
         self.columnconfigure(0, weight=1, uniform="records")
         self.columnconfigure(1, weight=2, uniform="records")
         self.rowconfigure(0, weight=1)
-        self.list_card = Card(self, fill=SIDEBAR, padding=9, shadow=False)
+        self.list_card = Card(self, fill=ui.SIDEBAR, padding=9, shadow=False)
         self.detail = Card(self, padding=17, shadow=False)
         self.list_card.grid(row=0, column=0, sticky="nsew", padx=(0, px(self, 13)))
         self.detail.grid(row=0, column=1, sticky="nsew")
@@ -45,6 +45,8 @@ class RecordsView(tk.Frame):
         self.show(selected)
 
     def resize(self, event):
+        if event.widget is not self:
+            return
         stacked = event.width < px(self, 855)
         if stacked == self.stacked:
             return
@@ -56,40 +58,76 @@ class RecordsView(tk.Frame):
             self.list_card.grid_configure(row=0, column=0, columnspan=1, padx=(0, px(self, 13)), pady=0)
             self.detail.grid_configure(row=0, column=1, columnspan=1)
         self.rowconfigure(1, weight=int(stacked))
+        for row in self.buttons.values():
+            row.configure(chevron=stacked)
 
     def build_list(self):
         parent = self.list_card.body
-        search = Card(parent, outer=SIDEBAR, fill=SLOT, radius=10, padding=4, inset_x=8, shadow=False)
-        search.pack(fill="x", padx=px(self, 3), pady=(px(self, 3), px(self, 7)))
+        search = Card(parent, outer=ui.SIDEBAR, fill=ui.SLOT, radius=10, padding=5, inset_x=9, shadow=False)
+        search.pack(fill="x", padx=px(self, 3), pady=(px(self, 3), px(self, 8)))
         size = px(self, 16)
-        icon = tk.Canvas(search.body, bg=SLOT, width=size, height=size, bd=0, highlightthickness=0)
-        draw_icon(icon, "search", 0, 0, size, MUTED)
-        icon.pack(side="left", padx=(0, px(self, 5)))
-        self.search_entry = tk.Entry(search.body, textvariable=self.search_value, width=1, bg=SLOT, fg=INK,
-                                     insertbackground=INK, font=(CHINESE, 10), bd=0, highlightthickness=1,
-                                     highlightbackground=SLOT, highlightcolor=ACCENT, relief="flat")
-        self.search_entry.pack(side="left", fill="x", expand=True, ipady=px(self, 2))
-        Tooltip(self.search_entry, "搜索单词、释义或来源" if self.english_rows else "搜索题目、解析或来源")
+        icon = tk.Canvas(search.body, bg=ui.SLOT, width=size, height=size, bd=0, highlightthickness=0)
+        icon.bind("<Configure>", lambda e: raster_icon(icon, "search", size, ui.MUTED))
+        icon.pack(side="left", padx=(0, px(self, 6)))
+
+        entry_host = tk.Frame(search.body, bg=ui.SLOT)
+        entry_host.pack(side="left", fill="x", expand=True)
+        placeholder_text = "搜索单词、释义或来源" if self.english_rows else "搜索题目、解析或来源"
+        self.search_entry = tk.Entry(entry_host, textvariable=self.search_value, width=1, bg=ui.SLOT, fg=ui.INK,
+                                     insertbackground=ui.INK, font=(ui.CHINESE, 10), bd=0, highlightthickness=0,
+                                     relief="flat")
+        self.search_entry.pack(fill="x", expand=True, ipady=px(self, 2))
+        self.placeholder = tk.Label(entry_host, text=placeholder_text, bg=ui.SLOT, fg=ui.WEAK,
+                                    font=(ui.CHINESE, 10), anchor="w", cursor="xterm")
+        self.placeholder.place(x=0, rely=0.5, anchor="w")
+        self.placeholder.bind("<Button-1>", lambda e: self.search_entry.focus_set())
+
+        clear_size = px(self, 16)
+        self.clear_search_btn = tk.Canvas(search.body, bg=ui.SLOT, width=clear_size, height=clear_size,
+                                          bd=0, highlightthickness=0, cursor="hand2")
+        self.clear_search_btn.bind("<Configure>", lambda e: raster_icon(self.clear_search_btn, "clear", clear_size, ui.WEAK))
+        self.clear_search_btn.bind("<Enter>", lambda e: raster_icon(self.clear_search_btn, "clear", clear_size, ui.MUTED))
+        self.clear_search_btn.bind("<Leave>", lambda e: raster_icon(self.clear_search_btn, "clear", clear_size, ui.WEAK))
+        self.clear_search_btn.bind("<Button-1>", self.clear_search_click)
+        Tooltip(self.clear_search_btn, "清除搜索")
         self.search_entry.bind("<Escape>", self.clear_search)
-        self.pager = tk.Frame(parent, bg=SIDEBAR)
-        self.previous = Button(self.pager, "‹ 上一页", lambda: self.show_page(self.page - 1), kind="ghost")
-        self.next = Button(self.pager, "下一页 ›", lambda: self.show_page(self.page + 1), kind="ghost")
+
+        self.pager = tk.Frame(parent, bg=ui.SIDEBAR)
+        self.previous = Button(self.pager, "‹ 上一页", lambda: self.show_page(self.page - 1),
+                               kind="ghost", bg=ui.SIDEBAR)
+        self.next = Button(self.pager, "下一页 ›", lambda: self.show_page(self.page + 1),
+                           kind="ghost", bg=ui.SIDEBAR)
         self.previous.pack(side="left")
         self.next.pack(side="right")
-        self.page_label = tk.Label(self.pager, bg=SIDEBAR, fg=MUTED, font=(CHINESE, 9))
+        self.page_label = tk.Label(self.pager, bg=ui.SIDEBAR, fg=ui.MUTED, font=(ui.CHINESE, 9))
         self.page_label.pack(fill="both", expand=True)
-        self.list_canvas = canvas = tk.Canvas(parent, bg=SIDEBAR, bd=0, highlightthickness=0,
+        self.list_canvas = canvas = tk.Canvas(parent, bg=ui.SIDEBAR, bd=0, highlightthickness=0,
                                               width=1, height=px(self, min(212, 59 * len(self.rows))))
-        self.list_scroll = Scrollbar(parent, canvas.yview)
+        self.list_scroll = Scrollbar(parent, canvas.yview, bg=ui.SIDEBAR)
         self.list_scroll.pack(side="right", fill="y")
         canvas.pack(side="left", fill="both", expand=True)
         canvas.configure(yscrollcommand=self.list_scroll.set, yscrollincrement=px(self, 24))
-        self.menu = tk.Frame(canvas, bg=SIDEBAR)
+        self.menu = tk.Frame(canvas, bg=ui.SIDEBAR)
         item = canvas.create_window(0, 0, window=self.menu, anchor="nw")
         canvas.bind("<Configure>", lambda event: canvas.itemconfigure(item, width=event.width))
         self.menu.bind("<Configure>", lambda event: canvas.configure(scrollregion=canvas.bbox(item)))
         canvas.bind("<MouseWheel>", self.list_scroll.wheel)
         self.menu.bind("<MouseWheel>", self.list_scroll.wheel)
+
+    def _sync_search_chrome(self):
+        has_text = bool(self.search_value.get())
+        if has_text:
+            self.placeholder.place_forget()
+            if not self.clear_search_btn.winfo_manager():
+                self.clear_search_btn.pack(side="right", padx=(px(self, 4), 0))
+        else:
+            self.clear_search_btn.pack_forget()
+            self.placeholder.place(x=0, rely=0.5, anchor="w")
+
+    def clear_search_click(self, event=None):
+        self.search_value.set("")
+        self.search_entry.focus_set()
+        return "break"
 
     def clear_search(self, event):
         if self.search_value.get():
@@ -98,6 +136,7 @@ class RecordsView(tk.Frame):
         return None
 
     def filter(self, *args):
+        self._sync_search_chrome()
         words = self.search_value.get().casefold().split()
 
         def matches(key):
@@ -125,13 +164,14 @@ class RecordsView(tk.Frame):
                 subtext = origin if self.quiz else " · ".join(filter(None, (subtext, origin)))
             row = Button(self.menu, ("★  " if key in self.focused else "") + name, lambda k=key: self.show(k),
                          kind="row", selected=key == self.selected, subtext=subtext,
-                         english=self.english_rows, tooltip=name)
+                         english=self.english_rows, tooltip=name, bg=ui.SIDEBAR, chevron=self.stacked)
             row.pack(fill="x", padx=px(self, 3), pady=(0, px(self, 2)))
             row.bind("<MouseWheel>", self.list_scroll.wheel)
             row.bind("<FocusIn>", lambda event, child=row: self.scroll_to_row(self.list_canvas, child), add="+")
             self.buttons[key] = row
         if not self.keys and self.search_value.get().strip():
-            tk.Label(self.menu, text="未找到匹配记录", font=(CHINESE, 10), bg=SIDEBAR, fg=MUTED).pack(pady=px(self, 16))
+            tk.Label(self.menu, text="未找到匹配记录", font=(ui.CHINESE, 10),
+                     bg=ui.SIDEBAR, fg=ui.MUTED).pack(pady=px(self, 16))
         self.list_canvas.yview_moveto(0)
         if self.page_count > 1:
             self.pager.pack(side="bottom", fill="x", pady=(px(self, 4), 0), before=self.list_scroll)
@@ -145,49 +185,56 @@ class RecordsView(tk.Frame):
         display_top = canvas.canvasy(0)
         display_bottom = display_top + canvas.winfo_height()
         y, height = row.winfo_y(), row.winfo_height()
-        total = canvas.bbox("all")[3]
+        bbox = canvas.bbox("all")
+        total = bbox[3] if bbox else 1
         if y < display_top:
             canvas.yview_moveto(y / max(1, total))
         elif y + height > display_bottom:
             canvas.yview_moveto((y + height - canvas.winfo_height() + 1) / max(1, total))
 
     def build_detail(self, empty_title, empty_hint):
-        self.empty = tk.Frame(self.detail.body, bg=WHITE)
-        icon = tk.Canvas(self.empty, bg=WHITE, width=px(self, 42), height=px(self, 42),
+        self.empty = tk.Frame(self.detail.body, bg=ui.WHITE)
+        icon = tk.Canvas(self.empty, bg=ui.WHITE, width=px(self, 42), height=px(self, 42),
                          bd=0, highlightthickness=0)
         icon.pack(pady=(0, px(self, 8)))
-        rounded(icon, 0, 0, px(self, 42), px(self, 42), px(self, 12), fill=WASH, outline="")
-        draw_icon(icon, "detail", px(self, 10), px(self, 10), px(self, 22), ACCENT)
-        tk.Label(self.empty, text=empty_title, bg=WHITE, fg=INK, font=(CHINESE, 13, "bold")).pack()
-        tk.Label(self.empty, text=empty_hint, bg=WHITE, fg=MUTED, font=(CHINESE, 10),
+        rounded(icon, 0, 0, px(self, 42), px(self, 42), px(self, 12), fill=ui.WASH, outline="")
+        draw_icon(icon, "detail", px(self, 10), px(self, 10), px(self, 22), ui.ACCENT_TEXT)
+        tk.Label(self.empty, text=empty_title, bg=ui.WHITE, fg=ui.INK, font=(ui.CHINESE, 13, "bold")).pack()
+        tk.Label(self.empty, text=empty_hint, bg=ui.WHITE, fg=ui.MUTED, font=(ui.CHINESE, 10),
                  justify="center", wraplength=px(self, 240)).pack(pady=(px(self, 5), 0))
         if self.english_rows:
-            self.quiz_button = Button(self.detail.body, "遮挡释义自测", self.toggle_quiz,
-                                      selected=self.quiz, kind="ghost")
+            self.quiz_button = Switch(self.detail.body, "遮挡释义自测", self.toggle_quiz,
+                                      selected=self.quiz, bg=ui.WHITE)
             self.quiz_button.pack(anchor="e", pady=(0, px(self, 6)))
-        self.record = tk.Frame(self.detail.body, bg=WHITE)
-        top = tk.Frame(self.record, bg=WHITE)
+        self.record = tk.Frame(self.detail.body, bg=ui.WHITE)
+        top = tk.Frame(self.record, bg=ui.WHITE)
         top.pack(fill="x", padx=px(self, 6))
-        self.origin = tk.Label(top, bg=WHITE, fg=MUTED, font=(CHINESE, 9))
+        self.origin = tk.Label(top, bg=ui.WHITE, fg=ui.MUTED, font=(ui.CHINESE, 9))
         self.origin.pack(side="left")
-        Button(top, "×", self.deselect, kind="ghost", tooltip="取消选择").pack(side="right")
+        Button(top, "×", self.deselect, kind="ghost", tooltip="取消选择", bg=ui.WHITE).pack(side="right")
         if self.english_rows:
-            self.star = Button(top, "☆", self.toggle_focus, kind="ghost", tooltip="标记或取消重点")
+            self.star = Button(top, "☆", self.toggle_focus, kind="ghost",
+                               tooltip="标记或取消重点", bg=ui.WHITE)
             self.star.pack(side="right")
-            self.reveal_button = Button(self.record, "显示释义", self.reveal_definition, kind="ghost")
-        self.text = tk.Text(self.record, bg=WHITE, fg=INK, font=(CHINESE, 10), width=1, height=1,
+            self.reveal_button = Button(self.record, "显示释义", self.reveal_definition,
+                                        kind="tinted", bg=ui.WHITE)
+        self.text = tk.Text(self.record, bg=ui.WHITE, fg=ui.INK, insertbackground=ui.INK,
+                            font=(ui.CHINESE, 10), width=1, height=1,
                             bd=0, highlightthickness=0, padx=px(self, 7), pady=px(self, 4),
-                            wrap="word", selectbackground=WASH, cursor="xterm", state="disabled")
-        self.text.tag_configure("title", font=(ENGLISH, 21, "bold"), spacing3=px(self, 4))
-        self.text.tag_configure("muted", foreground=MUTED, spacing3=px(self, 9))
-        self.text.tag_configure("definition", font=(CHINESE, 11), foreground=INK, spacing3=px(self, 9))
-        self.text.tag_configure("heading", font=(CHINESE, 10, "bold"), spacing1=px(self, 10), spacing3=px(self, 4))
-        self.text.tag_configure("english", font=(ENGLISH, 12), spacing2=px(self, 5))
-        self.text.tag_configure("answer", foreground=GOOD, background=WASH, font=(CHINESE, 10, "bold"))
-        self.text.tag_configure("given", foreground=INK, background=SLOT, font=(CHINESE, 10))
-        self.text.tag_configure("answer-gap", spacing3=px(self, 8))
-        self.text.tag_configure("option-zh", foreground=MUTED, font=(CHINESE, 9), spacing3=px(self, 3))
-        scroll = Scrollbar(self.record, self.text.yview)
+                            wrap="word", selectbackground=ui.SELECTION, selectforeground=ui.INK,
+                            cursor="xterm", state="disabled")
+        self.text.tag_configure("title", font=(ui.ENGLISH, 21, "bold"), spacing3=px(self, 4))
+        self.text.tag_configure("muted", foreground=ui.MUTED, spacing3=px(self, 9))
+        self.text.tag_configure("definition", font=(ui.CHINESE, 11), foreground=ui.INK, spacing3=px(self, 9))
+        self.text.tag_configure("heading", font=(ui.CHINESE, 10, "bold"), spacing1=px(self, 12), spacing3=px(self, 5))
+        self.text.tag_configure("english", font=(ui.ENGLISH, 12), spacing1=px(self, 4), spacing2=px(self, 5))
+        self.text.tag_configure("option-en", font=(ui.ENGLISH, 12), spacing1=px(self, 6), spacing2=px(self, 4))
+        self.text.tag_configure("answer", foreground=ui.GOOD, background=ui.WASH, font=(ui.CHINESE, 10, "bold"))
+        self.text.tag_configure("given", foreground=ui.INK, background=ui.SLOT, font=(ui.CHINESE, 10))
+        self.text.tag_configure("answer-gap", spacing3=px(self, 10))
+        self.text.tag_configure("option-zh", foreground=ui.MUTED, font=(ui.CHINESE, 9),
+                                spacing1=px(self, 1), spacing3=px(self, 9))
+        scroll = Scrollbar(self.record, self.text.yview, bg=ui.WHITE)
         scroll.pack(side="right", fill="y")
         self.text.pack(side="left", fill="both", expand=True)
         self.text.configure(yscrollcommand=scroll.set)
@@ -219,7 +266,7 @@ class RecordsView(tk.Frame):
             self.star.set_visual("selected", key in self.focused)
             self.reveal_button.pack_forget()
             if hidden:
-                self.reveal_button.pack(anchor="w", before=self.text, padx=px(self, 6))
+                self.reveal_button.pack(anchor="w", before=self.text, padx=px(self, 6), pady=(px(self, 4), 0))
         self.text.configure(state="normal")
         self.text.delete("1.0", "end")
         for value, tag in parts:

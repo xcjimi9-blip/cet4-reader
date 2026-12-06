@@ -9,6 +9,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from core import VERSION
+from ui import ensure_app_icon
 
 
 ROOT = Path(__file__).resolve().parent
@@ -99,13 +100,15 @@ def main():
     dist = args.dist_dir.resolve()
     prepare_model(args.model_package)
     notices = prepare_notices()
+    icon = ensure_app_icon(ROOT / "assets" / "app.ico")
     binaries = sentencepiece_runtime()
     command = [
         sys.executable, "-m", "PyInstaller", "--noconfirm", "--onefile", "--windowed", "--noupx",
-        "--name", "CET4Reader", "--manifest", str(ROOT / "windows.manifest"),
+        "--name", "CET4Reader", "--icon", str(icon), "--manifest", str(ROOT / "windows.manifest"),
         "--version-file", str(prepare_version_info()),
         "--distpath", str(dist), "--workpath", str(ROOT / "build" / "pyinstaller"),
         "--specpath", str(ROOT / "build"), "--add-data", f"{ROOT / 'bank.json'};.",
+        "--add-data", f"{icon};assets",
         "--add-data", f"{notices};licenses",
     ]
     for binary in binaries:

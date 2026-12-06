@@ -4,8 +4,8 @@ import tkinter as tk
 from tkinter import font
 
 from core import WORD
-from ui import (ACCENT, BAD, CHINESE, EVIDENCE, EXPLANATION, GOOD,
-                INK, MARKER, MUTED, SELECTION, WASH, WHITE, Animation, px)
+import ui
+from ui import Animation, animations_enabled, px, tk_points
 
 
 INLINE = "inline-translation"
@@ -21,13 +21,16 @@ class Segment:
 
 
 class StudyText(tk.Text):
-    def __init__(self, parent, *, family, size, translation_size):
+    def __init__(self, parent, *, family, size, translation_size, article=False):
+        title_size = tk_points(parent, max(18, size), pixels=article)
+        size = tk_points(parent, size, pixels=article)
+        translation_size = tk_points(parent, translation_size)
         typeface = font.Font(root=parent, family=family, size=size)
-        super().__init__(parent, bg=WHITE, fg=INK, relief="flat", bd=0,
+        super().__init__(parent, bg=ui.WHITE, fg=ui.INK, insertbackground=ui.INK, relief="flat", bd=0,
                          height=1, width=1, wrap="word", font=(family, size),
-                         padx=px(parent, 21), pady=px(parent, 5), selectbackground=SELECTION,
+                         padx=px(parent, 21), pady=px(parent, 5), selectbackground=ui.SELECTION,
                          spacing2=round(typeface.metrics("linespace") * 0.66),
-                         selectforeground=INK, exportselection=False)
+                         selectforeground=ui.INK, exportselection=False)
         self.segments = []
         self.ink_starts = {}
         self.pins = set()
@@ -36,23 +39,34 @@ class StudyText(tk.Text):
         self.ink = self.options = None
         self.scroll_animation = Animation(self)
         self.scroll_target = 0
-        self.tag_configure("title", font=(family, 18, "bold"), spacing2=px(self, 6), spacing3=px(self, 12))
-        self.tag_configure("label", font=(CHINESE, 11), foreground=MUTED, spacing3=px(self, 4))
+        self.wheel_direction = 0
+        self.manual_scroll = None
+        self.right_selection = None
+        self.right_dragging = False
+        self.bind("<ButtonPress-1>", self.interrupt_scroll, add="+")
+        for key in ("Up", "Down", "Prior", "Next", "Home", "End"):
+            self.bind(f"<KeyPress-{key}>", self.interrupt_scroll, add="+")
+        self.tag_configure("title", font=(family, title_size, "bold"), spacing2=px(self, 6), spacing3=px(self, 12))
+        self.tag_configure("label", font=(ui.CHINESE, 11), foreground=ui.MUTED, spacing3=px(self, 4))
         self.tag_configure("stem", font=(family, size, "bold"))
         self.tag_configure("title-gap", font=(family, -px(self, 5)))
         self.tag_configure("paragraph-gap", font=(family, -px(self, 11)), spacing3=px(self, 11))
-        inset = px(self, 11)
-        self.tag_configure("explanation", font=(CHINESE, 11), foreground=INK, background=EXPLANATION,
+        inset = px(self, 12)
+        self.tag_configure("explanation", font=(ui.CHINESE, 11), foreground=ui.INK, background=ui.EXPLANATION,
                            lmargin1=inset, lmargin2=inset, rmargin=inset, spacing2=px(self, 7),
-                           lmargincolor=EXPLANATION, rmargincolor=EXPLANATION)
-        self.tag_configure("explanation-title", font=(CHINESE, 9, "bold"), foreground=GOOD,
+                           lmargincolor=ui.EXPLANATION, rmargincolor=ui.EXPLANATION)
+        self.tag_configure("explanation-button-row", background=ui.EXPLANATION,
+                           lmargin1=inset, lmargin2=inset, rmargin=inset,
+                           spacing1=px(self, 4), spacing3=px(self, 8),
+                           lmargincolor=ui.EXPLANATION, rmargincolor=ui.EXPLANATION)
+        self.tag_configure("explanation-title", font=(ui.CHINESE, 9, "bold"), foreground=ui.GOOD,
                            spacing1=px(self, 27), spacing3=px(self, 4))
-        self.tag_configure("correct", font=(CHINESE, 10, "bold"), foreground=GOOD)
-        self.tag_configure("incorrect", font=(CHINESE, 10, "bold"), foreground=BAD)
-        self.tag_configure("unanswered", font=(CHINESE, 10, "bold"), foreground=MUTED)
-        self.tag_configure("evidence", background=EVIDENCE, underline=True, underlinefg="#7998ba")
-        self.tag_configure("marker", background=MARKER)
-        self.tag_configure(INLINE, font=(CHINESE, translation_size), foreground=ACCENT, background=WASH,
+        self.tag_configure("correct", font=(ui.CHINESE, 10, "bold"), foreground=ui.GOOD)
+        self.tag_configure("incorrect", font=(ui.CHINESE, 10, "bold"), foreground=ui.BAD)
+        self.tag_configure("unanswered", font=(ui.CHINESE, 10, "bold"), foreground=ui.MUTED)
+        self.tag_configure("evidence", background=ui.EVIDENCE, underline=True, underlinefg=ui.EVIDENCE_LINE)
+        self.tag_configure("marker", background=ui.MARKER)
+        self.tag_configure(INLINE, font=(ui.CHINESE, translation_size), foreground=ui.INLINE_GREEN, background=ui.WASH,
                            spacing1=px(self, 3), spacing2=px(self, 2), spacing3=px(self, 5),
                            lmargin1=px(self, 7), lmargin2=px(self, 7), rmargin=px(self, 12))
         self.tag_raise("sel")
@@ -64,21 +78,29 @@ class StudyText(tk.Text):
         if self.ink is not None and self.ink.pan_y is not None:
             return "break"
         start = self.yview()[0]
-        if self.scroll_animation.job is not None:
-            self.yview_moveto(self.scroll_target)
+        direction = 1 if event.delta < 0 else -1
+        target = self.scroll_target if self.scroll_animation.job is not None and self.wheel_direction == direction else start
+        self.interrupt_scroll()
+        self.wheel_direction = direction
+        if target != start:
+            self.yview_moveto(target)
         self.yview_scroll(round(-event.delta * px(self, 88) / 120), "pixels")
         target = self.yview()[0]
-        self.yview_moveto(start)
-        self.smooth_to(target)
+        if animations_enabled():
+            self.yview_moveto(start)
+            self.smooth_to(target)
         return "break"
 
     def jump(self, index):
+        self.scroll_animation.cancel()
+        self.wheel_direction = 0
         start = self.yview()[0]
         self.yview(index)
         self.yview_scroll(-px(self, 14), "pixels")
         target = self.yview()[0]
-        self.yview_moveto(start)
-        self.smooth_to(target, duration=230)
+        if animations_enabled():
+            self.yview_moveto(start)
+            self.smooth_to(target, duration=230)
 
     def smooth_to(self, target, *, duration=170):
         start = self.yview()[0]
@@ -89,8 +111,79 @@ class StudyText(tk.Text):
         self.scroll_animation.play(duration, lambda t: self.yview_moveto(start + (target - start) * t))
 
     def scroll(self, *args):
-        self.scroll_animation.cancel()
+        self.interrupt_scroll()
         self.yview(*args)
+
+    def interrupt_scroll(self, event=None):
+        self.scroll_animation.cancel()
+        self.wheel_direction = 0
+        if self.manual_scroll is not None:
+            self.manual_scroll()
+
+    def blank_at(self, x, y):
+        index = self.index(f"@{x},{y}")
+        box = self.bbox(index)
+        on_character = box and box[0] <= x < box[0] + box[2] and box[1] <= y < box[1] + box[3]
+        return not on_character or self.get(index, f"{index}+1indices") in ("", "\n")
+
+    def selection_gap(self, x, y):
+        index = self.index(f"@{x},{y}")
+        box = self.bbox(index)
+        if box and x >= box[0] + box[2] / 2 and self.get(index, f"{index}+1indices") != "\n":
+            return self.index(f"{index}+1indices")
+        return index
+
+    def begin_right_selection(self, event):
+        self.cancel_right_selection()
+        self.interrupt_scroll()
+        anchor = self.pin(self.selection_gap(event.x, event.y))
+        self.right_selection = anchor, event.x_root, event.y_root
+
+    def extend_right_selection(self, event):
+        if self.right_selection is None:
+            return
+        anchor, x, y = self.right_selection
+        if not self.right_dragging:
+            if abs(x - event.x_root) + abs(y - event.y_root) <= px(self, 4):
+                return
+            self.right_dragging = True
+            self.focus_set()
+        endpoint = self.selection_gap(event.x, event.y)
+        start, end = (endpoint, anchor) if self.compare(endpoint, "<", anchor) else (anchor, endpoint)
+        self.tag_remove("sel", "1.0", "end")
+        self.tag_add("sel", start, end)
+
+    def finish_right_selection(self, event):
+        self.extend_right_selection(event)
+        dragged = self.right_dragging
+        self.clear_right_anchor()
+        return dragged
+
+    def clear_right_anchor(self):
+        if self.right_selection is not None:
+            self.unpin((self.right_selection[0],))
+        self.right_selection = None
+        self.right_dragging = False
+
+    def cancel_right_selection(self):
+        if self.right_selection is not None:
+            if self.right_dragging:
+                self.tag_remove("sel", "1.0", "end")
+            self.clear_right_anchor()
+            return "break"
+        return None
+
+    def scroll_position(self):
+        top = int(self.cget("pady"))
+        index = self.index(f"@0,{top} display linestart")
+        line = self.dlineinfo(index)
+        return index, top - line[1] if line else 0
+
+    def restore_position(self, position):
+        index, offset = position
+        self.scroll_animation.cancel()
+        self.yview(index)
+        self.yview_scroll(offset, "pixels")
 
     def word_at(self, x, y):
         index = self.index(f"@{x},{y}")
@@ -124,6 +217,7 @@ class StudyText(tk.Text):
 
     def reset(self):
         self.scroll_animation.cancel()
+        self.cancel_right_selection()
         self.clear_inline()
         self.configure(state="normal")
         self.delete("1.0", "end")
@@ -193,7 +287,6 @@ class StudyText(tk.Text):
         return self.index(end)
 
     def display_index(self, index):
-        # The first inserted newline now draws the end of the original line.
         if self.inline_slots and self.get(index, f"{index}+1indices") == "\n":
             previous = self.tag_prevrange(INLINE, index)
             if previous and self.compare(previous[1], "==", index):

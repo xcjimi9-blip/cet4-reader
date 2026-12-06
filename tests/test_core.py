@@ -58,6 +58,19 @@ class RecordsTests(unittest.TestCase):
         with closing(records.db):
             self.assertEqual(records.preferences(), expected)
 
+    def test_slider_sizes_fall_back_to_the_actual_legacy_points(self):
+        records = Records(self.path)
+        with closing(records.db):
+            for size, points in (("small", (12.5, 10, 9)), ("medium", (13.5, 12, 11)),
+                                 ("large", (15, 14, 13))):
+                records.save_preferences(Preferences(size=size))
+                self.assertEqual(records.preferences().reading_sizes, points)
+            with records.db:
+                records.db.executemany("INSERT INTO reader_preferences VALUES (?, ?)",
+                                       (("article_points", "22.5"), ("question_points", "nan"),
+                                        ("translation_points", "9.5")))
+            self.assertEqual(records.preferences().reading_sizes, (22.5, 14, 9.5))
+
     def test_word_focus_migrates_and_survives_dictionary_updates(self):
         with closing(sqlite3.connect(self.path)) as old, old:
             old.execute("CREATE TABLE vocabulary (word TEXT PRIMARY KEY, surface TEXT, meaning TEXT, context TEXT, origin TEXT)")
