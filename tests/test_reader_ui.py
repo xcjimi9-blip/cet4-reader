@@ -85,7 +85,10 @@ class ReaderUI(unittest.TestCase):
         headings = [card.body.winfo_children()[0].winfo_children() for card in cards]
         self.assertEqual([label.cget("text") for label, _ in headings], [
             "2026 年 6 月 · 第 1 套", "2026 年 6 月 · 第 2 套", "2026 年 6 月 · 第 3 套",
-            "2025 年 12 月 · 第 1 套", "2025 年 12 月 · 第 2 套",
+            "2025 年 12 月 · 第 1 套", "2025 年 12 月 · 第 2 套", "2025 年 12 月 · 第 3 套",
+            "2025 年 6 月 · 第 1 套", "2025 年 6 月 · 第 2 套", "2025 年 6 月 · 第 3 套",
+            "2024 年 12 月 · 第 1 套", "2024 年 12 月 · 第 2 套", "2024 年 12 月 · 第 3 套",
+            "2024 年 6 月 · 第 1 套", "2024 年 6 月 · 第 2 套", "2024 年 6 月 · 第 3 套",
         ])
         self.assertLess(canvas.yview()[1], 1)
         headings[0][1].event_generate("<MouseWheel>", delta=-120)
@@ -100,7 +103,7 @@ class ReaderUI(unittest.TestCase):
         last_exam.invoke()
         self.root.update()
         self.assertEqual([article["id"] for article in self.reader.attempt.articles],
-                         ["2025-12-2-careful1", "2025-12-2-careful2"])
+                         ["2024-06-3-careful1", "2024-06-3-careful2"])
         self.assertEqual(len(self.reader.attempt.results()), 10)
         self.assertFalse(self.reader.attempt.aids_open)
 

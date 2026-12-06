@@ -319,8 +319,22 @@ class Reader:
         canvas.configure(yscrollcommand=scroll.set)
         papers_view = tk.Frame(canvas, bg=ui.BG)
         item = canvas.create_window(0, 0, window=papers_view, anchor="nw")
-        canvas.bind("<Configure>", lambda event: canvas.itemconfigure(item, width=event.width))
-        papers_view.bind("<Configure>", lambda event: canvas.configure(scrollregion=canvas.bbox(item)))
+        home_width = [None]
+        home_size = [None]
+
+        def fit_home_width(event):
+            if event.width != home_width[0]:
+                home_width[0] = event.width
+                canvas.itemconfigure(item, width=event.width)
+
+        def fit_home_scroll(event):
+            size = (event.width, event.height)
+            if size != home_size[0]:
+                home_size[0] = size
+                canvas.configure(scrollregion=canvas.bbox(item))
+
+        canvas.bind("<Configure>", fit_home_width)
+        papers_view.bind("<Configure>", fit_home_scroll)
 
         def keep_focused_button_visible(event):
             top = event.widget.winfo_rooty() - papers_view.winfo_rooty()
