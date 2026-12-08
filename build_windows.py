@@ -1,5 +1,6 @@
 import argparse
 import hashlib
+import os
 import shutil
 import struct
 import subprocess
@@ -19,6 +20,9 @@ MODEL_FILES = (
     "README.md", "metadata.json", "sentencepiece.model", "model/config.json",
     "model/model.bin", "model/shared_vocabulary.json",
 )
+# ctranslate2>=4.9 使用 MSVC 17.10+ (14.40+) 编译，混入旧版 MSVCP140.dll 会在 _Mtx_lock 处 0xc0000005 闪退。
+MIN_MSVC_RUNTIME = (14, 40, 33807, 0)
+MSVC_RUNTIME_DLLS = ("MSVCP140.dll", "VCRUNTIME140.dll", "VCRUNTIME140_1.dll")
 
 
 def prepare_model(package):
@@ -71,6 +75,54 @@ def prepare_version_info():
     return path
 
 
+def format_version(version):
+    return ".".join(str(part) for part in version)
+
+
+def pe_file_version(*, path=None, data=None):
+    import pefile
+
+    pe = pefile.PE(str(path), fast_load=True) if path is not None else pefile.PE(data=data, fast_load=True)
+    try:
+        pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_RESOURCE"]])
+        fixed = getattr(pe, "VS_FIXEDFILEINFO", None)
+        if not fixed:
+            return None
+        info = fixed[0]
+        return (
+            info.FileVersionMS >> 16,
+            info.FileVersionMS & 0xFFFF,
+            info.FileVersionLS >> 16,
+            info.FileVersionLS & 0xFFFF,
+        )
+    finally:
+        pe.close()
+
+
+def msvc_runtime(system_dir=None):
+    # 显式从 System32 收集新版 VC++ 运行库，避免 PyInstaller 误抓 PATH 或旧环境里的 14.29 老版 MSVCP140.dll。
+    base = Path(system_dir) if system_dir is not None else Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32"
+    selected = []
+    problems = []
+    for name in MSVC_RUNTIME_DLLS:
+        candidate = base / name
+        if not candidate.is_file():
+            problems.append(f"{name} 缺失（{candidate}）")
+            continue
+        version = pe_file_version(path=candidate)
+        if version is None or version < MIN_MSVC_RUNTIME:
+            found = "未知版本" if version is None else format_version(version)
+            problems.append(f"{name} 版本过低：{found} < {format_version(MIN_MSVC_RUNTIME)}（{candidate}）")
+            continue
+        selected.append(candidate)
+    if problems:
+        raise RuntimeError(
+            "构建环境的 Microsoft Visual C++ 运行库不满足 ctranslate2 要求，请先更新 VC++ 2015–2022 Redistributable (x64)："
+            + "；".join(problems)
+        )
+    return selected
+
+
 def sentencepiece_runtime():
     # SentencePiece's wheel registers its own DLL directory. A DLL basename
     # shared by NumPy can otherwise be discovered only under numpy.libs.
@@ -84,10 +136,24 @@ def sentencepiece_runtime():
 def verify_runtime(executable, binaries):
     from PyInstaller.archive.readers import CArchiveReader
 
-    archived = {Path(name).as_posix() for name in CArchiveReader(str(executable)).toc}
+    reader = CArchiveReader(str(executable))
+    archived = {Path(name).as_posix(): name for name in reader.toc}
     missing = [binary.as_posix() for binary in binaries if binary.as_posix() not in archived]
     if missing:
         raise RuntimeError(f"离线翻译的运行库未按 wheel 布局打包：{', '.join(missing)}")
+    lower_archived = {key.lower(): raw_name for key, raw_name in archived.items()}
+    vc_problems = []
+    for name in MSVC_RUNTIME_DLLS:
+        raw_name = lower_archived.get(name.lower())
+        if raw_name is None:
+            vc_problems.append(f"{name} 未打入可执行文件")
+            continue
+        version = pe_file_version(data=reader.extract(raw_name))
+        if version is None or version < MIN_MSVC_RUNTIME:
+            found = "未知版本" if version is None else format_version(version)
+            vc_problems.append(f"{name} 版本过低：{found} < {format_version(MIN_MSVC_RUNTIME)}")
+    if vc_problems:
+        raise RuntimeError("打包产物中的 VC++ 运行库不兼容离线翻译：" + "；".join(vc_problems))
 
 
 def main():
@@ -107,6 +173,7 @@ def main():
             parser.error(f"未提供 .argosmodel 且 models/ 缺少文件：{', '.join(missing_models)}")
     notices = prepare_notices()
     icon = ensure_app_icon(ROOT / "assets" / "app.ico")
+    vc_dlls = msvc_runtime()
     binaries = sentencepiece_runtime()
     command = [
         sys.executable, "-m", "PyInstaller", "--noconfirm", "--onefile", "--windowed", "--noupx",
@@ -117,6 +184,8 @@ def main():
         "--add-data", f"{icon};assets",
         "--add-data", f"{notices};licenses",
     ]
+    for dll in vc_dlls:
+        command.extend(("--add-binary", f"{dll};."))
     for binary in binaries:
         command.extend(("--add-binary", f"{binary.locate()};{binary.parent.as_posix()}"))
     for name in MODEL_FILES:
